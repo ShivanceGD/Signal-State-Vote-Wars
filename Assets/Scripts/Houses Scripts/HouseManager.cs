@@ -41,13 +41,13 @@ public class HouseManager : MonoBehaviour
         {
             VoteCount++;
             Debug.Log($"{gameObject.name} influenced! Total Votes: {VoteCount}");
-            ringsObject.GetComponent<MeshRenderer>().material.color = Color.green;
+            ringsObject.GetComponent<MeshRenderer>().material = GreenMaterial;
             PlaySound(successSoundObject);
         }
         else
         {
             Debug.Log($"{gameObject.name} resisted influence.");
-            ringsObject.GetComponent<MeshRenderer>().material.color = Color.red;
+            ringsObject.GetComponent<MeshRenderer>().material = RedMaterial;
             PlaySound(failSoundObject);
         }
     }

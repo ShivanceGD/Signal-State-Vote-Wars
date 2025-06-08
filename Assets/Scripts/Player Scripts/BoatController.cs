@@ -64,13 +64,13 @@ public class BoatController : MonoBehaviour
         float currentReverseSpeed = (speedTimer > 0) ? reverseSpeed + speedIncrease : reverseSpeed;
 
         // Forward movement
-        if (Input.GetKey(KeyCode.W)&& !EnemyMover.isGameOver)
+        if (Input.GetKey(KeyCode.W))
         {
             rb.AddForce(transform.forward * currentSpeed);
         }
 
         // Reverse movement
-        if (Input.GetKey(KeyCode.S) && !EnemyMover.isGameOver)
+        if (Input.GetKey(KeyCode.S))
         {
             if (speedTimer < 0)
             {
@@ -136,7 +136,7 @@ public class BoatController : MonoBehaviour
             Destroy(other.gameObject);
         }
 
-        if (other.CompareTag("House"))
+       /* if (other.CompareTag("House"))
         {
             canPlaySpeech = true;
             if (canPlaySpeech)
@@ -145,7 +145,7 @@ public class BoatController : MonoBehaviour
                 
                 Speeches[0].Play();
             }
-        }
+        }*/
     }
 
     void PlaySoundOnSpeedBoost()
