@@ -1,0 +1,16 @@
+# Keeps Cursor's AI from reading or indexing Unity-generated and Unity YAML files.
+# Same rules as AGENTS.md §6 and .claude/settings.json. Use the Unity MCP to inspect scenes, prefabs and materials.
+Library/
+Temp/
+Logs/
+UserSettings/
+obj/
+*.unity
+*.prefab
+*.mat
+*.meta
+*.anim
+*.controller
+Assets/**/*.asset
+Packages/com.coplaydev.unity-mcp/
+Docs/ArtRefs/*.webp

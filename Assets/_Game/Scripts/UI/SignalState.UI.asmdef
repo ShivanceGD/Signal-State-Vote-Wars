@@ -1,0 +1,14 @@
+{
+    "name": "SignalState.UI",
+    "rootNamespace": "SignalState.UI",
+    "references": ["SignalState.Core", "SignalState.Simulation", "SignalState.Broadcast", "SignalState.Boat", "SignalState.Regime", "SignalState.Narrative", "Unity.InputSystem"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,14 @@
+{
+    "name": "SignalState.Narrative",
+    "rootNamespace": "SignalState.Narrative",
+    "references": ["SignalState.Core", "SignalState.Simulation"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
