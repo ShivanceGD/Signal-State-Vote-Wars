@@ -1,0 +1,117 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="GameUI.uss" />
+    <ui:VisualElement name="root" class="root" picking-mode="Ignore">
+        <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
+            <ui:VisualElement class="hud-row" picking-mode="Ignore">
+                <ui:Label name="hud-day" text="DAY 1" class="hud-title" />
+                <ui:Label name="hud-time" text="06:00" class="hud-value" />
+                <ui:Label name="hud-act" text="Act I · Fisher's Reach" class="hud-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-row" picking-mode="Ignore">
+                <ui:Label name="hud-voice" text="Voice 100" class="hud-chip" />
+                <ui:Label name="hud-integrity" text="Integrity 70" class="hud-chip" />
+                <ui:Label name="hud-heat" text="Heat 0" class="hud-chip" />
+                <ui:Label name="hud-awareness" text="Awareness 0" class="hud-chip" />
+                <ui:Label name="hud-fuel" text="Fuel 100" class="hud-chip" />
+            </ui:VisualElement>
+            <ui:Label name="hud-boat" text="Drift · sail down" class="hud-value" />
+            <ui:Label name="hud-hint" text="Hold W ahead · hold S brake/reverse · A/D steer · R/F speed · Space sail · B radio desk · Q repeat last broadcast · E talk · N end the day · Tab opinion lens · F1 debug" class="hud-hint" />
+            <ui:Label name="hud-message" text="" class="hud-message" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="world-layer" class="world-layer" picking-mode="Ignore" />
+
+        <ui:Label name="talk-prompt" text="" class="talk-prompt hidden" picking-mode="Ignore" />
+
+        <ui:VisualElement name="composer" class="desk hidden">
+            <ui:VisualElement class="desk-head">
+                <ui:Label text="RADIO DESK" class="desk-title" />
+                <ui:Label name="cmp-status" text="" class="desk-status" />
+                <ui:Button name="cmp-cancel" text="Close (Esc)" class="desk-close" />
+            </ui:VisualElement>
+            <ui:VisualElement name="cmp-cards" class="desk-cards">
+                <ui:VisualElement class="desk-row">
+                    <ui:Label text="Issue" class="desk-label" />
+                    <ui:Button name="iss-Peace" text="Peace" class="card" />
+                    <ui:Button name="iss-Jobs" text="Jobs" class="card" />
+                    <ui:Button name="iss-Tradition" text="Tradition" class="card" />
+                    <ui:Button name="iss-Reform" text="Reform" class="card" />
+                    <ui:VisualElement name="cmp-local" class="desk-local" />
+                </ui:VisualElement>
+                <ui:VisualElement class="desk-row">
+                    <ui:Label text="Tone" class="desk-label" />
+                    <ui:Button name="tone-Hopeful" text="Hopeful" class="card" />
+                    <ui:Button name="tone-Angry" text="Angry" class="card" />
+                    <ui:Button name="tone-Fearful" text="Fearful" class="card" />
+                    <ui:Button name="tone-Humorous" text="Humorous" class="card" />
+                    <ui:Button name="tone-Solemn" text="Solemn" class="card" />
+                </ui:VisualElement>
+                <ui:VisualElement name="voice-row" class="desk-row hidden">
+                    <ui:Label text="Voice" class="desk-label" />
+                    <ui:VisualElement name="cmp-voices" class="desk-local" />
+                </ui:VisualElement>
+                <ui:VisualElement class="desk-row">
+                    <ui:Label text="Length" class="desk-label" />
+                    <ui:Button name="len-0" text="Short" class="card" />
+                    <ui:Button name="len-1" text="Standard" class="card" />
+                    <ui:Button name="len-2" text="Long" class="card" />
+                    <ui:Label text="Evidence" class="desk-label desk-label-gap" />
+                    <ui:Button name="ev-0" text="Fact" class="card card-small" />
+                    <ui:Button name="ev-1" text="Testimony" class="card card-small" />
+                    <ui:Button name="ev-2" text="Rumour" class="card card-small" />
+                    <ui:Button name="ev-3" text="Fabrication" class="card card-small" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="desk-foot">
+                <ui:Label name="cmp-preview" text="" class="desk-preview" />
+                <ui:Button name="cmp-air" text="GO ON AIR (B)" class="btn-primary desk-air" />
+            </ui:VisualElement>
+            <ui:VisualElement name="cmp-onair" class="desk-onair hidden">
+                <ui:Label name="cmp-onair-text" text="ON AIR" class="onair-text" />
+                <ui:VisualElement class="onair-track"><ui:VisualElement name="cmp-onair-fill" class="onair-fill" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="warroom" class="panel hidden">
+            <ui:Label name="wr-title" text="THE WAR ROOM" class="panel-title" />
+            <ui:VisualElement class="panel-columns">
+                <ui:VisualElement class="panel-col">
+                    <ui:Label name="wr-ap" text="Action Points: 0" class="panel-sub" />
+                    <ui:DropdownField name="wr-seat" label="Target seat" />
+                    <ui:Button name="wr-PrintLeaflets" text="Print leaflets (1 AP, 20 Paper)" />
+                    <ui:Button name="wr-OrganiseRally" text="Organise a rally (2 AP)" />
+                    <ui:Button name="wr-Canvass" text="Canvass (1 AP)" />
+                    <ui:Button name="wr-RegistrationDrive" text="Registration Drive (1 AP, 10 Funds)" />
+                    <ui:Button name="wr-TrainPollWatchers" text="Train Poll Watchers (1 AP, 10 Funds)" />
+                    <ui:Button name="wr-BuildRelay" text="Build relay tower (2 AP, 50 Parts)" />
+                    <ui:Button name="wr-ScoutPatrols" text="Scout patrols (1 AP)" />
+                    <ui:Button name="wr-SmuggleSupplies" text="Smuggle supplies (1 AP)" />
+                    <ui:Button name="wr-ProtectInfluencer" text="Protect the seat's influencer (1 AP)" />
+                    <ui:Button name="wr-Investigate" text="Investigate a rumour (1 AP)" />
+                    <ui:Button name="wr-Sabotage" text="Sabotage (2 AP)" />
+                </ui:VisualElement>
+                <ui:VisualElement class="panel-col">
+                    <ui:Label text="Crew reports" class="panel-sub" />
+                    <ui:Label name="wr-log" text="" class="mono" />
+                    <ui:Label text="Telegrams" class="panel-sub" />
+                    <ui:Label name="wr-telegrams" text="" class="telegram" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="panel-buttons">
+                <ui:Button name="wr-end" text="END THE NIGHT" class="btn-primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="paper" class="panel paper hidden">
+            <ui:Label name="paper-title" text="THE ISLES GAZETTE" class="paper-title" />
+            <ui:Label name="paper-body" text="" class="mono" />
+            <ui:VisualElement class="panel-buttons">
+                <ui:Button name="paper-close" text="Continue" class="btn-primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="debug" class="debug hidden" picking-mode="Ignore">
+            <ui:Label name="debug-text" text="" class="mono" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

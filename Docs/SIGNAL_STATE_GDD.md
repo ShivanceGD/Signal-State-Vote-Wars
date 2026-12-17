@@ -251,6 +251,7 @@ Every night, after the regime's turn:
 3. **Rumours** (true or false) spread along links for **3 nights**. Each step has a **15%** chance to *mutate* (the **Echo effect**, §6.7).
 4. **Regime rations** (a regime move): +10 Support toward the Iron Tide in a town, fading over 3 nights.
 5. **Fear decay:** −2 Fear per night everywhere, unless a regime move added fear there that night.
+6. **State radio:** the regime's everyday propaganda takes **1.5 × (1 − Trust / 200)** Support from every household each night. Households that trust Lantern Radio resist it; gains in a place you never revisit slowly fade.
 
 ### 5.4 Making the simulation readable
 - **Lanterns:** any household with Support above +30 lights its porch lantern; brightness follows Support.
@@ -264,6 +265,8 @@ Every night, after the regime's turn:
 
 ### 6.1 The Broadcast Composer
 Each broadcast is assembled by the player at the radio desk from cards:
+
+**Live airing.** The radio desk is a strip at the bottom of the screen, not a pause menu: the world and the clock keep running. Houses in range glow while it is open. Going on air takes a few seconds by length; the effect lands when the broadcast ends, on the houses in range at that moment, and shows as floating +/− Support numbers. Being seized or curfew falling cuts the broadcast off with no effect. A repeat key airs the last broadcast again without opening the desk.
 
 | Slot | Options | Where cards come from |
 |---|---|---|
@@ -283,6 +286,8 @@ Each broadcast is assembled by the player at the radio desk from cards:
           × VoiceCondition                     // 1.0, or 0.8 if Wren is hoarse
           × Anticipation                       // 1.0, or 1.3 after 1–2 days of radio silence
           + EvidenceBonus                      // per card: Fact +8, Testimony +6, Rumour +10, Fabrication +16
+          then, if ΔSupport > 0:
+          × Headroom = (100 − Support) / 200   // 1.0 at −100, 0.5 at 0, 0 at +100: the last converts are the hardest
 ΔFear     = Fearful tone: +6 · Hopeful tone: −4 · others: 0
 ΔInterest = +5 per broadcast heard (max 100)
 ΔTrust    = +1 per broadcast heard that contained only true claims
@@ -554,7 +559,7 @@ Every 7 days: projected seats and vote share per constituency (±5), headlines r
 ## 10. The regime: Awareness, the Chorus, gambits, custody
 
 ### 10.1 Awareness
-**Awareness** (0–100) is how much the regime is focused on Lantern Radio. It rises with captures, rallies, leaflets and high-Heat broadcasts, and falls by 3 per quiet day (no broadcasts, no rallies).
+**Awareness** (0–100) is how much the regime is focused on Lantern Radio. It rises with captures, rallies, leaflets and high-Heat broadcasts. It falls by **2 every night**, and by a further **3** after a quiet day (no broadcasts, no rallies), so the regime's stance can cool down.
 | Awareness | Regime stance |
 |---|---|
 | 0–24 | **Dismissive:** few patrols, no DF boats |
@@ -850,11 +855,13 @@ Each part can be set separately: detection, regime aggression, exposure risk, **
 ## 16. Controls
 | Action | Keyboard / mouse | Gamepad |
 |---|---|---|
-| Sail: throttle / steer | W/S · A/D | Triggers · left stick |
-| Throttle level up / down | R / F | Bumpers |
+| Sail: hold to drive ahead / hold to brake, then reverse · steer | W / S · A/D | Right / left trigger · left stick |
+| Speed notch up / down (Slow, Cruise, Full) | R / F | Bumpers |
+| Raise / lower sail | Space | X / ☐ |
 | Walk / camera (on foot) | WASD / mouse | Left / right stick |
 | Interact, talk | E | A / ✕ |
-| Broadcast Composer | B (when the transmitter is ready) | Y / △ |
+| Radio desk; press again to go on air | B (when the transmitter is ready) | Y / △ |
+| Repeat last broadcast | Q | D-pad up |
 | Map / opinion lens | M / Tab | View / Touchpad |
 | Gadgets | 1–3 | D-pad |
 | Photograph evidence | Right mouse | Left trigger |

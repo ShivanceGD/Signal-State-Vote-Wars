@@ -1,8 +1,19 @@
 {
     "name": "SignalState.Editor",
     "rootNamespace": "SignalState.Editor",
-    "references": ["SignalState.Core", "SignalState.Simulation"],
-    "includePlatforms": ["Editor"],
+    "references": [
+        "SignalState.Core",
+        "SignalState.Simulation",
+        "SignalState.Broadcast",
+        "SignalState.Boat",
+        "SignalState.Regime",
+        "SignalState.UI",
+        "Unity.InputSystem",
+        "Unity.AI.Navigation"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,

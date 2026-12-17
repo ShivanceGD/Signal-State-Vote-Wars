@@ -17,6 +17,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level 3.unity
     guid: 08a7b6c43ea5d34459aca78fcd8d5145
+  - enabled: 1
+    path: Assets/_Game/Scenes/Boot.unity
+    guid: aa03dc0322e5fc1439c7b445ce5dd069
+  - enabled: 1
+    path: Assets/_Game/Scenes/Core.unity
+    guid: 877594ba9badce24bb17b7442eb64665
+  - enabled: 1
+    path: Assets/_Game/Scenes/UI.unity
+    guid: 11290682437600848b1f0f095d1047ea
+  - enabled: 1
+    path: Assets/_Game/Scenes/District_FishersReach.unity
+    guid: a9609f0445cc06740bfa5ca1226266f7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

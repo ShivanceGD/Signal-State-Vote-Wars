@@ -1,0 +1,321 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d943c327aa3e0be4aa9352533e85dfd2, type: 3}
+  m_Name: SimConfig_Hardline
+  m_EditorClassIdentifier: SignalState.Core::SignalState.Core.SimConfigAsset
+  config:
+    difficulty: 2
+    campaignDays: 60
+    eveDay: 59
+    sundayEvery: 7
+    opinion:
+      wordOfMouthRate: 0.1
+      trustWeightBase: 0.5
+      influencerWinBonus: 15
+      influencerNightly: 2
+      influencerArrestFear: 10
+      influencerNetworkSize: 12
+      rumourNights: 3
+      rumourMutationChance: 0.15
+      rumourSupportPerStep: 2
+      rationsSupport: 10
+      rationsNights: 3
+      fearDecayPerNight: 2
+      localIssueWeight: 1.6
+      issueFitMin: 0.3
+      issueFitMax: 1.6
+      shutterFear: 60
+      lanternSupport: 30
+      startRegistered: 0.9
+      minVoters: 1
+      maxVoters: 5
+      minLinks: 3
+      maxLinks: 8
+      crossConstituencyLinkChance: 0.2
+      supportSpread: 20
+      startInterest: 30
+      startInterestSpread: 15
+      startTrust: 30
+      startTrustSpread: 10
+      startFearSpread: 10
+      persuasionHeadroomExponent: 1
+      stateRadioPull: 1.5
+    broadcast:
+      baseImpact:
+      - 4
+      - 8
+      - 14
+      voiceCost:
+      - 8
+      - 15
+      - 30
+      heat:
+      - 10
+      - 25
+      - 45
+      evidenceBonus:
+      - 8
+      - 6
+      - 10
+      - 16
+      evidenceIntegrityCost:
+      - 0
+      - 0
+      - 3
+      - 10
+      maxEvidence: 2
+      evidenceScalesWithClarity: 1
+      fearfulToneFear: 6
+      hopefulToneFear: -4
+      interestPerBroadcast: 5
+      trustPerTrueBroadcast: 1
+      voiceTrustMin: 0.6
+      localVoiceMultiplier: 1.3
+      toneLiked: 1.2
+      toneOther: 0.8
+      toneMoodMatch: 0.1
+      toneMin: 0.5
+      toneMax: 1.3
+      voiceMax: 100
+      voiceSleep: 60
+      voiceSleepAboard: 40
+      hoarseBelow: 40
+      hoarseMultiplier: 0.8
+      longNeedsVoice: 15
+      anticipationMultiplier: 1.3
+      anticipationMinDays: 1
+      anticipationMaxDays: 2
+      rumoursOfCaptureDays: 3
+      rumoursOfCaptureFear: 5
+      integrityStart: 70
+      integrityExposed: 10
+      influencersRefuseBelow: 40
+      factDeskBase: 0.2
+      factDeskPerDay: 0.05
+      factDeskNoLena: 0.15
+      factDeskMax: 0.95
+      factDeskRumourFactor: 0.5
+      factDeskStopAfterDays: -1
+      exposureBacklash: 1.5
+      heatDfBoat: 40
+      heatTwoDfBoats: 70
+      heatLockdown: 100
+      heatDecayPerMinute: 2
+      relayHeatShare: 0.6
+    election:
+      seatsToWin: 11
+      landslideSeats: 15
+      clearWinSeats: 13
+      turnoutBase: 0.55
+      turnoutInterest: 0.3
+      turnoutFear: 0.4
+      watcherFearFactor: 0.5
+      gotvBonus: 0.1
+      ferryPenalty: 0.5
+      turnoutMin: 0.05
+      turnoutMax: 0.98
+      choiceNoise: 10
+      fraudRate: 0.12
+      watchersToStopFraud: 2
+      pollMargin: 7
+      canvassMargin: 2
+      registerCloseDay: 50
+      registrationDrive: 0.15
+      islandConstituencies:
+      - Kettle Isle
+      - Reedcutters' Stilts
+      - Prison Island
+      - Quill's Harbour
+      - Ferry Landing
+      - Monastery Reach
+    regime:
+      concernedAt: 25
+      huntingAt: 50
+      crackdownAt: 75
+      movesPerStance: 02000000030000000300000004000000
+      quietDayDecay: 3
+      nightlyAwarenessDecay: 2
+      leafletAwareness: 2
+      rallyAwareness: 6
+      escapeAwareness: 15
+      captureAwareness: 10
+      highHeatAwareness: 3
+      broadcastAwareness: 1
+      counterBroadcastSupport: 6
+      intimidateFear: 10
+      curfewFear: 5
+      emergencyFear: 5
+      moveNoise: 0.15
+      custodyMinDays: 3
+      custodyMaxDays: 7
+      custodySupportLossPerNight: 1
+      custodyAutopilotEfficiency: 0.6
+    warRoom:
+      apCost: 010000000200000001000000010000000100000002000000010000000100000001000000010000000200000002000000
+      paperCost: 140000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      partsCost: 000000003200000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      fundsCost: 00000000000000000000000000000000000000000000000000000000000000000a0000000a0000001400000000000000
+      leafletSupport: 5
+      rallySupport: 12
+      rallyInterest: 10
+      canvassInterest: 5
+      watchersPerTraining: 3
+      volunteersPerAp: 20
+      maxVolunteerAp: 3
+      crewAp: 3
+      smuggleFuel: 30
+      smugglePaper: 20
+      smuggleParts: 25
+      fundsPerLedSeat: 3
+      volunteersPerLedSeat: 2
+      startFuel: 75
+      startPaper: 40
+      startParts: 50
+      startFunds: 30
+      startVolunteers: 10
+      startFacts: 1
+      sabotageDays: 2
+    voterTypes:
+    - type: 0
+      values:
+      - 1.4
+      - 0.9
+      - 1
+      - 0.5
+      likedTones: 0000000003000000
+      startFear: 35
+    - type: 1
+      values:
+      - 0.8
+      - 1.5
+      - 0.4
+      - 1
+      likedTones: 0100000000000000
+      startFear: 40
+    - type: 2
+      values:
+      - 0.9
+      - 1
+      - 1.2
+      - 0.6
+      likedTones: 0400000000000000
+      startFear: 45
+    - type: 3
+      values:
+      - 0.6
+      - 0.8
+      - 1.4
+      - 0.4
+      likedTones: 0400000001000000
+      startFear: 30
+    - type: 4
+      values:
+      - 1
+      - 0.9
+      - 0.3
+      - 1.5
+      likedTones: 0000000003000000
+      startFear: 40
+    - type: 5
+      values:
+      - 0.8
+      - 1.1
+      - 1
+      - 0.7
+      likedTones: 04000000
+      startFear: 60
+    districts:
+    - name: Fisher's Reach
+      constituencies:
+      - Lighthouse Point
+      - Gull Haven
+      - Netmakers' Row
+      - Kettle Isle
+      households: 120
+      startLean: -15
+      voterTypeMix:
+      - 0.75
+      - 0
+      - 0
+      - 0.25
+      - 0
+      - 0
+      localIssues:
+      - The confiscated nets
+      - The harbour tax
+      - The silenced lighthouse
+      actStartDay: 1
+    - name: Foundry Bay
+      constituencies:
+      - Shipyard Town
+      - The Tenements
+      - Company Village
+      - Quill's Harbour
+      - Ferry Landing
+      - Smokestack Hill
+      households: 180
+      startLean: -10
+      voterTypeMix:
+      - 0
+      - 0.7
+      - 0
+      - 0.2
+      - 0.1
+      - 0
+      localIssues:
+      - The unpaid wages
+      - The company store
+      - The shipyard accidents
+      actStartDay: 15
+    - name: The Saltmarsh
+      constituencies:
+      - Monastery Reach
+      - Reedcutters' Stilts
+      - Barley Hamlets
+      households: 100
+      startLean: -20
+      voterTypeMix:
+      - 0
+      - 0
+      - 0.75
+      - 0.25
+      - 0
+      - 0
+      localIssues:
+      - The land seizures
+      - The drained marsh
+      - The closed monastery school
+      actStartDay: 31
+    - name: Capital Harbour
+      constituencies:
+      - Old Town
+      - Embassy Row
+      - Parliament Quay
+      - Naval Yard
+      - Prison Island
+      - University Hill
+      - Market Ward
+      - The Heights
+      households: 240
+      startLean: -40
+      voterTypeMix:
+      - 0
+      - 0.1
+      - 0
+      - 0.2
+      - 0.35
+      - 0.35
+      localIssues:
+      - The closed university press
+      - The ration queues
+      - The political prisoners
+      actStartDay: 46

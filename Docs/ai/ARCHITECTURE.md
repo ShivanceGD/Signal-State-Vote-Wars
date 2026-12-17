@@ -29,7 +29,12 @@
 Input is keyboard only (legacy). Removed: `HuggingFaceTextToSpeech.cs` (2026-12-17).
 
 ## 2. Target: the PC game (GDD §19.2)
-**Status:** the folder and assembly skeleton exists (2026-12-17). Assemblies: `SignalState.Core`, `SignalState.Simulation` (no Unity engine references), `.Broadcast`, `.Boat` (+ Input System), `.Regime`, `.Narrative`, `.UI`, `.Editor` (editor only: `CodeMapGenerator`, `BuildScript`), and the tests `SignalState.Tests.EditMode`. First code: `SimRandom`, `GameInfo`. Per-type detail: [CODEMAP.md](CODEMAP.md).
+**Status (P0 grey-box, 2026-12-17):** assemblies `SignalState.Core` → `Simulation`; `.Simulation` (pure C#, no engine references); `.Broadcast`, `.Boat` (+ Input System), `.Regime` (+ Broadcast), `.Narrative` (empty), `.UI` (UI Toolkit), `.Editor`; tests `SignalState.Tests.EditMode`. Per-type detail: [CODEMAP.md](CODEMAP.md).
+- **Simulation** (`Simulation/`): `Model/` (state DTOs with public fields, JsonUtility-saveable), `Config/` (`SimConfig` + per-system configs; defaults mirror the GDD), `Systems/` (`IslandGenerator`, `BroadcastResolver`, `OpinionSim`, `FactDesk`, `ReachModel`), `Election/` (`ElectionSystem`), `Regime/` (`RegimeAI`), `Campaign/` (`Campaign` facade: day actions, War Room `Order`, `EndDay`), `Bot/` (`BalanceBot` + strategies).
+- **Unity side:** `GameSession` (ScriptableObject, replaces static singletons) holds the `CampaignRunner` (Core scene: clock, broadcasts, nights, autosave). `HouseView`/`HouseRegistry`/`BroadcastStation` (Broadcast), `LanternBoatController`/`WindSystem`/`BoatCamera` (Boat), `PatrolAI`/`DFBoat` (Regime), `HudPanel`/`ComposerPanel` (radio-desk strip, live airing)/`WorldOverlay` (seat labels, floating numbers)/`WarRoomPanel`/`DebugOverlay` + `Assets/_Game/UI/GameUI.uxml|uss` (UI), `TimeOfDayLighting`, `WorldLabel` (registered in `GameSession`), `SaveSystem`, `SimConfigAsset` (Core).
+- **Editor tools:** `P0SceneBuilder` (Tools > Signal State > P0 > Build Grey-box Scenes: prefabs, materials, scenes; re-running overwrites them), `HouseholdAuthoring`, `SimConfigAssetCreator`, `BalanceBotRunner`, `CodeMapGenerator`, `BuildScript`.
+- **Shaders:** `SignalState/Toon` (ramp, `_Saturation`, rim, ink outline pass, own shadow/depth passes) and `SignalState/LightCone` in `Assets/_Game/Art/Shaders/`.
+- **Scenes now:** `Boot` → loads `Core`, `UI`, `District_FishersReach` additively. `Test_StyleTest`, `Test_LanternStress` are Editor-only. Camera is a simple chase `BoatCamera` that turns with the boat (no Cinemachine yet). Broadcasts are live: `BroadcastStation.StartAir` → timer → `AirEnded(result, per-house deltas)`; seizure or night cancels.
 ```
 Assets/_Game/
   Scripts/

@@ -4,7 +4,8 @@
 
 > - **What to build:** [GDD](SIGNAL_STATE_GDD.md) · **What it means:** [Bible](SIGNAL_STATE_BIBLE.md) · **How it looks:** [Art Bible](SIGNAL_STATE_ART_BIBLE.md) · **Store and legal:** [Publishing Bible](GDD/00_Publishing_Bible.md)
 > - This document expands GDD §21 into concrete phases. Each phase has a **goal**, the **work** by discipline, **deliverables**, and an **exit gate**: a checklist that must pass before the next phase starts.
-> - **Team assumption:** you plus a core team of 3–4, with contractors (voice, music, QA, localization). **Solo:** roughly double each duration, or apply the GDD §21 cut list.
+> - **Team assumption:** you plus a small core team. **Solo:** roughly double each duration, or apply the GDD §21 cut list.
+> - **Out of scope in every phase** (decision 2026-12-17, DECISIONS.md): Steam Deck testing and Deck Verified; business work (budget, funding, pitching); company and legal setup; hiring and contracts.
 > - **Every scene is built in the Unity Editor and saved, never generated at runtime** (AGENTS.md §6). This applies to every phase below.
 
 ---
@@ -12,12 +13,12 @@
 ## Overview
 | # | Phase | Duration | Version | Ends with |
 |---|---|---|---|---|
-| **F** | Foundation | 3–5 weeks | 0.0.x | A clean repo that builds a Windows .exe; legal cleanup; workflow ready |
+| **F** | Foundation | 3–5 weeks | 0.0.x | A clean repo that builds a Windows .exe; asset licence audit; workflow ready |
 | **P0** | Pre-production | 3–4 months | 0.1 | The core loop is fun for 30 minutes in grey-box; art style approved |
-| **P1** | Vertical slice | 6–7 months | 0.2 | Prologue + Act I at final quality: the demo and the pitch |
-| **P2** | Funding and announce | overlaps the end of P1 (2–3 months) | — | Money secured (or scope cut); Steam page live |
+| **P1** | Vertical slice | 6–7 months | 0.2 | Prologue + Act I at final quality: the demo |
+| **P2** | Announce | overlaps the end of P1 (2–3 months) | — | Scope locked; Steam page live |
 | **P3** | Production | 14–17 months | 0.3 → 0.7 | Acts II–IV, Election Day, Count Night, all endings: **Alpha** |
-| **P4** | Alpha → Beta → Release Candidate | 5–6 months | 0.8 → 1.0 RC | Content complete, localized, optimized, QA'd, Steam Deck Verified |
+| **P4** | Alpha → Beta → Release Candidate | 5–6 months | 0.8 → 1.0 RC | Content complete, localized, optimized, QA'd |
 | **P5** | Launch | about 1 month | 1.0 | Live on Steam (and GOG) with a day-one patch ready |
 | **P6** | Post-launch support | 3+ months | 1.x | Fixes, first free update, ports considered |
 | | **Total to launch** | **about 33–40 months** | | |
@@ -59,7 +60,7 @@ Every district and interior goes through the same steps, **all in the Unity Edit
   - Review the auto-modified `.mat` files before committing them.
   - Set up **Git LFS** for binaries (textures, audio, models, `.psd`, `.fbx`).
   - Decide the branch model: `main` always builds; feature branches; a tag per milestone.
-- **Legal cleanup** (Publishing Bible §6)
+- **Asset licence audit** (Publishing Bible §6)
   - Remove the clip-art PNGs, the ElevenLabs MP3s and any asset whose licence can't be proven.
   - List every remaining third-party asset with its licence in `Docs/ASSET_LICENSES.md`.
 - **Project settings for PC**
@@ -107,7 +108,6 @@ Every district and interior goes through the same steps, **all in the Unity Edit
   - 600 lanterns and emissive windows on screen at the target frame rate.
   - `OpinionSim` night update under 50 ms.
   - Save and load round trip.
-  - A Steam Deck test of the style-test scene.
 - **Tools**
   - `HouseholdAuthoring` (Edit Mode house placement and validation).
   - ScriptableObject data for all GDD numbers.
@@ -118,7 +118,6 @@ Every district and interior goes through the same steps, **all in the Unity Edit
   - First draft of the Prologue and Act I script.
   - Hale's address template.
 - **Audio:** sound direction and temporary voice (text-to-speech placeholders are allowed **in development only**).
-- **Business:** budget; hiring plan; contracts; company and legal setup.
 
 **Deliverables:** "Day 1 to Day 14 of Fisher's Reach" playable in grey-box · approved style test · technical risk report · balance bot results.
 
@@ -131,7 +130,7 @@ Every district and interior goes through the same steps, **all in the Unity Edit
 ---
 
 ## Phase P1: Vertical slice (6–7 months)
-**Goal:** one complete chunk of the game at **final quality**: Prologue + Act I in Fisher's Reach. It becomes the demo, the pitch and the trailer source.
+**Goal:** one complete chunk of the game at **final quality**: Prologue + Act I in Fisher's Reach. It becomes the demo and the trailer source.
 
 **Work**
 - **Fisher's Reach:** pipeline steps 5–8 (art, lighting, audio, polish) on the full district scene, plus interiors `Int_Lighthouse` (War Room) and `Int_InterrogationRoom`.
@@ -161,22 +160,21 @@ Every district and interior goes through the same steps, **all in the Unity Edit
 - **Accessibility basics:** remappable controls, subtitles, colour-blind modes, outline slider.
 - **Marketing:** capture footage; teaser (about −18 months before launch); website; press kit; social channels; Discord.
 
-**Deliverables:** a 60–90 minute slice build · a 1-minute pitch trailer · a pitch deck · a demo build candidate.
+**Deliverables:** a 60–90 minute slice build · a 1-minute trailer · a demo build candidate.
 
 **Exit gate**
-- [ ] The slice runs at 60 fps at 1080p on recommended spec and 30 fps on minimum spec and Steam Deck
+- [ ] The slice runs at 60 fps at 1080p on recommended spec and 30 fps on minimum spec
 - [ ] Average external playtest score ≥ 8/10 on "I want to keep playing"
 - [ ] No placeholder art, audio or voice in the slice
 - [ ] Every system in the slice is final (not a mock-up), except the full election
 
 ---
 
-## Phase P2: Funding and announce (overlaps the end of P1, 2–3 months)
-**Goal:** pay for full production, and start building an audience.
+## Phase P2: Announce (overlaps the end of P1, 2–3 months)
+**Goal:** lock the scope for full production, and start building an audience.
 
 **Work**
-- **Pitch** the slice to publishers, game funds, cultural grants and investors, or prepare a crowdfunding campaign.
-- **Scope decision:** if funding is smaller than planned, apply the GDD §21 **cut list** *now*, not later.
+- **Scope decision:** if the schedule is longer than the time available, apply the GDD §21 **cut list** *now*, not later.
 - **Steam "Coming Soon" page** (about −12 months before launch):
   - capsule images, trailer, screenshots, description;
   - **content survey** and **AI content disclosure**;
@@ -184,7 +182,7 @@ Every district and interior goes through the same steps, **all in the Unity Edit
 - **Plan the marketing calendar** (GDD §22): ARG, festivals, Next Fest, press.
 
 **Exit gate**
-- [ ] Budget for P3–P5 secured, or the scope reduced to what is funded
+- [ ] Scope fixed for P3–P5 (cut list applied if needed)
 - [ ] Steam page live; wishlists being collected
 - [ ] Final production schedule agreed, with milestone dates
 
@@ -237,18 +235,16 @@ Every district and interior goes through the same steps, **all in the Unity Edit
   - LQA (testers check each language in the game).
 - **Accessibility:** the full GDD §15 list.
 - **Steamworks:** achievements (one per ending and boat fate), Steam Cloud saves, Steam Input, Rich Presence.
-- **Steam Deck:** controller-only play, text size, the 1280×800 UI, suspend and resume. Submit for **Deck Verified**.
-- **QA:** an external QA partner for functional testing; a bug database with priorities (A = crash or blocker … D = cosmetic).
+- **QA:** functional test passes; a bug database with priorities (A = crash or blocker … D = cosmetic).
 
 **Exit gate = BETA:** no placeholders · text frozen · zero A-priority bugs · performance targets met on minimum spec.
 
 ### Beta → Release Candidate (2–3 months)
 - **Bug fixing only** (bugs fixed in order of priority).
 - **Closed beta** on a Steam beta branch for 100–500 players, with **opt-in** crash reports.
-- **Compliance and legal:**
-  - credits, including every licence;
-  - EULA and privacy policy (if any analytics are used, they are opt-in);
-  - the AI content disclosure is up to date.
+- **Credits and store disclosures:**
+  - credits, including every asset licence;
+  - no analytics (so no privacy-policy work); the AI content disclosure is up to date.
 - **Ratings:** Steam's content survey. A formal rating (e.g. through IARC) only if a store or a future console version requires it.
 - **Store and press:**
   - final store page, trailer and screenshots;
@@ -258,7 +254,7 @@ Every district and interior goes through the same steps, **all in the Unity Edit
 
 **Exit gate = RELEASE CANDIDATE (1.0.0)**
 - [ ] Zero A- and B-priority bugs; known C/D bugs listed
-- [ ] Full playthrough on minimum spec, recommended spec and Steam Deck by three different testers
+- [ ] Full playthrough on minimum spec and recommended spec by three different testers
 - [ ] Clean install, update and uninstall tested; saves from the beta load, or are deliberately reset with a warning
 - [ ] Steam build review passed (allow several working days); store page review passed
 - [ ] Day-one patch branch prepared
@@ -310,6 +306,6 @@ Every district and interior goes through the same steps, **all in the Unity Edit
 | **Playtests** | Monthly external playtests from P0; the same three questions every time ("Was it fun? Why did that seat change? What confused you?") |
 | **Data** | All tuning numbers in ScriptableObjects that match the GDD; change the GDD first, then the data |
 | **AI workflow** | Every AI session starts with `AGENTS.md` + `Docs/ai/STATUS.md` and updates `STATUS.md` before stopping; decisions go in `DECISIONS.md` |
-| **Legal** | No asset enters the project without a recorded licence; AI-generated material is reference-only unless disclosed and cleared |
+| **Assets** | No asset enters the project without a recorded licence; AI-generated material is reference-only unless disclosed and cleared |
 | **Scope** | Review the cut list at the end of every milestone; never cut the "never cut" list |
 | **Risk review** | GDD §23 risks re-checked at every phase gate |

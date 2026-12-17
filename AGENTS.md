@@ -26,6 +26,9 @@ The shared instructions for **every AI coding agent** working in this repository
 |---|---|
 | Any gameplay rule or number | `Docs/SIGNAL_STATE_GDD.md`: §3 calendar · §4 election · §5 voters · §6 broadcasting / Voice / Integrity / Heat · §7 boat and stealth · §8 on foot · §9 War Room · §10 regime, gambits, custody · §11 progression · §13 endings · §14 difficulty · §15 accessibility · §16 controls · §18 UI · §19 tech and systems |
 | What a term means, story, characters, places | `Docs/SIGNAL_STATE_BIBLE.md`: Part 9 glossary · Parts 2–6 world and story · Part 7 mechanics in plain words · Part 10 writing rules |
+| Story beats, script drafts, dialogue tool (Ink) | `Docs/Narrative/` (`STORY_OUTLINE.md`, `Script_Prologue_ActI.md`, `DIALOGUE_TOOL_DECISION.md`, `Hale_Address_Template.md`) |
+| Sound, music, voice-over, mix | `Docs/AUDIO_DIRECTION.md` |
+| P0 results: balance, tech risks, playtests | `Docs/reports/`, `Docs/playtest/P0_PLAYTEST_KIT.md` |
 | Visuals, shaders, colour, lighting | `Docs/SIGNAL_STATE_ART_BIBLE.md` (style: **Clear-Line Noir with Returning Colour**); tech art §13 |
 | Store, legal | `Docs/GDD/00_Publishing_Bible.md` §6 (legal / asset audit), §8.4–9 (Steam) |
 | Can this asset ship? Adding any new asset | `Docs/ASSET_LICENSES.md` (add a row before importing) |

@@ -1,7 +1,11 @@
 {
     "name": "SignalState.Regime",
     "rootNamespace": "SignalState.Regime",
-    "references": ["SignalState.Core", "SignalState.Simulation"],
+    "references": [
+        "SignalState.Core",
+        "SignalState.Simulation",
+        "SignalState.Broadcast"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

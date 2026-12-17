@@ -1,7 +1,9 @@
 {
     "name": "SignalState.Core",
     "rootNamespace": "SignalState.Core",
-    "references": [],
+    "references": [
+        "SignalState.Simulation"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
