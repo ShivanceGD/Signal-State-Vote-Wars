@@ -1,6 +1,8 @@
 {
   "dependencies": {
+    "com.inkle.ink-unity-integration": "https://github.com/inkle/ink-unity-integration.git#73cc147969899710843f473fdb06cea0e4d50fed",
     "com.unity.ai.navigation": "2.0.9",
+    "com.unity.cinemachine": "3.1.8",
     "com.unity.collab-proxy": "2.11.2",
     "com.unity.feature.2d": "2.0.2",
     "com.unity.ide.rider": "3.0.38",

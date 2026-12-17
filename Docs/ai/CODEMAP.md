@@ -2,7 +2,7 @@
 
 > **Generated** by `CodeMapGenerator` after every compile. **Do not edit by hand.** Summaries come from `/// <summary>` comments (rules: AGENTS.md §7). Architecture and intent: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-112 files, 115 types.
+152 files, 162 types.
 
 ## `Assets/`
 
@@ -98,6 +98,18 @@
 
 ## `Assets/Tests/EditMode/`
 
+**BoatAndCrewTests.cs**
+- `class SignalState.Tests.BoatAndCrewTests`: P1 rules for the boat, gadgets, crew stations, custody choices and quote corrections (GDD §6.2, §6.7, §7.1a, §7.5–7.7, §10.6).
+  - `void Modules_CostParts_AndStopAtTheRefitCap()`
+  - `void Modules_NeedEnoughParts()`
+  - `void Antenna_LowersBroadcastHeat()`
+  - `void Gadgets_HaveDailyUses_AndRechargeAtDawn()`
+  - `void Crew_AtMostTwoAboard_AndLenaCountsAsCrew()`
+  - `void LenaAtTheRecorder_LowersExposureRisk()`
+  - `void Custody_NoteEscapeAndWait()`
+  - `void CustodyWait_RaisesTrustWhereLanternIsKnown()`
+  - `void Tea_RestoresVoice_AndCorrectionRaisesIntegrity()`
+
 **BroadcastTests.cs**
 - `class SignalState.Tests.BroadcastTests`: the broadcast formula, Voice, Heat and Integrity rules (GDD §6.1–6.5).
   - `void SupportDelta_MatchesGddFormula()`
@@ -163,6 +175,19 @@
   - `static SimConfig GddConfig()`: a config with the balance levers (headroom, state radio, nightly Awareness decay) switched off, so each formula can be tested on its own.
   - `static Household FirstOfType(CampaignState s, VoterType t)`
 
+**StoryTests.cs**
+- `class SignalState.Tests.StoryTests`: the compiled Ink story keeps the contract (Docs/Narrative/INK_CONTRACT.md): every entry knot exists and plays to the end without runtime errors, whichever choices are made; the beat scheduler picks the right scenes.
+  - `void EveryKnot_PlaysToTheEnd_WithFirstAndLastChoices([Values(false, true)] bool pickLast)`
+  - `void Story_CountsKnotVisits()`
+  - `void VoiceKeys_MatchTheManifest()`
+- `class SignalState.Tests.ManifestLine`
+- `class SignalState.Tests.Manifest`
+
+## `Assets/_Game/Scripts/Audio/`
+
+**GameplayAudio.cs**
+- `class SignalState.Audio.GameplayAudio` : `MonoBehaviour`: the sound of play between story scenes: adaptive music (day sailing, patrol chase, night, cell), sea ambience by time of day, the Lantern's engine, and event sounds (on air, sign-off, salvage, reef, gadgets, patrol al...
+
 ## `Assets/_Game/Scripts/Boat/`
 
 **BoatCamera.cs**
@@ -172,6 +197,17 @@
 **LanternBoatController.cs**
 - `class SignalState.Boat.LanternBoatController` : `MonoBehaviour, IStealthTarget`: sails the Lantern: hold-to-drive engine with three speed notches (Slow, Cruise, Full), brake and reverse, a silent fuel-free sail, steering, fuel and engine noise (GDD §7.1, controls §16).
 - `enum SignalState.Boat.Drive`: Engine state shown on the HUD.
+
+**ReefHazard.cs**
+- `class SignalState.Boat.ReefHazard` : `MonoBehaviour`: a hidden reef: running over it stops the boat hard and costs fuel for the repair. Pell spots it from the lookout (GDD §7.7).
+  - `static event System.Action Scraped`: Raised when the Lantern scrapes a reef (HUD message).
+  - `void Configure(GameSession s, GameObject marker)`
+
+**SalvagePickup.cs**
+- `class SignalState.Boat.SalvagePickup` : `MonoBehaviour`: floating salvage (crates, a drifting buoy, a wreck's tackle) that gives Parts when the Lantern comes alongside (GDD §11.3).
+  - `const float LookoutRange`
+  - `static event System.Action<int> Taken`: Raised on pickup with the Parts gained (HUD message).
+  - `void Configure(GameSession s, string salvageId, int amount, GameObject beacon, GameObject body)`
 
 **WindSystem.cs**
 - `class SignalState.Boat.WindSystem` : `MonoBehaviour`: the district's wind: direction and strength drifting slowly over time (GDD §7.1 sail, §7.2 weather).
@@ -233,7 +269,11 @@
   - `Campaign Campaign`
   - `float Hour`
   - `bool IsNight`
-  - `bool Paused`: True while a full-screen panel (Composer, War Room) holds the clock.
+  - `bool Paused`: True while anything holds the clock (War Room, dialogue, menus, focus loss). See .
+  - `float DisplayHour`: Hour shown by the lighting; a story scene can override it (e.g. the night Prologue).
+  - `float HourOverride`: −1 = follow the clock. Set by the story for scenes at another time of day.
+  - `float FogOverride`: Fog end distance forced by a set piece (the fog chase), or −1 for the normal fog.
+  - `bool CustodyDay`: True on a day Wren spends in custody (GDD §10.6): the boat is idle and the day is played in the cell.
   - `bool SliceFinished`
   - `NightReport LastNight`
   - `event Action Changed`: Raised after any change to the campaign state (houses, HUD and lens refresh on it).
@@ -241,11 +281,17 @@
   - `event Action NightStarted`
   - `event Action<NightReport> Dawned`
   - `event Action<int> Captured`
+  - `event Action CustodyDawn`: Raised at dawn of each custody day, after .
+  - `void Hold(object key)`: stop the clock and the boat until is called with the same key.
+  - `void Release(object key)`
   - `BroadcastResult Broadcast(BroadcastPlan plan, IReadOnlyList<ReachEntry> reach, int district, Vector3 from)`: air a broadcast from a world position and raise events (Heat makes DF boats react).
   - `void Capture()`: a patrol seized the Lantern: custody starts and the day ends (GDD §7.3, §10.6).
   - `void BeginNight()`: curfew: the day phase ends and the War Room opens.
-  - `NightReport EndNight()`: after the War Room: the regime turn, the overnight simulation and dawn. Skips custody days (P0: custody is not playable yet).
+  - `NightReport EndNight()`: after the War Room: the regime turn, the overnight simulation and dawn.
   - `void NotifyChanged()`: tell listeners the campaign changed outside a broadcast (War Room orders, influencers).
+
+**ColourBlindMode.cs**
+- `enum SignalState.Core.ColourBlindMode`: colour-blind palettes for Support colours and the opinion lens (GDD §15).
 
 **DistrictInfo.cs**
 - `class SignalState.Core.DistrictInfo` : `MonoBehaviour`: marks a district scene: which simulation district it is, and where the safehouse is.
@@ -259,7 +305,9 @@
   - `float WorstMs`
 
 **GameBootstrap.cs**
-- `class SignalState.Core.GameBootstrap` : `MonoBehaviour`: the Boot scene's only job: load the authored scenes additively in order (Core → UI → district).
+- `class SignalState.Core.GameBootstrap` : `MonoBehaviour`: the Boot scene's job: wait for the title screen, then load the authored scenes additively in order (Core → UI → district).
+  - `event System.Action Loaded`: Raised when the game scenes have loaded (the title hides).
+  - `void Begin(bool continueTape)`: start loading the game: a new tape (campaign) or the autosaved one.
 
 **GameInfo.cs**
 - `class SignalState.Core.GameInfo`: one place for the game's version and build label (title screen, crash reports, save files).
@@ -276,6 +324,11 @@
   - `void Register(CampaignRunner runner)`
   - `void Unregister(CampaignRunner runner)`
   - `void RegisterPlayerBoat(GameObject boat)`
+  - `GameSettings Settings`: Player preferences, loaded from disk on first use.
+  - `event Action<GameSettings> SettingsChanged`
+  - `void SaveSettings()`: write the settings to disk and tell listeners (UI scale, outlines, palettes, bindings).
+  - `IStoryPlayer Story`: The story player in the Core scene (Ink), or null in test scenes.
+  - `void RegisterStory(IStoryPlayer story)`
   - `System.Collections.Generic.IReadOnlyList<WorldLabel> Labels`: World labels (seat names, influencer flags) currently in loaded scenes, for the UI overlay.
   - `event Action LabelsChanged`
   - `void RegisterLabel(WorldLabel label)`
@@ -283,11 +336,35 @@
   - `void SetLens(LensMode mode)`
   - `void WhenReady(Action<CampaignRunner> action)`: call now if the runner exists, otherwise when it arrives.
 
+**GameSettings.cs**
+- `class SignalState.Core.GameSettings`: player preferences: accessibility (GDD §15), audio levels and control rebinding. Saved as JSON next to the save files, never inside a campaign save.
+  - `const string FileName`
+  - `bool subtitles`
+  - `bool speakerNames`
+  - `bool dyslexiaFont`
+  - `bool highContrast`
+  - `ColourBlindMode colourBlind`
+  - `bool reducedMotion`
+  - `bool cameraShake`
+  - `bool pauseOnFocusLoss`
+  - `bool toggleInsteadOfHold`
+  - `string bindingOverrides`
+  - `static string FilePath`
+  - `static GameSettings Load()`
+  - `void Save()`
+
 **IStealthTarget.cs**
 - `interface SignalState.Core.IStealthTarget`: what patrols need to know about the thing they hunt (the Lantern), without depending on the boat code.
 
+**IStoryPlayer.cs**
+- `interface SignalState.Core.IStoryPlayer`: what gameplay code needs from the story player (Ink, in the Narrative assembly) without depending on it.
+
 **LensMode.cs**
 - `enum SignalState.Core.LensMode`: what the opinion lens paints on houses (GDD §5.4 opinion lens; debug overlay in P0).
+
+**LensPalette.cs**
+- `class SignalState.Core.LensPalette`: the two-ended colour pairs used by the opinion lens, per colour-blind mode (GDD §15). Never red against green.
+  - `static (Color positive, Color negative) Pair(ColourBlindMode mode)`: (for, against) colours: Support for/against Lantern Radio, registered/unregistered.
 
 **SaveSystem.cs**
 - `class SignalState.Core.SaveSystem`: versioned JSON saves of the campaign (GDD §19.1–19.2).
@@ -315,6 +392,13 @@
 - `enum SignalState.Core.Kind`
 
 ## `Assets/_Game/Scripts/Editor/`
+
+**AudioLinker.cs**
+- `class SignalState.Editor.AudioLinker`: links generated or recorded audio files to the game: cue clips by file name into AudioCues.asset, voice lines by key into VoiceLines.asset, and sets import settings per kind.
+  - `const string AudioRoot`
+  - `const string CuesPath`
+  - `const string VoicesPath`
+  - `static string LinkAll()`
 
 **BalanceBotRunner.cs**
 - `class SignalState.Editor.BalanceBotRunner`: runs the balance bot from the Editor and writes Docs/reports/BALANCE_REPORT.md.
@@ -354,11 +438,124 @@
   - `const string Folder`
   - `static void CreateAll()`
 
+**StoryCompiler.cs**
+- `class SignalState.Editor.StoryCompiler`: compiles the Ink story (SignalState.ink and its INCLUDEs) to SignalState.json, which the StoryDirector plays.
+  - `const string InkFolder`
+  - `const string MasterFile`
+  - `const string JsonPath`
+  - `static bool Compile()`
+
+**VerticalSliceBuilder.cs**
+- `class SignalState.Editor.VerticalSliceBuilder`: Edit Mode generator for the P1 vertical slice. It runs the P0 grey-box build, then adds the story systems, the title screen, the settings menu, the Cinemachine chase camera, the Act I set pieces (lighthouse, cave, buo...
+  - `static void BuildAll()`
+
+## `Assets/_Game/Scripts/Narrative/`
+
+**ActOneBeats.cs**
+- `class SignalState.Narrative.ActOneBeats`: decides which Ink knots play for a trigger in the Prologue and Act I (Docs/Narrative/INK_CONTRACT.md).
+  - `static readonly Dictionary<string, string> FirstMeeting`: First-meeting knot for each Fisher's Reach constituency's influencer.
+  - `static List<string> Pick(StoryTrigger trigger, int day, Func<string, int> played, bool shaken = false, int captures = 0, string talkConstituency = "")`: the knots to play now.
+
+**AudioCueLibrary.cs**
+- `class SignalState.Narrative.AudioCueLibrary` : `ScriptableObject`: audio clips for story cues (#music:, #sfx:, #vo: tags), by id.
+- `struct SignalState.Narrative.Cue`
+
+**ComicPanelLibrary.cs**
+- `class SignalState.Narrative.ComicPanelLibrary` : `ScriptableObject`: the art for comic story panels (#panel:&lt;id&gt; tags), by id.
+- `struct SignalState.Narrative.Entry`
+
+**InteriorDirector.cs**
+- `class SignalState.Narrative.InteriorDirector` : `MonoBehaviour`: shows interiors behind the story and the War Room: the lighthouse at night, the cell in custody, the interrogation room and the 2008 archive.
+- `struct SignalState.Narrative.Mapping`
+
+**InteriorSet.cs**
+- `class SignalState.Narrative.InteriorSet` : `MonoBehaviour`: the camera spots of an interior scene (Int_Lighthouse, Int_InterrogationRoom, Int_Archive), by the names the story uses in #scene: tags.
+- `struct SignalState.Narrative.Spot`
+
+**SetPieceDirector.cs**
+- `class SignalState.Narrative.SetPieceDirector` : `MonoBehaviour`: the district side of story set pieces: sailing objectives (), the Prologue's night start at the cave, the fog chase with Varro's cutter, and the first-broadcast event.
+  - `void Configure(GameSession s, StoryGoal[] storyGoals, Transform start, PatrolAI varro)`
+
+**StoryAudio.cs**
+- `class SignalState.Narrative.StoryAudio` : `MonoBehaviour`: plays story audio: music cues (cross-faded), effects, and the voice of each spoken line, at the player's volume settings.
+  - `bool MusicActive`: True while a story music cue is playing (gameplay music stays quiet).
+
+**StoryChoice.cs**
+- `struct SignalState.Narrative.StoryChoice`: a choice as the UI shows it, with its Voice cost and duel answer type from choice tags (Ink contract).
+  - `readonly int index`
+  - `readonly string text`
+  - `readonly int voiceCost`
+  - `readonly string answer`: "truthful", "evasive", "defiant", "lie" or "" (GDD §10.7).
+  - `readonly bool enabled`
+  - `StoryChoice(int index, string text, int voiceCost, string answer, bool enabled)`
+  - `static StoryChoice From(int index, string text, IReadOnlyList<string> tags, float voice)`
+
+**StoryDirector.cs**
+- `class SignalState.Narrative.StoryDirector` : `MonoBehaviour, IStoryPlayer`: plays the Ink story: picks scenes for campaign moments (), steps through lines and choices, runs the external functions and raises presentation tags.
+  - `bool IsPlaying`
+  - `int EndedFrame`
+  - `bool Waiting`
+  - `string CurrentKnot`
+  - `string WaitingFor`: The event the story is waiting for while suspended (e.g. "arrived_bay"), or "".
+  - `bool DuelActive`
+  - `float TeaCooling`: 0..1 how cold the tea is within the current step (for the tea timer UI).
+  - `int Pressure`
+  - `int Composure`
+  - `event Action<string> SceneStarted`
+  - `event Action<StoryLine> LineShown`
+  - `event Action<IReadOnlyList<StoryChoice>> ChoicesShown`
+  - `event Action<string, string> TagRaised`: Presentation tags (key, value): card, title, panel, scene, sail, fog, credits, duel, sfx, music, vo, objective.
+  - `event Action Hidden`: The story paused for the player (sailing objective) or finished: hide the dialogue.
+  - `event Action<string> SceneEnded`
+  - `void TalkToInfluencer(int influencerId)`: talk to an influencer: their first scene, or the general conversation.
+  - `void RaiseEvent(string name)`: the world tells the story something happened; resumes a matching #wait:.
+  - `void Play(string knot)`: play a knot now, or after the current scene.
+  - `void Advance()`: the player moves on from the current line.
+  - `void Choose(int index)`: pick a choice (ignored if it costs more Voice than Wren has).
+
+**StoryGoal.cs**
+- `class SignalState.Narrative.StoryGoal` : `MonoBehaviour`: a place the story sends the boat to (the bay in the Prologue, the cave in the fog chase, the reeds fuel dump). Reaching it raises a story event.
+  - `string EventName`
+  - `void Configure(string evt, float r, bool stop, GameObject markerObject)`
+  - `void SetActive(bool active)`
+  - `bool Reached(Vector3 boat, float speed)`: True when the boat is inside the goal (and stopped if required).
+
+**StoryLine.cs**
+- `struct SignalState.Narrative.StoryLine`: one line of the story as the UI shows it: speaker (empty for narration), text and tags.
+  - `readonly string speaker`
+  - `readonly string text`
+  - `readonly IReadOnlyList<string> tags`
+  - `StoryLine(string speaker, string text, IReadOnlyList<string> tags)`
+  - `bool IsNarration`
+  - `static StoryLine Parse(string raw, IReadOnlyList<string> tags)`: split "Name: text" into speaker and text (Ink contract, "Lines").
+
+**StoryTags.cs**
+- `class SignalState.Narrative.StoryTags`: parse Ink tags of the form "key:value" or "key" (Ink contract, "Tags").
+  - `static (string key, string value) Split(string tag)`
+
+**StoryTrigger.cs**
+- `enum SignalState.Narrative.StoryTrigger`: moments when the story may start a scene (Ink contract, "Knots the game calls").
+
+**VoiceKey.cs**
+- `class SignalState.Narrative.VoiceKey`: the stable key of a spoken story line, used to find its voice clip without line IDs in the Ink files.
+  - `static string For(string speaker, string text)`
+
+**VoiceLibrary.cs**
+- `class SignalState.Narrative.VoiceLibrary` : `ScriptableObject`: voice clips for story lines, by .
+- `struct SignalState.Narrative.Line`
+
 ## `Assets/_Game/Scripts/Regime/`
 
 **DFBoat.cs**
 - `class SignalState.Regime.DFBoat` : `MonoBehaviour`: a direction-finding boat: cannot see Wren, but hears broadcasts and goes to the triangulated position (GDD §6.5, §7.3).
   - `void Configure(GameSession s, int districtIndex, int dfOrder)`
+
+**GadgetLauncher.cs**
+- `class SignalState.Regime.GadgetLauncher` : `MonoBehaviour`: fires the Lantern's deck gadgets: the Decoy Buoy and the Jammer (GDD §7.7). Uses per day come from the campaign.
+  - `event Action<string> Fired`: Raised with a short message for the HUD ("Decoy Buoy dropped", "No uses left today").
+  - `Gadget? InSlot(int slot)`: The unlocked gadget in a mount slot (0-based), or null.
+  - `void Fire(int slot)`: fire the gadget in a mount slot.
+  - `static string Name(Gadget g)`
 
 **PatrolAI.cs**
 - `class SignalState.Regime.PatrolAI` : `MonoBehaviour`: a regime patrol cutter: NavMesh route, vision cone, hearing, alert states and the Seize meter (GDD §7.3).
@@ -367,6 +564,10 @@
   - `float SeizeProgress`
   - `void Configure(GameSession s, Transform[] route, MonoBehaviour target, HouseRegistry registry, Transform light)`
   - `void Investigate(Vector3 position)`: go and search a position (DF boat triangulation, noise).
+  - `void Investigate(Vector3 position, float searchSeconds)`: search a position for a given time once there.
+  - `bool Jammed`: True while a Jammer has this patrol's searchlight and radio dark (GDD §7.7).
+  - `void Distract(Vector3 position, float seconds)`: a Decoy Buoy: the patrol goes to look at it and ignores Wren while it does (GDD §7.7).
+  - `void Jam(float seconds)`: a Jammer: searchlight and radio dark for a few seconds (GDD §7.7).
 
 **PatrolState.cs**
 - `enum SignalState.Regime.PatrolState`: a patrol's alert state (GDD §7.3): Patrol → Suspicious (?) → Chase (!) → Lost (…).
@@ -503,6 +704,42 @@
   - `ElectionResult HoldElection(ElectionDayPlan plan)`: Election Day: assign Poll Watchers from the plan and hold the vote (GDD §4.8–4.9).
   - `float AverageSupport(int constituency)`
 
+**CampaignBoatAndStory.cs**
+- `class SignalState.Simulation.Campaign`
+  - `int ModuleLevel(BoatModule m)`
+  - `int LevelCap`: Highest module level the current refit allows.
+  - `int NextModuleCost(BoatModule m)`: Parts needed for the next level, or −1 at level 5.
+  - `string CanUpgrade(BoatModule m)`: why a module can't be upgraded now, or "" if it can.
+  - `string UpgradeModule(BoatModule m)`: buy the next level of a module with Parts (Amos's workshop).
+  - `bool TakeSalvage(string id, int parts)`: a story refit raises the module level cap (GDD §7.5).
+  - `bool SalvageTaken(string id)`
+  - `void Refit(int stage)`
+  - `float SpeedMultiplier(bool sail)`: Speed multiplier from the Engine (engine) or Sail &amp; Rigging (sail) modules.
+  - `float RangeMultiplier`
+  - `float HeatMultiplier`
+  - `float NoiseMultiplier`
+  - `float FuelUseMultiplier`
+  - `float NightVisibilityMultiplier`
+  - `int GadgetMounts`
+  - `bool GadgetUnlocked(Gadget g)`
+  - `int GadgetUses(Gadget g)`
+  - `void UnlockGadget(Gadget g)`
+  - `bool UseGadget(Gadget g)`: spend one use of a gadget today.
+  - `bool HasJoined(CrewMember c)`
+  - `bool IsAboard(CrewMember c)`
+  - `void AddCrew(CrewMember c)`: a companion joins; they take a free station if there is one.
+  - `string SetAboard(CrewMember c, bool aboard)`: put a joined companion at their station, or send them ashore.
+  - `bool UseTea()`: drink a Tea with honey: +Voice.
+  - `bool SpendVoice(float amount)`: spend Voice on a Conviction option in dialogue (GDD §8.4).
+  - `void ChangeIntegrity(float amount)`
+  - `Quote LatestMutatedQuote()`: The newest mutated, uncorrected quote, or null.
+  - `bool CorrectLatestQuote(int district)`: Wren corrects a misquote in conversation: +Integrity, a little Trust in the district (GDD §6.7).
+  - `void Recover()`: a recovery scene clears Shaken (GDD §6.2).
+  - `void Interrogated()`: an interrogation leaves Wren Shaken for the day (GDD §6.2).
+  - `void CustodyNote()`: A note smuggled to the crew through a guard: +1 War Room action tonight.
+  - `void CustodyEscape()`: Escape: custody ends now; Awareness rises and Wren is wanted for a few days.
+  - `void CustodyWait()`: Wait it out: Integrity stays clean and towns that know Lantern Radio trust it more (Prisoner of Conscience).
+
 **CampaignClock.cs**
 - `class SignalState.Simulation.CampaignClock`: calendar rules: acts, Sundays, register close, Election Eve and Day (GDD §3.1).
   - `static bool IsSunday(SimConfig c, int day)`
@@ -536,6 +773,29 @@
   - `PollRow poll`: Canvass result, otherwise null.
 
 ## `Assets/_Game/Scripts/Simulation/Config/`
+
+**BoatConfig.cs**
+- `class SignalState.Simulation.BoatConfig`: boat upgrades, gadgets, crew and P1 custody numbers (GDD §6.2, §7.1a, §7.5–7.7, §10.6).
+  - `int[] moduleCost`: Parts for levels 1..5 (GDD §7.6).
+  - `int[] levelCapByRefit`: Module level cap by refit stage (GDD §7.5).
+  - `float engineSpeedPerLevel`
+  - `float sailSpeedPerLevel`
+  - `float fuelPerLevel`
+  - `float fuelUsePerLevel`
+  - `float transmitterRangePerLevel`
+  - `float antennaHeatPerLevel`
+  - `float silentNoisePerLevel`
+  - `float lightsVisibilityPerLevel`
+  - `int[] gadgetUsesPerDay`: Uses per day, indexed by (GDD §7.7).
+  - `int mountsEarly`: Gadget mounts before / from Refit II (GDD §7.7).
+  - `int maxCrewAboard`
+  - `float teaVoice`: Voice from a Tea with honey (GDD §6.2).
+  - `float lenaStationExposureCut`: Lena at the Recorder station: exposure risk cut for claims aired that day (GDD §7.1a).
+  - `float escapeAwareness`: Escape from custody: Awareness gain and days wanted (GDD §10.6).
+  - `int wantedDays`
+  - `float conscienceTrust`: Waiting custody out: Trust gained in districts that know Lantern Radio (proposed).
+  - `float correctionIntegrity`: Correcting a misquote (GDD §6.7): Integrity gain, and Trust gain in that district (proposed).
+  - `float correctionTrust`
 
 **BroadcastConfig.cs**
 - `class SignalState.Simulation.BroadcastConfig`: tuning for broadcasts, Voice, Integrity, the Fact Desk, Heat and silence (GDD §6.1–6.6).
@@ -595,6 +855,7 @@
   - `float startLean`: Average starting Support.
   - `float[] voterTypeMix`: Relative share of each voter type, indexed by .
   - `string[] localIssues`
+  - `string[] influencerNames`: Story names of each constituency's influencer, in constituency order; empty or missing entries fall back to a generic name.
   - `int actStartDay`: First campaign day of this district's act.
 
 **ElectionConfig.cs**
@@ -688,6 +949,7 @@
   - `ElectionConfig election`
   - `RegimeConfig regime`
   - `WarRoomConfig warRoom`
+  - `BoatConfig boat`
   - `VoterTypeProfile[] voterTypes`
   - `DistrictSetup[] districts`
   - `static SimConfig CreateDefault(Difficulty difficulty = Difficulty.Campaign)`: the GDD's default island (4 districts, 21 seats, 640 households) at the given difficulty.
@@ -786,6 +1048,19 @@
   - `int[] households`
   - `float[] supportGiven`
   - `string text`
+  - `bool lenaRecorded`: Aired with Lena at the Recorder station (lower exposure risk, GDD §7.1a).
+
+**BoatModule.cs**
+- `enum SignalState.Simulation.BoatModule`: the Lantern's nine upgradeable modules (GDD §7.6). Used as an index into .
+
+**BoatState.cs**
+- `class SignalState.Simulation.BoatState`: the Lantern's refit stage, module levels, gadgets and crew (GDD §7.1a, §7.5–7.7).
+  - `int refit`: 0 = the Marigold (Prologue), 1 = Refit I (the Lantern), 2 = Dockyard Refit, 3 = Last Transmitter.
+  - `int[] moduleLevels`
+  - `bool[] gadgetUnlocked`
+  - `int[] gadgetUsesLeft`
+  - `List<CrewMember> joined`: Companions who have joined (whether or not they are aboard).
+  - `List<CrewMember> aboard`: Companions at a station on the boat (at most two, GDD §7.1a).
 
 **BroadcastLength.cs**
 - `enum SignalState.Simulation.BroadcastLength`: broadcast length card (GDD §6.1); sets impact, Voice cost and Heat.
@@ -813,7 +1088,7 @@
   - `float voice`
   - `float integrity`
   - `float awareness`
-  - `bool shaken`
+  - `bool shaken`: True on the day of an interrogation, until a recovery scene or the night (GDD §6.2).
   - `int custodyDaysLeft`
   - `int captures`
   - `bool lenaInCrew`
@@ -824,6 +1099,11 @@
   - `bool loudNight`: A rally or leaflets were ordered tonight (the day is not "quiet" for Awareness).
   - `bool sleepingAboard`
   - `CampaignResources resources`
+  - `BoatState boat`
+  - `string storyState`: Ink story state (JSON), saved with the campaign.
+  - `string objective`: HUD objective line set by the story.
+  - `int extraApTonight`: Extra War Room actions tonight (e.g. a note smuggled out of custody, GDD §10.6).
+  - `int wantedDays`: Days left "wanted" after escaping custody (GDD §10.6).
   - `List<District> districts`
   - `List<Constituency> constituencies`
   - `List<Household> households`
@@ -832,6 +1112,7 @@
   - `List<AiredClaim> claims`
   - `List<RumourWave> rumours`
   - `List<Quote> quotes`
+  - `List<string> salvageTaken`: Ids of salvage already picked up (authored pickups stay gone after a load).
   - `List<string> log`: Messages for today's telegrams and newspaper; cleared at dawn.
   - `int nextClaimId`
   - `int nextQuoteId`
@@ -849,6 +1130,9 @@
   - `float pendingSupport`: Leaflets or a rally planned for tomorrow (GDD §9.2).
   - `float pendingInterest`
   - `bool curfewTomorrow`
+
+**CrewMember.cs**
+- `enum SignalState.Simulation.CrewMember`: companions who can join Wren and take a station on the boat (GDD §7.1a, §11.2).
 
 **District.cs**
 - `class SignalState.Simulation.District`: one of the four districts (GDD §3.1, §4.2); holds the per-district day state.
@@ -871,6 +1155,9 @@
 
 **EvidenceKind.cs**
 - `enum SignalState.Simulation.EvidenceKind`: evidence cards (GDD §6.1). Rumours and Fabrications are checked by the Fact Desk (§6.4).
+
+**Gadget.cs**
+- `enum SignalState.Simulation.Gadget`: deck-mounted gadgets (GDD §7.7). Used as an index into gadget arrays.
 
 **Household.cs**
 - `class SignalState.Simulation.Household`: one household of the opinion simulation; maps 1:1 to a house in the world (GDD §5.1).
@@ -1022,6 +1309,7 @@
   - `static float ExposureChance(CampaignState s, SimConfig c, AiredClaim claim)`: The chance tonight that the regime exposes this claim.
   - `static int RunChecks(CampaignState s, SimConfig c, SimRandom rng, int extraChecks = 0)`: check every unexposed claim once; expose the ones that fail.
   - `static void Expose(CampaignState s, SimConfig c, AiredClaim claim)`: reverse the claim's Support at the backlash rate, cost Integrity, and log the rebuttal.
+  - `static string Rebuttal(AiredClaim claim)`: the state radio's mocking rebuttal line for an exposed claim (shown in telegrams and the newspaper).
 
 **IslandGenerator.cs**
 - `class SignalState.Simulation.IslandGenerator`: build a new campaign's island (districts, constituencies, households, links, influencers) from the config and a seed.
@@ -1058,18 +1346,43 @@
 
 **ComposerPanel.cs**
 - `class SignalState.UI.ComposerPanel` : `MonoBehaviour`: the radio desk: a strip at the bottom of the screen for picking issue, tone, length, evidence and voice cards, then going on air live while the boat keeps sailing (GDD §6.1).
+  - `bool IsOpen`: True while the radio desk is open.
+  - `int ClosedFrame`: Frame on which the desk was last closed (so the same Esc press doesn't also open the pause menu).
   - `void Open()`
   - `void Close()`
 
 **DebugOverlay.cs**
 - `class SignalState.UI.DebugOverlay` : `MonoBehaviour`: the P0 debug overlay: opinion lens on houses (L cycles Support / Fear / Registration) and live readouts of Heat, Awareness, patrols and seats (F1).
 
+**DialoguePanel.cs**
+- `class SignalState.UI.DialoguePanel` : `MonoBehaviour`: shows the story: subtitles with speaker names, choices (Voice costs shown, unaffordable ones greyed), the interrogation duel bars, episode and title cards, comic panels and the opening credits.
+
 **HudPanel.cs**
 - `class SignalState.UI.HudPanel` : `MonoBehaviour`: the day HUD (day, time, Voice, Integrity, Heat, Awareness, fuel, boat state), the talk prompt, and the day-phase keys: talk (E) and end the day (N).
   - `void ShowMessage(string text, float seconds = 6f)`
 
+**SettingsApplier.cs**
+- `class SignalState.UI.SettingsApplier` : `MonoBehaviour`: applies player settings that live outside the UI: ink outline width (shader global), saved key bindings and master volume.
+
+**SettingsPanel.cs**
+- `class SignalState.UI.SettingsPanel` : `MonoBehaviour`: the pause menu with all player settings (GDD §15: subtitles, text size, high contrast, colour-blind palettes, outline width, reduced motion, focus pause, audio, full keyboard rebinding).
+  - `bool IsOpen`
+  - `void Open()`
+  - `void Close()`
+
+**TitleMenu.cs**
+- `class SignalState.UI.TitleMenu` : `MonoBehaviour`: the title screen in the Boot scene (Lantern Tapes framing, GDD §17.1): continue the autosaved tape, start a new one, or quit.
+
+**UiSounds.cs**
+- `class SignalState.UI.UiSounds` : `MonoBehaviour`: typewriter clicks for every button in a UI document (AUDIO_DIRECTION §8).
+
 **WarRoomPanel.cs**
 - `class SignalState.UI.WarRoomPanel` : `MonoBehaviour`: the grey-box War Room night: spend Action Points on crew orders, end the night, read the regime's telegrams, then the Sunday newspaper and the Day 14 summary (GDD §9, §10.2).
+
+**WorkshopSection.cs**
+- `class SignalState.UI.WorkshopSection`: the War Room's workshop and crew column: buy module levels with Parts (GDD §7.5) and choose who is aboard tomorrow (GDD §7.7).
+  - `WorkshopSection(VisualElement root, GameSession session, Action changed)`
+  - `void Refresh()`
 
 **WorldOverlay.cs**
 - `class SignalState.UI.WorldOverlay` : `MonoBehaviour`: draws world-anchored UI: seat names with their current lean over each island, and floating +/− Support numbers over houses when a broadcast lands.

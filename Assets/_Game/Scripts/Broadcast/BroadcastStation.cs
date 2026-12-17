@@ -49,7 +49,9 @@ namespace SignalState.Broadcast
             {
                 var runner = session != null ? session.Runner : null;
                 bool relay = runner != null && district != null && runner.Campaign.State.districts[district.DistrictIndex].relays > 0;
-                return relay ? range * 1.5f : range;
+                float r = relay ? range * 1.5f : range;
+                // Transmitter module: +range per level (GDD §7.6).
+                return runner != null ? r * runner.Campaign.RangeMultiplier : r;
             }
         }
 

@@ -6,7 +6,7 @@ namespace SignalState.Simulation
     /// <summary>Purpose: the one entry point to the simulation: day actions (broadcasts, influencers), the War Room night, dawn, and Election Day.</summary>
     /// <remarks>Usage: <c>Campaign.New(config, seed)</c> or <c>new Campaign(config, loadedState)</c>; the game's CampaignRunner and the balance bot both drive it.
     /// Notes: all randomness comes from <see cref="State"/>.rngState, so a saved campaign replays identically. Not thread-safe.</remarks>
-    public class Campaign
+    public partial class Campaign
     {
         public SimConfig Config { get; }
         public CampaignState State { get; }
@@ -134,7 +134,7 @@ namespace SignalState.Simulation
                 if (e != EvidenceKind.Rumour && e != EvidenceKind.Fabrication) continue;
                 var share = new float[given.Count];
                 for (int i = 0; i < share.Length; i++) share[i] = given[i] / risky;
-                s.claims.Add(new AiredClaim { id = s.nextClaimId++, kind = e, dayAired = s.day, households = reached.ToArray(), supportGiven = share, text = plan.text });
+                s.claims.Add(new AiredClaim { id = s.nextClaimId++, kind = e, dayAired = s.day, households = reached.ToArray(), supportGiven = share, text = plan.text, lenaRecorded = IsAboard(CrewMember.Lena) });
                 if (e == EvidenceKind.Rumour)
                 {
                     var frontier = reached.Count > 30 ? reached.GetRange(0, 30) : reached;
@@ -143,7 +143,7 @@ namespace SignalState.Simulation
             }
 
             // Heat and Awareness (GDD §6.5, §10.1).
-            float heat = b.heat[(int)plan.length] * (dist.relays > 0 ? b.relayHeatShare : 1f);
+            float heat = b.heat[(int)plan.length] * (dist.relays > 0 ? b.relayHeatShare : 1f) * HeatMultiplier;
             bool wasHigh = dist.heat >= b.heatTwoDfBoats;
             dist.heat += heat;
             result.heatAfter = dist.heat;
@@ -225,7 +225,7 @@ namespace SignalState.Simulation
                 var w = Config.warRoom;
                 int ap = w.crewAp + Math.Min(State.resources.volunteers / w.volunteersPerAp, w.maxVolunteerAp);
                 if (InCustody) ap = (int)Math.Floor(ap * Config.regime.custodyAutopilotEfficiency);
-                return ap - State.apUsedTonight;
+                return ap + State.extraApTonight - State.apUsedTonight;
             }
         }
 
@@ -369,6 +369,9 @@ namespace SignalState.Simulation
             if (s.custodyDaysLeft > 0) s.custodyDaysLeft--;
             s.broadcastsToday = 0;
             s.apUsedTonight = 0;
+            s.extraApTonight = 0;
+            if (s.wantedDays > 0) s.wantedDays--;
+            RechargeGadgets();
             s.loudNight = false;
             foreach (var d in s.districts) { d.heat = 0f; d.lockdown = false; d.scouted = false; }
             foreach (var inf in s.influencers) inf.protectedTonight = false;

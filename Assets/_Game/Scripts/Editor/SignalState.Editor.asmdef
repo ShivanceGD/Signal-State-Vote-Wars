@@ -1,7 +1,7 @@
 {
     "name": "SignalState.Editor",
     "rootNamespace": "SignalState.Editor",
-    "references": [
+    "references": ["SignalState.Audio", "Ink-Libraries", "SignalState.Narrative", "Unity.Cinemachine", 
         "SignalState.Core",
         "SignalState.Simulation",
         "SignalState.Broadcast",

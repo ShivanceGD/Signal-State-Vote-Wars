@@ -15,5 +15,7 @@ namespace SignalState.Simulation
         public int[] households = Array.Empty<int>();
         public float[] supportGiven = Array.Empty<float>();
         public string text = "";
+        /// <summary>Aired with Lena at the Recorder station (lower exposure risk, GDD §7.1a).</summary>
+        public bool lenaRecorded;
     }
 }

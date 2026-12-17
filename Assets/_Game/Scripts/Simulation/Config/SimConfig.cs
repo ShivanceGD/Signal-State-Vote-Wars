@@ -17,6 +17,7 @@ namespace SignalState.Simulation
         public ElectionConfig election = new ElectionConfig();
         public RegimeConfig regime = new RegimeConfig();
         public WarRoomConfig warRoom = new WarRoomConfig();
+        public BoatConfig boat = new BoatConfig();
         public VoterTypeProfile[] voterTypes = Array.Empty<VoterTypeProfile>();
         public DistrictSetup[] districts = Array.Empty<DistrictSetup>();
 
@@ -54,6 +55,8 @@ namespace SignalState.Simulation
                     new float[] { 0, 0.1f, 0, 0.2f, 0.35f, 0.35f },
                     new[] { "The closed university press", "The ration queues", "The political prisoners" }),
             };
+            // Story influencers (Bible §5.2, script draft). Lighthouse Point's influencer is a proposal.
+            c.districts[0].influencerNames = new[] { "Abel Finch", "Rosa Vell", "Father Ibbot", "Captain Doran" };
             ApplyDifficulty(c);
             return c;
         }

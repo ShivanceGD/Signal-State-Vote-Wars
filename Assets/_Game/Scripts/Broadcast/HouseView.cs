@@ -90,12 +90,12 @@ namespace SignalState.Broadcast
             if (previewSaturation >= 0f) _saturation = _target = previewSaturation;
             if (!Application.isPlaying || session == null) { Apply(); return; }
             session.WhenReady(Bind);
-            session.LensChanged += OnLens;
+            session.LensChanged += OnLens; session.SettingsChanged += OnSettings;
         }
 
         private void OnDisable()
         {
-            if (session != null) { session.RunnerReady -= Bind; session.LensChanged -= OnLens; }
+            if (session != null) { session.RunnerReady -= Bind; session.LensChanged -= OnLens; session.SettingsChanged -= OnSettings; }
             if (_runner != null) _runner.Changed -= Refresh;
         }
 
@@ -110,6 +110,7 @@ namespace SignalState.Broadcast
         }
 
         private void OnLens(LensMode _) => Apply();
+        private void OnSettings(GameSettings _) => Apply();
 
         private void Refresh()
         {
@@ -148,7 +149,7 @@ namespace SignalState.Broadcast
             body.GetPropertyBlock(_mpb);
             if (lens != LensMode.Off && h != null)
             {
-                _mpb.SetColor(BaseColorId, LensColour(lens, h));
+                _mpb.SetColor(BaseColorId, LensColour(lens, h, session.Settings.colourBlind));
                 _mpb.SetFloat(SaturationId, 1f);
             }
             else if (body.sharedMaterial != null && body.sharedMaterial.HasProperty(SaturationId))
@@ -179,16 +180,17 @@ namespace SignalState.Broadcast
             }
         }
 
-        private static Color LensColour(LensMode lens, Household h)
+        private static Color LensColour(LensMode lens, Household h, ColourBlindMode mode)
         {
+            var (pos, neg) = LensPalette.Pair(mode);
             switch (lens)
             {
                 case LensMode.Support:
-                    return h.support >= 0 ? Color.Lerp(Color.white, new Color(1f, 0.65f, 0.1f), h.support / 100f) : Color.Lerp(Color.white, new Color(0.35f, 0.45f, 0.6f), -h.support / 100f);
+                    return h.support >= 0 ? Color.Lerp(Color.white, pos, h.support / 100f) : Color.Lerp(Color.white, neg, -h.support / 100f);
                 case LensMode.Fear:
                     return Color.Lerp(Color.white, new Color(0.15f, 0.1f, 0.35f), h.fear / 100f);
                 case LensMode.Registration:
-                    return h.registered ? new Color(0.3f, 0.75f, 0.4f) : new Color(0.75f, 0.25f, 0.25f);
+                    return h.registered ? pos : neg;
                 default:
                     return Color.white;
             }

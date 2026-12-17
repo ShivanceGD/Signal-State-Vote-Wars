@@ -59,7 +59,7 @@ SignalState.Editor
 2. Export: tagged lines → a Unity Localization **String Table** collection (`Narrative_<Act>`), with Ink's text as the source-language entry.
 3. Presenter: shows the String Table entry for the line's ID; falls back to Ink's text if missing (dev builds only, with a warning).
 4. Variable slots inside a line (`{days_left}`): written as Smart String placeholders in the table so translators can reorder them.
-5. Voice-over: the same ID is the Addressables key of the voice clip (`VO/<id>`); temporary text-to-speech placeholders use the same keys (development only, roadmap P0 Audio).
+5. Voice-over: the same ID is the Addressables key of the voice clip (`VO/<id>`); the shipping AI voices currently use a key built from speaker + text (`VoiceKey`), see AUDIO_DIRECTION §12.
 6. Estimated effort: about one programmer-week in P1. If it overruns badly, re-run this decision with Yarn Spinner before more than one act is written.
 
 ## 6. Risks

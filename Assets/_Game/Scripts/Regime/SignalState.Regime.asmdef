@@ -4,7 +4,8 @@
     "references": [
         "SignalState.Core",
         "SignalState.Simulation",
-        "SignalState.Broadcast"
+        "SignalState.Broadcast",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -1,7 +1,7 @@
 {
     "name": "SignalState.Narrative",
     "rootNamespace": "SignalState.Narrative",
-    "references": ["SignalState.Core", "SignalState.Simulation"],
+    "references": ["SignalState.Core", "SignalState.Simulation", "SignalState.Boat", "SignalState.Broadcast", "SignalState.Regime", "Ink-Libraries", "Unity.Cinemachine"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

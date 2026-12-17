@@ -14,12 +14,90 @@
                 <ui:Label name="hud-awareness" text="Awareness 0" class="hud-chip" />
                 <ui:Label name="hud-fuel" text="Fuel 100" class="hud-chip" />
             </ui:VisualElement>
+            <ui:Label name="hud-objective" text="" class="hud-objective" />
             <ui:Label name="hud-boat" text="Drift · sail down" class="hud-value" />
             <ui:Label name="hud-hint" text="Hold W ahead · hold S brake/reverse · A/D steer · R/F speed · Space sail · B radio desk · Q repeat last broadcast · E talk · N end the day · Tab opinion lens · F1 debug" class="hud-hint" />
             <ui:Label name="hud-message" text="" class="hud-message" />
         </ui:VisualElement>
 
         <ui:VisualElement name="world-layer" class="world-layer" picking-mode="Ignore" />
+
+        <ui:VisualElement name="comic" class="comic hidden" picking-mode="Ignore">
+            <ui:VisualElement name="comic-frame" class="comic-frame" picking-mode="Ignore">
+                <ui:Label name="comic-id" text="" class="comic-id" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="comic-caption" text="" class="comic-caption" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="duel" class="duel hidden" picking-mode="Ignore">
+            <ui:Label text="PRESSURE" class="duel-label" />
+            <ui:VisualElement class="duel-track"><ui:VisualElement name="duel-pressure" class="duel-fill duel-pressure" /></ui:VisualElement>
+            <ui:Label text="COMPOSURE" class="duel-label" />
+            <ui:VisualElement class="duel-track"><ui:VisualElement name="duel-composure" class="duel-fill duel-composure" /></ui:VisualElement>
+            <ui:Label name="duel-tea" text="The tea is hot." class="duel-tea" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="story" class="story hidden">
+            <ui:Label name="story-speaker" text="" class="story-speaker" />
+            <ui:Label name="story-text" text="" class="story-text" />
+            <ui:VisualElement name="story-choices" class="story-choices" />
+            <ui:Label name="story-hint" text="E / Space / click: continue" class="story-hint" />
+        </ui:VisualElement>
+
+
+        <ui:VisualElement name="settings" class="settings hidden">
+            <ui:VisualElement class="settings-box">
+                <ui:VisualElement class="settings-head">
+                    <ui:Label text="PAUSED · SETTINGS" class="settings-title" />
+                    <ui:Button name="set-resume" text="Resume (Esc)" class="btn-primary" />
+                    <ui:Button name="set-quit" text="Save and quit to title" class="set-quit" />
+                </ui:VisualElement>
+                <ui:ScrollView class="settings-scroll">
+                    <ui:Label text="Text and subtitles" class="set-section" />
+                    <ui:Toggle name="set-subtitles" label="Subtitles" />
+                    <ui:Toggle name="set-speakers" label="Speaker names" />
+                    <ui:Slider name="set-textscale" label="Text size" low-value="0.75" high-value="2" show-input-field="true" />
+                    <ui:Toggle name="set-dyslexia" label="Dyslexia-friendly font" />
+                    <ui:Toggle name="set-contrast" label="High-contrast UI" />
+                    <ui:Label text="Visuals" class="set-section" />
+                    <ui:DropdownField name="set-colourblind" label="Colour-blind palette" />
+                    <ui:Slider name="set-outline" label="Ink outline width" low-value="0" high-value="2" show-input-field="true" />
+                    <ui:Toggle name="set-motion" label="Reduced motion" />
+                    <ui:Toggle name="set-shake" label="Camera shake" />
+                    <ui:Label text="Play" class="set-section" />
+                    <ui:Toggle name="set-focus" label="Pause when the window loses focus" />
+                    <ui:Toggle name="set-toggle" label="Toggle instead of hold (drive ahead stays on)" />
+                    <ui:Label text="Audio" class="set-section" />
+                    <ui:Slider name="set-master" label="Master" low-value="0" high-value="1" />
+                    <ui:Slider name="set-music" label="Music" low-value="0" high-value="1" />
+                    <ui:Slider name="set-effects" label="Effects" low-value="0" high-value="1" />
+                    <ui:Slider name="set-voice" label="Voice" low-value="0" high-value="1" />
+                    <ui:Label text="Controls (keyboard): click a key, then press the new one" class="set-section" />
+                    <ui:VisualElement class="set-row"><ui:Label text="Drive ahead" class="set-label" /><ui:Button name="bind-Throttle-positive" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Brake / reverse" class="set-label" /><ui:Button name="bind-Throttle-negative" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Steer left" class="set-label" /><ui:Button name="bind-Steer-negative" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Steer right" class="set-label" /><ui:Button name="bind-Steer-positive" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Speed notch up" class="set-label" /><ui:Button name="bind-GearUp" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Speed notch down" class="set-label" /><ui:Button name="bind-GearDown" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Sail up / down" class="set-label" /><ui:Button name="bind-ToggleSail" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Radio desk / go on air" class="set-label" /><ui:Button name="bind-Broadcast" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Repeat last broadcast" class="set-label" /><ui:Button name="bind-RepeatBroadcast" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Talk" class="set-label" /><ui:Button name="bind-Interact" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Gadget 1" class="set-label" /><ui:Button name="bind-Gadget1" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Gadget 2" class="set-label" /><ui:Button name="bind-Gadget2" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Tea with honey" class="set-label" /><ui:Button name="bind-UseTea" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="End the day" class="set-label" /><ui:Button name="bind-EndDay" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:VisualElement class="set-row"><ui:Label text="Opinion lens" class="set-label" /><ui:Button name="bind-ToggleLens" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:Button name="set-resetbinds" text="Reset all keys" class="set-quit" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="credits" text="" class="credits hidden" picking-mode="Ignore" />
+
+        <ui:VisualElement name="card" class="card-screen hidden" picking-mode="Ignore">
+            <ui:Label name="card-reel" text="" class="card-reel" />
+            <ui:Label name="card-text" text="" class="card-text" />
+        </ui:VisualElement>
 
         <ui:Label name="talk-prompt" text="" class="talk-prompt hidden" picking-mode="Ignore" />
 
@@ -95,6 +173,27 @@
                     <ui:Label name="wr-log" text="" class="mono" />
                     <ui:Label text="Telegrams" class="panel-sub" />
                     <ui:Label name="wr-telegrams" text="" class="telegram" />
+                </ui:VisualElement>
+                <ui:VisualElement class="panel-col">
+                    <ui:Label text="Amos's workshop" class="panel-sub" />
+                    <ui:Label name="ws-info" text="" class="mono" />
+                    <ui:Button name="ws-Engine" text="Engine (motor speed)" class="ws-row" />
+                    <ui:Button name="ws-SailRigging" text="Sail rigging (sail speed)" class="ws-row" />
+                    <ui:Button name="ws-Hull" text="Hull" class="ws-row" />
+                    <ui:Button name="ws-FuelTanks" text="Fuel tanks (capacity, use)" class="ws-row" />
+                    <ui:Button name="ws-Transmitter" text="Transmitter (range)" class="ws-row" />
+                    <ui:Button name="ws-Antenna" text="Antenna (less Heat)" class="ws-row" />
+                    <ui:Button name="ws-SilentGear" text="Silent gear (quieter)" class="ws-row" />
+                    <ui:Button name="ws-Cargo" text="Cargo hold" class="ws-row" />
+                    <ui:Button name="ws-LightsSignals" text="Lights and signals (harder to spot)" class="ws-row" />
+                    <ui:Label text="Crew aboard tomorrow (stations)" class="panel-sub" />
+                    <ui:Label name="crew-info" text="" class="mono" />
+                    <ui:Toggle name="crew-Amos" label="Amos" class="crew-row" />
+                    <ui:Toggle name="crew-Pell" label="Pell" class="crew-row" />
+                    <ui:Toggle name="crew-Lena" label="Lena" class="crew-row" />
+                    <ui:Toggle name="crew-Mags" label="Mags" class="crew-row" />
+                    <ui:Toggle name="crew-Tobias" label="Tobias" class="crew-row" />
+                    <ui:Toggle name="crew-Varro" label="Varro" class="crew-row" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="panel-buttons">

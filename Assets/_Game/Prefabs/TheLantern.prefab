@@ -513,6 +513,7 @@ GameObject:
   - component: {fileID: 1251650080364235993}
   - component: {fileID: 864855306216005395}
   - component: {fileID: 8803608754159762908}
+  - component: {fileID: 165046359928569272}
   m_Layer: 0
   m_Name: TheLantern
   m_TagString: Untagged
@@ -652,6 +653,26 @@ MonoBehaviour:
   rangeRing: {fileID: 4307737303345986210}
   ringColour: {r: 1, g: 0.72, b: 0.3, a: 1}
   idleRingAlpha: 0.18
+--- !u!114 &165046359928569272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8356043618318572786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db1537527b39f01418b36079e566e25a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SignalState.Regime::SignalState.Regime.GadgetLauncher
+  session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
+  actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  decoyBuoyPrefab: {fileID: 1541168802614297238, guid: 1d8ce907196ffa64ab8878dbc1f9a257, type: 3}
+  decoyRadius: 15
+  decoySeconds: 5
+  decoyLifetime: 20
+  jamRange: 40
+  jamSeconds: 3
 --- !u!1 &8965809212057965999
 GameObject:
   m_ObjectHideFlags: 0

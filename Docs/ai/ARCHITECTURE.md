@@ -35,6 +35,16 @@ Input is keyboard only (legacy). Removed: `HuggingFaceTextToSpeech.cs` (2026-12-
 - **Editor tools:** `P0SceneBuilder` (Tools > Signal State > P0 > Build Grey-box Scenes: prefabs, materials, scenes; re-running overwrites them), `HouseholdAuthoring`, `SimConfigAssetCreator`, `BalanceBotRunner`, `CodeMapGenerator`, `BuildScript`.
 - **Shaders:** `SignalState/Toon` (ramp, `_Saturation`, rim, ink outline pass, own shadow/depth passes) and `SignalState/LightCone` in `Assets/_Game/Art/Shaders/`.
 - **Scenes now:** `Boot` → loads `Core`, `UI`, `District_FishersReach` additively. `Test_StyleTest`, `Test_LanternStress` are Editor-only. Camera is a simple chase `BoatCamera` that turns with the boat (no Cinemachine yet). Broadcasts are live: `BroadcastStation.StartAir` → timer → `AirEnded(result, per-house deltas)`; seizure or night cancels.
+
+**Status (P1 build side, 2026-12-18):**
+- **Narrative** (`SignalState.Narrative`, refs Ink-Libraries + Cinemachine): `StoryDirector` (implements `Core.IStoryPlayer`, registered in `GameSession.Story`; plays knots from `SignalState.json`, binds the externals of `Docs/Narrative/INK_CONTRACT.md`, holds the clock while a scene plays, suspends on `#wait:` until `RaiseEvent`), `ActOneBeats` (pure scheduler: which knot on which trigger/day, from Ink visit counts), `StoryLine`/`StoryChoice`/`StoryTags`, `SetPieceDirector` + `StoryGoal` (district side of `#sail`/`#fog`/`#wait`), `InteriorDirector` + `InteriorSet` (additive interior scenes, Cinemachine priorities), `StoryAudio` + `AudioCueLibrary`, `ComicPanelLibrary`.
+- **Cross-scene rule:** Core-scene objects (story) and UI-scene objects (dialogue) never reference each other in the Inspector; UI finds the story through `GameSession.Story`, and the story waits until something listens before it starts a knot.
+- **Simulation additions:** `Campaign` is `partial` (`CampaignBoatAndStory.cs`: modules, gadgets, crew, salvage, tea, quotes, custody choices); `BoatState`, `BoatConfig`, `Gadget`, `BoatModule`, `CrewMember`.
+- **Unity additions:** `GadgetLauncher` (Regime), `SalvagePickup`, `ReefHazard` (Boat), `SettingsPanel`, `SettingsApplier`, `TitleMenu`, `DialoguePanel`, `WorkshopSection` (UI), `GameSettings`/`LensPalette`/`ColourBlindMode` (Core; `settings.json`).
+- **Audio** (`SignalState.Audio`, new): `GameplayAudio` (Core scene: music by state, sea ambience, engine loop, event sounds). `StoryAudio` plays story cues and each spoken line's voice from `VoiceLibrary`, keyed by `VoiceKey` (sha1 of speaker + text; same as `Tools/audio/vo_manifest.py`). Components look clips up by id in `Data/Story/AudioCues.asset`; **Tools > Signal State > Audio > Link Audio** fills it and `VoiceLines.asset` from `Assets/_Game/Audio/{Music,SFX,Ambience,VO}`. `UiSounds` clicks on UI buttons.
+- **Camera:** Cinemachine brain on the main camera; `CM_Chase` follows the Lantern; interior cameras win by priority (cut blends). `BoatCamera` remains for old scenes only.
+- **Scenes:** `Boot` (title) → `Core`, `UI`, `District_FishersReach`; interiors `Int_Lighthouse`, `Int_InterrogationRoom` (interrogation + cell), `Int_Archive` load on demand. Built by `VerticalSliceBuilder` (Tools > Signal State > P1), which runs `P0SceneBuilder` first. `StoryCompiler` (Tools > Signal State > Compile Story) compiles the Ink.
+
 ```
 Assets/_Game/
   Scripts/

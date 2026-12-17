@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d696a1f9cc7a8a4e8d6fa9c57c5acd7, type: 3}
+  m_Name: ComicPanels
+  m_EditorClassIdentifier: SignalState.Narrative::SignalState.Narrative.ComicPanelLibrary
+  panels:
+  - id: p2_harbour_1945
+    image: {fileID: 0}
+  - id: p2_quay_boy
+    image: {fileID: 0}
+  - id: p3_harbour_1948
+    image: {fileID: 0}
+  - id: p3_notices
+    image: {fileID: 0}
+  - id: p3_wren_quay
+    image: {fileID: 0}
+  - id: p4_grey_boat
+    image: {fileID: 0}
+  - id: p4_pier_arrest
+    image: {fileID: 0}
+  - id: p4_radio_broken
+    image: {fileID: 0}
+  - id: p4_valve
+    image: {fileID: 0}
+  - id: p4_wren_arrives
+    image: {fileID: 0}
+  - id: stinger_fact_desk_office
+    image: {fileID: 0}
+  - id: stinger_fact_desk_poster
+    image: {fileID: 0}
+  - id: stinger_fact_desk_transcript
+    image: {fileID: 0}
+  - id: stinger_fact_desk_underline
+    image: {fileID: 0}

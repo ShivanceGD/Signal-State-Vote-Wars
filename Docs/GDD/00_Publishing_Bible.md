@@ -129,7 +129,7 @@ All third-party SDK calls go through a single **`PlatformServices`** interface (
 | LowPolyMedievalPropsLite | Asset Store, probably | Check the licence; add credit if required |
 | TextMesh Pro example assets | Unity package | Delete `TextMesh Pro/Examples & Extras` from the build (it adds size) |
 | Fonts in `Assets/Assets/Fonts` | ⚠️ Unknown | Check the licences or replace them with OFL fonts (see the Art Bible) |
-| **AI-made content** (ElevenLabs voices and sound effects, Beatoven music, Layer/Grok/Ideogram images) | ⚠️ **Licence depends on your subscription plan** | Check that each tool's plan **allows commercial use** at the time each asset was made; keep receipts and generation records. **Steam requires an AI content disclosure** in the Content Survey; other stores may ask as well |
+| **AI-made content** (ElevenLabs voices and sound effects, Beatoven music, Layer/Grok/Ideogram images) | ⚠️ **Licence depends on your subscription plan** | Check that each tool's plan **allows commercial use** at the time each asset was made; keep receipts and generation records. **Steam requires an AI content disclosure** in the Content Survey; other stores may ask as well. **The shipping game uses Ludo-generated character voices, music and sound effects** (decision 2026-12-18): the disclosure must say so |
 | `HuggingFaceTextToSpeech.cs` | ⚠️ Contains an API-key field | **Delete it** from the project; never ship API keys in a client |
 | Game name "Signal State" | — | Search trademarks and store listings for conflicts before paying for marketing |
 | Credits screen | Missing | Required: team, asset authors (CC-BY), fonts, music, AI tools if their licences require credit, Unity splash (depends on Unity licence tier) |

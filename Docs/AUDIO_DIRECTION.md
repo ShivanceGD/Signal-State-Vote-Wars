@@ -125,7 +125,7 @@ Each radio in the world reproduces the transmitted signal with:
 
 ### 5.1 Scope (GDD §17.5)
 - About 20 voiced characters and about 12,000 lines (the GDD is the source; update this table if it changes).
-- **Human actors for every final voice.** No AI or text-to-speech voice ships (§12).
+- **AI-designed voices ship** (decision 2026-12-18, §12). Each character has one voice designed from a written description; no cloning or imitation of any real person.
 - English voice; other languages are subtitles only (GDD §2).
 
 ### 5.2 Wren's three takes
@@ -148,7 +148,8 @@ Wren's Voice is a physical resource (GDD §6.2). The player must *hear* it.
 
 **Actor safety:** hoarseness is **performed, never real.** Record hoarse and shaken takes in short blocks at the end of a session, with breaks and water. Never ask an actor to damage their voice to sound tired. The voice director stops the session if the actor reports strain.
 
-### 5.3 Casting notes
+### 5.3 Voice design notes
+These briefs now guide the AI voice designs (`Tools/audio/voice_designs.json`); they still apply if any role is later recorded by an actor.
 General:
 - Cast for **voice and acting first**. Radio-drama and stage experience is a plus: the game is about speaking to an audience.
 - **Accents:** the Halvern Isles are fictional. Build an **invented accent family** with a dialect coach: one shared island base, small district colourings (Fisher's Reach softer, Foundry Bay clipped, Capital Harbour polished). Do not map villains or heroes onto a recognisable real-world regional accent.
@@ -334,8 +335,18 @@ Microphone Mode (GDD §6.8) is optional and **off by default**.
 
 ---
 
-## 12. Temporary voice plan (development only)
-Grey-box and P0–P1 builds need voice before actors are cast. The rules:
+## 12. AI voice plan (shipping)
+**Decision (2026-12-18):** the user chose to ship AI-generated voices instead of casting actors. This replaces the earlier "development only" rule. The rules now:
+
+1. **Shipping voices are AI-designed** with the Ludo voice tools (Ludo Pro plan: commercial licence, no attribution). Files: `Assets/_Game/Audio/VO/<Character>/VO_<Character>_<key>`, where `key` is the line key (`VoiceKey`, `Tools/audio/vo_manifest.py`). Re-voice a line by regenerating that file; **Tools > Signal State > Audio > Link Audio** relinks.
+2. **One voice per character, designed from a written description.** Prompts live in `Tools/audio/voice_designs.json`. Never clone or imitate a real person, actor or public figure, and never use "sounds like" prompts.
+3. **Keep the generation records** (prompts, job IDs, plan and date) in `Tools/audio/` as proof of the licence.
+4. **Steam AI disclosure:** the Content Survey must say that voices, music and sound effects are AI-generated (Publishing Bible §6). Credits name the tool if its terms ever require it.
+5. **Wren's hoarse and shaken takes (§5.2)** are generated as separate takes with delivery notes, using the same voice design.
+6. **Quality bar:** every line is listened to before a content lock; bad reads are regenerated with a delivery note. Lines whose text is filled in at runtime are written as fixed variants or left unvoiced (subtitles only).
+7. **The jam's ElevenLabs clips** stay listed in `ASSET_LICENSES.md` as unsafe to ship and are removed.
+
+The earlier development-only rules, kept for the record:
 
 1. **Text-to-speech (TTS) placeholders are allowed in development builds only.** They must **never ship**: not in a release build, not in the demo, not in a trailer, a store page, a press build or a festival build.
 2. **Tag everything temporary.** Every placeholder voice file is named `TEMP_VO_<Character>_<LineID>` and lives under one `TEMP_VO` folder, so it is easy to find and delete.
@@ -346,6 +357,10 @@ Grey-box and P0–P1 builds need voice before actors are cast. The rules:
 7. **The jam's ElevenLabs clips are being replaced.** They are listed in `ASSET_LICENSES.md` as unsafe to ship (commercial use depends on the plan used when they were made, and the final game uses human actors: GDD §17.5). They may be used as temporary voice in development until the new placeholders exist, then removed.
 8. **Disclosure:** if any AI-generated audio is still in a build shown to the public by mistake, treat it as a release blocker and fix it; the Steam AI disclosure (Publishing Bible §6) describes only what actually ships.
 9. **Done when:** the P1 exit gate says "no placeholder art, audio or voice in the slice" (Production Roadmap P1) and P4 Beta says "no placeholders" anywhere.
+
+---
+
+**Status (2026-12-18):** voices for all 214 spoken Act I / Prologue lines were generated with Ludo voice design (one designed voice per character, no cloning of real people) under `Assets/_Game/Audio/VO/`; they are the shipping voices (§12). Prompts and voice descriptions: `Tools/audio/voice_designs.json`; line list: `Tools/audio/vo_manifest.json` (rebuild with `python -I Tools/audio/vo_manifest.py`). The P0–P1 score, effects and ambience were also generated (prompts in `Tools/audio/audio_jobs.json`); they follow §3 (original melodies, no real anthems) and may ship with the Steam AI disclosure.
 
 ---
 
@@ -367,8 +382,8 @@ Grey-box and P0–P1 builds need voice before actors are cast. The rules:
 | Phase | Audio work | Done when |
 |---|---|---|
 | **P0** | This document · temporary voice rules in force · grey-box sounds for the engine ring, bells, dogs, gulls, patrol states · radio chain prototype (Clarity → static) · audio engine decision | The grey-box loop can be played by ear; Clarity is audible |
-| **P1** | Main theme · Act I score · cast and record Wren, Amos, Pell, Lena, the Whisper and Act I Hale addresses · full radio chain · Fisher's Reach audio pass (district pipeline step 7) · subtitles | **No placeholder audio or voice in the slice** |
+| **P1** | Main theme · Act I score · AI voices for Wren, Amos, Pell, Lena, the Whisper and Act I Hale addresses (§12) · full radio chain · Fisher's Reach audio pass (district pipeline step 7) · subtitles | **Every spoken slice line voiced and listened to** |
 | **P2** | Trailer mixes (§9.2) · theme for the teaser | Trailer passes the loudness target |
-| **P3** | Recording blocks per act after each script lock · remaining score and the vocal theme song · audio pass per district | All content has final audio (placeholders allowed until Beta) |
-| **P4** | Final mix and loudness pass · all accessibility features · remove every `TEMP_VO` file | Beta: zero placeholders |
+| **P3** | AI voice generation per act after each script lock · remaining score and the vocal theme song · audio pass per district | All content has final audio (placeholders allowed until Beta) |
+| **P4** | Final mix and loudness pass · all accessibility features · listen-through of every voice line | Beta: zero placeholders |
 | **P5–P6** | Soundtrack release (Director's Edition) · fixes | — |

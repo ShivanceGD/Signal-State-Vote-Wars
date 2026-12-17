@@ -1,0 +1,90 @@
+# Ink contract: how the story files talk to the game
+
+The agreement between the Ink story (`Assets/_Game/Narrative/Ink/`) and the C# side (`SignalState.Narrative`). Writers and programmers both follow it. Change it here first.
+
+## Files
+- `Assets/_Game/Narrative/Ink/SignalState.ink`: the **master file**. It only declares globals and `INCLUDE`s the others; the Ink package compiles it to `SignalState.json` on import.
+- One file per part: `Prologue.ink`, `ActI_*.ink` (one per script scene or small group), `Systems.ink` (reusable knots: influencer talk, custody, recovery).
+- Text follows the Bible Part 10 writing rules. Wren is **they/them**. No violence. Fictional places and people only.
+
+## Lines
+- `Name: text` is a spoken line; the part before the first `: ` is the speaker shown in the subtitle (`Wren: The tide's turning.`). Allowed speaker names: Wren, Amos, Pell, Lena, Rosa, Ibbot, Doran, Varro, Whisper, Hale, Archivist, Guard, Cellmate, Radio, plus one-off names.
+- A line with no `Name: ` is narration or a stage note, shown in italics.
+- Keep lines short (under 200 characters) so subtitles stay readable.
+
+## Tags (put them at the end of the line they belong to)
+| Tag | Meaning |
+|---|---|
+| `#card:Episode 1: Easier to See` | Show an episode card (full screen, a few seconds) |
+| `#title` | Show the late title card "SIGNAL STATE" |
+| `#panel:<id>` | Show a comic story panel; the line's text is its caption. ids are lower_snake_case, e.g. `#panel:p2_harbour_1945` |
+| `#panel:end` | Close the comic panels and go back to the world |
+| `#scene:<name>` | Load an interior behind the dialogue: `lighthouse`, `interrogation`, `cell`, `archive`, `none` |
+| `#wait:<event>` | Pause the story until the game raises the event. Events: `arrived_bay`, `first_broadcast`, `escaped_fog`, `docked` |
+| `#sail:<goal>` | Close the dialogue and give the player the boat, with an objective marker at a named goal: `cave_to_bay`, `fog_escape`. Always followed by a `#wait:` line |
+| `#fog:on` / `#fog:off` | Fog bank for the fog chase |
+| `#credits:start` / `#credits:end` | Opening credits over the first sail |
+| `#duel:start` / `#duel:end` | Show the Pressure / Composure bars and the tea timer (Tea Duel, interrogations) |
+| `#sfx:<id>` / `#music:<id>` / `#vo:<id>` | Audio cues (placeholders until recorded) |
+| `#objective:<text>` | Set the HUD objective line |
+
+**Choice tags** (after the choice text, on the same line, before any `]`):
+- `#answer:truthful`, `#answer:evasive`, `#answer:defiant`, `#answer:lie`: answer type in duels (GDD §10.7).
+- `#cost:<n>`: a Conviction option costing n Voice (GDD §8.4). The game greys it out if Wren has less Voice. Also call `spend_voice(n)` inside the choice.
+- Requirements are written visibly in the choice text in square brackets, e.g. `[Voice 10]`, `[Evidence: Testimony]` (GDD §8.4: checks are visible).
+
+## External functions (implemented in C#; declare them with `EXTERNAL` in the master file)
+| Function | Returns | Effect |
+|---|---|---|
+| `voice()` | int | Wren's Voice 0..100 |
+| `spend_voice(n)` | bool | Spends n Voice; false (and no change) if not enough |
+| `integrity()` | int | Integrity 0..100 |
+| `change_integrity(n)` | | Adds n (may be negative) |
+| `evidence(kind)` | int | Count of "Fact", "Testimony", "Rumour" or "Fabrication" |
+| `gain_evidence(kind)` | | +1 of that kind |
+| `discover_issue(constituency)` | string | Discovers the next local issue of that constituency; returns its name ("" if none left) |
+| `win_influencer(name)` | bool | Tries to win the influencer of that constituency (e.g. "Gull Haven") |
+| `support(constituency)` | int | Average Support of a constituency, −100..100 |
+| `day()` | int | Campaign day |
+| `awareness()` | int | Regime Awareness |
+| `add_crew(name)` | | "Pell" or "Lena" joins the crew |
+| `unlock_gadget(name)` | | "DecoyBuoy" or "Jammer" |
+| `gain_parts(n)` | | +n Parts |
+| `gain_tea()` | | +1 Tea with honey |
+| `refit(stage)` | | 1 = Refit I (the Lantern) |
+| `latest_quote()` | string | Text of the most recent mutated quote ("" if none) |
+| `correct_quote()` | bool | Corrects the latest mutated quote (+2 Integrity); false if none |
+| `custody_note()` | | Smuggled note: +1 War Room action tonight |
+| `custody_escape()` | | Ends custody early; Awareness +15; wanted for 3 days |
+| `custody_wait()` | | Waits it out: Prisoner of Conscience (+Trust in Fisher's Reach) |
+| `custody_days()` | int | Custody days left |
+| `recover()` | | Clears Shaken (recovery scene) |
+
+## Globals the game reads or writes
+- Story flags are Ink `VAR`s (saved with the story state). Use the names in `Script_Prologue_ActI.md` "Flags set in this draft" (e.g. `a1_pell_recruit`).
+- `VAR pressure = 0` and `VAR composure = 10`: duel bars. The game adds 1 to `pressure` each time the tea cools a step; the story ends the duel when `pressure >= 10` or `composure <= 0`.
+- `VAR current_influencer = ""`: set by the game before `-> talk_influencer` (constituency name).
+
+## Knots the game calls (entry points)
+| Knot | When the game starts it |
+|---|---|
+| `prologue` | New game (Day 0). Runs the Prologue through the first broadcast and the title card, ends at dawn of Day 1 |
+| `act1_day1` | Day 1 morning |
+| `rosa_cafe` | Talking to Gull Haven's influencer the first time (Rosa Vell) |
+| `ibbot` | Talking to Netmakers' Row's influencer the first time (Father Ibbot) |
+| `doran` | Talking to Kettle Isle's influencer the first time (Captain Doran), Day 8+ |
+| `lighthouse_point` | Talking to Lighthouse Point's influencer the first time |
+| `pell_recruit` | Day 2–6, first morning after Day 2 (radio message from the reeds) |
+| `gambit_clues` | Night of Day 4 |
+| `tea_duel` | Day 5–9: the first capture, or dawn of Day 9 if none happened (friendly questioning at Gull Haven harbour) |
+| `lena_recruit` | Day 6–11, first morning after the Tea Duel |
+| `fog_chase` | Morning of Day 10 |
+| `refit_one` | Night of Day 12 |
+| `sunday_paper_1` / `sunday_paper_2` | Before the Day 7 / Day 14 newspaper (a few reaction lines) |
+| `stinger_fact_desk` | After the Day 7 newspaper |
+| `act1_ending` | Day 14 night, before the Act I poll |
+| `talk_influencer` | Any later talk with an influencer (uses `current_influencer`) |
+| `custody_day` | Each morning in custody |
+| `shaken_recovery` | Night after an interrogation, if Shaken |
+
+Every knot ends with `-> DONE` (never `-> END`) so the game can call the next one.

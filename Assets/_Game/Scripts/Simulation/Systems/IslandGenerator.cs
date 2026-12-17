@@ -123,6 +123,15 @@ namespace SignalState.Simulation
             }
         }
 
+        private static string InfluencerName(SimConfig config, CampaignState s, Constituency con)
+        {
+            var setup = config.districts[con.district];
+            int local = con.id - s.districts[con.district].firstConstituency;
+            return local < setup.influencerNames.Length && !string.IsNullOrEmpty(setup.influencerNames[local])
+                ? setup.influencerNames[local]
+                : "Influencer of " + con.name;
+        }
+
         private static void BuildInfluencers(CampaignState s, SimConfig config, SimRandom rng)
         {
             foreach (var con in s.constituencies)
@@ -136,7 +145,7 @@ namespace SignalState.Simulation
                     int hh = con.firstHousehold + (start + k) % con.householdCount;
                     if (hh != home) network.Add(hh);
                 }
-                var inf = new Influencer { id = s.influencers.Count, name = "Influencer of " + con.name, household = home, constituency = con.id, network = network.ToArray() };
+                var inf = new Influencer { id = s.influencers.Count, name = InfluencerName(config, s, con), household = home, constituency = con.id, network = network.ToArray() };
                 s.influencers.Add(inf);
                 foreach (int hh in inf.network) s.households[hh].influencer = inf.id;
             }

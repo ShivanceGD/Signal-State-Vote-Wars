@@ -1,6 +1,7 @@
 using SignalState.Boat;
 using SignalState.Broadcast;
 using SignalState.Core;
+using SignalState.Regime;
 using SignalState.Simulation;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -18,8 +19,9 @@ namespace SignalState.UI
         [Tooltip("How close the boat must be to talk to the people in a house (grey-box stand-in for docking and walking).")]
         [SerializeField] private float talkDistance = 14f;
 
-        private Label _day, _time, _act, _voice, _integrity, _heat, _awareness, _fuel, _boat, _message, _prompt;
-        private InputAction _open, _endDay;
+        private Label _day, _time, _act, _voice, _integrity, _heat, _awareness, _fuel, _boat, _message, _prompt, _objective;
+        private InputAction _open, _endDay, _tea;
+        private GadgetLauncher _gadgets;
         private float _nextRefresh, _messageUntil;
         private LanternBoatController _boatCtl;
         private BroadcastStation _station;
@@ -33,15 +35,22 @@ namespace SignalState.UI
             _awareness = root.Q<Label>("hud-awareness"); _fuel = root.Q<Label>("hud-fuel"); _boat = root.Q<Label>("hud-boat");
             _message = root.Q<Label>("hud-message");
             _prompt = root.Q<Label>("talk-prompt");
+            _objective = root.Q<Label>("hud-objective");
             var map = actions.FindActionMap("Lantern", true);
             map.Enable();
             _open = map.FindAction("Interact", true);
             _endDay = map.FindAction("EndDay", true);
+            _tea = map.FindAction("UseTea", true);
             session.WhenReady(r => { r.Captured += OnCaptured; r.Broadcasted += OnBroadcast; });
         }
 
+        private void OnSalvage(int parts) => ShowMessage($"Salvage hauled aboard: +{parts} Parts.", 3.5f);
+        private void OnReef() => ShowMessage("Scraped a reef! The Lantern lurches; fuel spent on repairs.", 4f);
+
         private void OnDisable()
         {
+            SignalState.Boat.SalvagePickup.Taken -= OnSalvage;
+            SignalState.Boat.ReefHazard.Scraped -= OnReef;
             if (session.Runner != null) { session.Runner.Captured -= OnCaptured; session.Runner.Broadcasted -= OnBroadcast; }
         }
 
@@ -64,17 +73,30 @@ namespace SignalState.UI
             if (_boatCtl != null || session.PlayerBoat == null) return;
             _boatCtl = session.PlayerBoat.GetComponent<LanternBoatController>();
             _station = session.PlayerBoat.GetComponent<BroadcastStation>();
+            _gadgets = session.PlayerBoat.GetComponent<GadgetLauncher>();
+            if (_gadgets != null) _gadgets.Fired += msg => ShowMessage(msg, 4f);
+            SignalState.Boat.SalvagePickup.Taken += OnSalvage;
+            SignalState.Boat.ReefHazard.Scraped += OnReef;
         }
+
+        private VisualElement _hudRoot;
 
         private void Update()
         {
             var runner = session.Runner;
             if (runner == null) return;
             FindBoat();
-            if (!runner.IsNight && !runner.Paused && !runner.SliceFinished)
+            var story = session.Story;
+            bool storyBusy = story != null && (story.IsPlaying || story.EndedFrame == Time.frameCount);
+            // Story scenes are full-screen moments: the HUD steps back while one plays.
+            _hudRoot ??= document.rootVisualElement.Q("hud");
+            if (_hudRoot != null) _hudRoot.style.display = story != null && story.IsPlaying ? DisplayStyle.None : DisplayStyle.Flex;
+            if (!runner.IsNight && !runner.Paused && !runner.SliceFinished && !runner.CustodyDay && !storyBusy)
             {
                 if (_open.WasPressedThisFrame()) Talk(runner);
                 if (_endDay.WasPressedThisFrame()) runner.BeginNight();
+                if (_tea.WasPressedThisFrame())
+                    ShowMessage(runner.Campaign.UseTea() ? "Tea with honey: Voice +15." : "No Tea with honey left.", 3f);
             }
             if (Time.time >= _messageUntil) _message.text = "";
             if (Time.time < _nextRefresh) return;
@@ -97,6 +119,7 @@ namespace SignalState.UI
             if (inf == null) { ShowMessage("Nobody to talk to here. Sail up to a house with an amber flag.", 4f); return; }
             if (_talkedDay.TryGetValue(inf.id, out int day) && day == camp.State.day) { ShowMessage($"You already spoke with {inf.name} today.", 4f); return; }
             _talkedDay[inf.id] = camp.State.day;
+            if (session.Story != null) { session.Story.TalkToInfluencer(inf.id); return; }
             // Grey-box stand-in for on-foot conversations (GDD §8): learn a local issue and a testimony, and try to win them over.
             var issue = camp.State.localIssues.Find(li => li.district == camp.State.households[inf.household].district && !li.discovered);
             if (issue != null) camp.DiscoverLocalIssue(issue.id);
@@ -113,19 +136,37 @@ namespace SignalState.UI
             _prompt.EnableInClassList("hidden", near == null);
             if (near != null) _prompt.text = $"E: talk to {near.name}" + (near.won ? " (with you)" : "");
             var s = runner.Campaign.State;
-            int h = Mathf.FloorToInt(runner.Hour), m = Mathf.FloorToInt((runner.Hour - h) * 60f);
+            float hour = runner.DisplayHour;
+            int h = Mathf.FloorToInt(hour), m = Mathf.FloorToInt((hour - h) * 60f);
+            _objective.text = string.IsNullOrEmpty(s.objective) ? "" : "► " + s.objective;
             _day.text = $"DAY {s.day}";
             _time.text = runner.IsNight ? "NIGHT" : $"{h:00}:{m:00}";
             _act.text = $"Act {Roman(runner.Campaign.Act)} · {s.districts[runner.Campaign.ActDistrict].name} · {s.electionDay - s.day} days to the vote";
-            _voice.text = $"Voice {s.voice:0}" + (runner.Campaign.Hoarse ? " (hoarse)" : "");
+            _voice.text = $"Voice {s.voice:0}" + (runner.Campaign.Hoarse ? " (hoarse)" : "") + (s.shaken ? " (shaken)" : "") + (s.resources.teaWithHoney > 0 ? $" · tea ×{s.resources.teaWithHoney} (H)" : "");
             _integrity.text = $"Integrity {s.integrity:0}";
             int d = _station != null ? _station.DistrictIndex : 0;
-            _heat.text = $"Heat {s.districts[d].heat:0}" + (s.districts[d].lockdown ? " LOCKDOWN" : "");
+            float anticipation = runner.Campaign.Anticipation(d);
+            _heat.text = $"Heat {s.districts[d].heat:0}" + (s.districts[d].lockdown ? " LOCKDOWN" : "") + (anticipation > 1f ? $" · Anticipation ×{anticipation:0.0}" : "") + (s.wantedDays > 0 ? $" · WANTED {s.wantedDays}d" : "");
             _awareness.text = $"Awareness {s.awareness:0} ({runner.Campaign.Stance})";
             _fuel.text = $"Fuel {s.resources.fuel:0}";
             if (_boatCtl != null)
                 _boat.text = $"{_boatCtl.DriveName} · sail {(_boatCtl.SailUp ? $"up ({_boatCtl.SailEfficiency * 100f:0}% wind)" : "down")} · speed {_boatCtl.Speed:0.0} · noise {_boatCtl.NoiseRadius:0} m"
-                             + (s.custodyDaysLeft > 0 ? $" · in custody {s.custodyDaysLeft} day(s)" : "");
+                             + (s.custodyDaysLeft > 0 ? $" · in custody {s.custodyDaysLeft} day(s)" : "")
+                             + (s.boat.aboard.Count > 0 ? " · crew: " + string.Join(", ", s.boat.aboard) : "")
+                             + GadgetText();
+        }
+
+        private string GadgetText()
+        {
+            if (_gadgets == null || session.Runner == null) return "";
+            var camp = session.Runner.Campaign;
+            string text = "";
+            for (int slot = 0; slot < 2; slot++)
+            {
+                var g = _gadgets.InSlot(slot);
+                if (g != null) text += $" · [{slot + 1}] {GadgetLauncher.Name(g.Value)} ×{camp.GadgetUses(g.Value)}";
+            }
+            return text;
         }
 
         private static string Roman(int act) => act switch { 0 => "0", 1 => "I", 2 => "II", 3 => "III", 4 => "IV", _ => "V" };

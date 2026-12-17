@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="GameUI.uss" />
+    <ui:VisualElement name="title" class="title-screen">
+        <ui:Label text="THE LANTERN TAPES · HALVERN ISLES SOUND ARCHIVE · 2008" class="title-archive" />
+        <ui:Label text="SIGNAL STATE" class="title-name" />
+        <ui:Label text="One voice. Sixty days." class="title-tagline" />
+        <ui:VisualElement class="title-buttons">
+            <ui:Button name="title-continue" text="Continue tape" class="title-button" />
+            <ui:Button name="title-new" text="New tape" class="title-button" />
+            <ui:Button name="title-quit" text="Quit" class="title-button" />
+        </ui:VisualElement>
+        <ui:Label name="title-status" text="" class="title-status" />
+    </ui:VisualElement>
+</ui:UXML>

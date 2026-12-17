@@ -117,7 +117,7 @@ Every district and interior goes through the same steps, **all in the Unity Edit
   - Full story outline.
   - First draft of the Prologue and Act I script.
   - Hale's address template.
-- **Audio:** sound direction and temporary voice (text-to-speech placeholders are allowed **in development only**).
+- **Audio:** sound direction and AI-designed voices (they ship: AUDIO_DIRECTION §12).
 
 **Deliverables:** "Day 1 to Day 14 of Fisher's Reach" playable in grey-box · approved style test · technical risk report · balance bot results.
 
@@ -201,7 +201,7 @@ Every district and interior goes through the same steps, **all in the Unity Edit
 | **M5: Systems complete** (0.7, Alpha) | 1–2 | All 20 gambits, custody and interrogation in full, all boat modules, gadgets and cosmetics, 24 side quests, 40 influencers, the Ship's Log, New Campaign+, Chapter Select, the Archive Shelf |
 
 **Running through all of P3**
-- **Voice recording** in blocks per act (about 12,000 lines).
+- **Voice generation** (AI-designed voices) in blocks per act after each script lock (about 12,000 lines).
 - **Music** (about 90 minutes plus the theme song).
 - **Writing** (about 140,000 words), with a **script lock per act** before its voice recording.
 - **Monthly external playtests,** asking "why did you win or lose that seat?"

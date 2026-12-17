@@ -8,6 +8,8 @@
 ## Register
 | Asset | Path | Used | Source (best guess) | Status | Action |
 |---|---|---|---|---|---|
+| Cinemachine 3.1.8 | `Packages/manifest.json` (com.unity.cinemachine) | Yes (P1 camera) | Unity registry package | ✅ | Unity Companion License; no credit needed |
+| Ink Unity Integration 2.0.0 (ink runtime) | `Packages/manifest.json` (git, pinned commit 73cc147) | Yes (P1 dialogue) | github.com/inkle/ink-unity-integration | ✅ | MIT: include the licence text in third-party notices / credits |
 | TextMesh Pro + LiberationSans font | `Assets/TextMesh Pro/` (Resources, Fonts, Shaders) | Yes | Unity package; LiberationSans is SIL Open Font License | ✅ | Credit the OFL font in the credits |
 | Low Poly Tree Pack | `Assets/BrokenVector/` | Yes | Unity Asset Store (Broken Vector; the README says "purchased") | 🟡 | Asset Store EULA allows use in games. Keep proof: the user's Asset Store "My Assets" entry or invoice |
 | Low Poly Medieval Props Lite | `Assets/LowPolyMedievalPropsLite/` | Yes (6 props) | Unity Asset Store (likely free) | 🟡 | Same as above |
@@ -24,6 +26,8 @@
 | **Election clip-art** | `Assets/png-clipart-voting-election-united-states-…png` | **Yes** | Clip-art website | ⛔ | No licence, and it shows **real US election** imagery (breaks the fictional-world rule). **Replace** |
 | Background-removed images | `Assets/image (1).png`, `image (2).png`, `image-removebg-preview (4).png`, `images-removebg-preview.png`, `Assets/Scenes/Level 2/image-removebg-preview (5).png` | Yes | Unknown downloads run through remove.bg | 🔴 | Find the sources, or replace |
 | MCP for Unity | `Packages/com.coplaydev.unity-mcp/` | Editor only (not shipped) | CoplayDev, MIT licence (`LICENSE.md`) | ✅ | — |
+| Music and sound effects (AI-generated, Ludo Pro plan, 2026-12-18) | `Assets/_Game/Audio/Music/`, `Assets/_Game/Audio/SFX/`, `Assets/_Game/Audio/Ambience/` | Yes (P1 slice) | Ludo audio generator (ludo.ai); prompts in `Tools/audio/` | ✅ AI | Ludo ToS: nonexclusive worldwide licence for commercial games, no attribution. **Must be declared in the Steam AI content disclosure** (Publishing Bible §6). Original prompts; no real songs, anthems or "in the style of" a named artist |
+| Character voices (AI-designed voices, Ludo Pro plan, 2026-12-18) | `Assets/_Game/Audio/VO/` (`VO_*`) | Yes | Ludo voice design + speech; voices designed from text descriptions, no cloning of real people; records in `Tools/audio/` | ✅ AI | Ludo ToS: commercial licence, no attribution. Shipping by decision 2026-12-18 (AUDIO_DIRECTION §12). **Must be declared in the Steam AI content disclosure** (Publishing Bible §6) |
 | Art reference images | `Docs/ArtRefs/` | Not in Unity | AI-generated (Ludo) | Reference only | **Never ship** or use on the store page |
 
 ## Removed (2026-12-17, unused by any scene or prefab; moved to the Recycle Bin, still in git history)

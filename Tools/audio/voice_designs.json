@@ -1,0 +1,66 @@
+{
+ "Wren": {
+  "sample_text": "This is Lantern Radio. Every voice, every island.",
+  "description": "Warm androgynous mid-range voice, neither clearly male nor female, late twenties, quick and witty, a natural 1940s radio presenter, hopeful with grit underneath"
+ },
+ "Amos": {
+  "sample_text": "A voice outlives the speaker. That's the trouble with them, and the hope.",
+  "description": "Elderly man in his seventies, gravelly and slow, precise diction of a former speechwriter, tender and dry, island fisherman warmth"
+ },
+ "Whisper": {
+  "sample_text": "More tea? Take your time. We have all the days in the world.",
+  "description": "Gentle grey-haired interrogator in his sixties, very soft, slow and kind, almost a whisper, polite and unhurried, quietly menacing kindness"
+ },
+ "Hale": {
+  "sample_text": "Citizens of the Isles. I have nothing to fear from you.",
+  "description": "Rich booming 1940s male orator on state radio, deep resonant baritone, grand and proud, slow measured delivery of a national leader's address"
+ },
+ "Pell": {
+  "sample_text": "Someone who knows the minefields? That's a shorter list.",
+  "description": "Teenage boy around sixteen, fast talking, cocky and cheeky, a harbour scamp who hides his fear behind jokes"
+ },
+ "Lena": {
+  "sample_text": "I write what I can prove. Everything else is your department.",
+  "description": "Woman in her thirties, crisp journalist, sceptical, dry humour, clear and quick articulate speech"
+ },
+ "Rosa": {
+  "sample_text": "Sit down, love, the coffee's terrible but it's hot.",
+  "description": "Warm middle-aged woman who runs a harbour cafe, friendly, brisk, motherly, a little tired, small-town island accent"
+ },
+ "Doran": {
+  "sample_text": "I sailed for the navy twenty years. Don't tell me about order.",
+  "description": "Weathered retired sea captain in his fifties, gruff deep voice, blunt and proud, slow and heavy"
+ },
+ "Finch": {
+  "sample_text": "Everyone talks in a barber's chair. That's the trade.",
+  "description": "Chatty village barber in his forties, light friendly tenor, gossipy and cheerful, quick"
+ },
+ "Ibbot": {
+  "sample_text": "The bell still rings on Sundays. Some of them still come.",
+  "description": "Calm village priest in his sixties, soft low voice, patient, kind and careful"
+ },
+ "Marr": {
+  "sample_text": "I don't need them to confess. I only need them to keep talking.",
+  "description": "Cool, amused, intelligent voice of an unseen state propaganda chief, smooth and quiet, dry, slightly ironic"
+ },
+ "Varro": {
+  "sample_text": "Unregistered vessel. Heave to.",
+  "description": "Coast guard commander, a woman in her forties, controlled and exact, low and firm, never raises her voice"
+ },
+ "Tobias": {
+  "sample_text": "It's a receiver. It only listens.",
+  "description": "Idealistic young man of nineteen, earnest and bright, slightly nervous, gentle voice"
+ },
+ "Archivist": {
+  "sample_text": "Reel one. Lantern Radio, nineteen forty-eight.",
+  "description": "Quiet older woman archivist in a sound archive, careful and reverent, soft clear voice"
+ },
+ "Officer": {
+  "sample_text": "Papers. All of them. Now, please.",
+  "description": "Bored coast guard officer in his thirties, flat official tone, brusque but not cruel"
+ },
+ "Dockhand": {
+  "sample_text": "Captain? Thought the navy kept you.",
+  "description": "Rough friendly dockworker in his twenties, working-class island accent, quick and wary"
+ }
+}

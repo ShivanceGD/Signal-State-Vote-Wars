@@ -1,0 +1,395 @@
+{
+  "voices": {
+    "Whisper": "https://storage.googleapis.com/ludo-assets/api/686f8cfb97fe7b0026124792-5879890edc1709dd2b863af7eb0e96fe.mp3",
+    "Lena": "https://storage.googleapis.com/ludo-assets/api/686f8cfb97fe7b0026124792-f282436f50648a3cf0326d60f5c1b251.mp3",
+    "Pell": "https://storage.googleapis.com/ludo-assets/api/686f8cfb97fe7b0026124792-fb1363d1f63f2440ae2cb0cd51f6bba6.mp3",
+    "Finch": "https://storage.googleapis.com/ludo-assets/api/686f8cfb97fe7b0026124792-ca3601a4976418dc8b345da6c4870cd8.mp3"
+  },
+  "lines": [
+    {
+      "key": "a2392b076c1f",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_a2392b076c1f.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "cb5714f69ca5",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_cb5714f69ca5.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "dbe95561a0ee",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_dbe95561a0ee.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "229e8230399a",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_229e8230399a.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "0b4939da08f3",
+      "voice": "Finch",
+      "file": "Assets/_Game/Audio/TEMP_VO/Finch/TEMP_VO_Finch_0b4939da08f3.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "7cdc2c71008d",
+      "voice": "Finch",
+      "file": "Assets/_Game/Audio/TEMP_VO/Finch/TEMP_VO_Finch_7cdc2c71008d.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "6cc072cf7271",
+      "voice": "Finch",
+      "file": "Assets/_Game/Audio/TEMP_VO/Finch/TEMP_VO_Finch_6cc072cf7271.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "3af48180ece6",
+      "voice": "Finch",
+      "file": "Assets/_Game/Audio/TEMP_VO/Finch/TEMP_VO_Finch_3af48180ece6.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "4fff9fc72601",
+      "voice": "Finch",
+      "file": "Assets/_Game/Audio/TEMP_VO/Finch/TEMP_VO_Finch_4fff9fc72601.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "b5a1e540277a",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_b5a1e540277a.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "3ec99715b94f",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_3ec99715b94f.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "2bca8048a555",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_2bca8048a555.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "9710b15c90e7",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_9710b15c90e7.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "5a60f9aa3f8c",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_5a60f9aa3f8c.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "7de3a508fddb",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_7de3a508fddb.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "5be8c49c7ae1",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_5be8c49c7ae1.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "6c91e63534f2",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_6c91e63534f2.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "a41eb9c39805",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_a41eb9c39805.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "17f74fec463a",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_17f74fec463a.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "4713f70b776e",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_4713f70b776e.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "c0ab49aadc94",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_c0ab49aadc94.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "78b1a60cc4ce",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_78b1a60cc4ce.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "9c7b90355eee",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_9c7b90355eee.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "9fc6a8ea3eea",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_9fc6a8ea3eea.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "505ce3cf4a99",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_505ce3cf4a99.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "b3b73eef0fa3",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_b3b73eef0fa3.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "5b9324d422ee",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_5b9324d422ee.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "5c512a55a8a1",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_5c512a55a8a1.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "9f524722ffaa",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_9f524722ffaa.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "6f3f02d7dbeb",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_6f3f02d7dbeb.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "7d2deb593218",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_7d2deb593218.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "bd388ea32dfc",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_bd388ea32dfc.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "9e6a85fb94d4",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_9e6a85fb94d4.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "1126da71039c",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_1126da71039c.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "024615e86478",
+      "voice": "Pell",
+      "file": "Assets/_Game/Audio/TEMP_VO/Pell/TEMP_VO_Pell_024615e86478.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "d3733582f56a",
+      "voice": "Lena",
+      "file": "Assets/_Game/Audio/TEMP_VO/Lena/TEMP_VO_Lena_d3733582f56a.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "9ec7bf4e3fcb",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_9ec7bf4e3fcb.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "6bf2896fb317",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_6bf2896fb317.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "890e76008f21",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_890e76008f21.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "65716fa3cbf6",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_65716fa3cbf6.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "d4238a23b393",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_d4238a23b393.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "6ff2090c5404",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_6ff2090c5404.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "544ad3cc1238",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_544ad3cc1238.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "3b34bce4810b",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_3b34bce4810b.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "d02cdbd4495c",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_d02cdbd4495c.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "883716c57e15",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_883716c57e15.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "f7c55396361b",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_f7c55396361b.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "119ddbefdb49",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_119ddbefdb49.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "7aac3271f697",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_7aac3271f697.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "6f57e9eda0db",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_6f57e9eda0db.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "6763af305c44",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_6763af305c44.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "a8808d438a21",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_a8808d438a21.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "8ebaa521c4c0",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_8ebaa521c4c0.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "1b5c76970839",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_1b5c76970839.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "0d64992f7cdd",
+      "voice": "Whisper",
+      "file": "Assets/_Game/Audio/TEMP_VO/Whisper/TEMP_VO_Whisper_0d64992f7cdd.mp3",
+      "attempts": 1,
+      "error": null
+    }
+  ]
+}

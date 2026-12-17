@@ -902,7 +902,7 @@ Steam Deck: text ≥ 9 px at 1280×800; 30 and 40 fps presets.
 - **Score:** about 90 minutes; 1940s radio jazz, swing and noir, with folk instruments per district. Adaptive layers: explore → suspicious → chase → on air.
 - **Original vocal theme song** over the late title card.
 - **Diegetic radio:** every radio in the world plays what is on air (Lantern Radio, Hale's address, other stations).
-- **Voice:** about 20 voiced characters, about 12,000 lines; Wren has normal, hoarse and shaken takes. Human actors for all final voices.
+- **Voice:** about 20 voiced characters, about 12,000 lines; Wren has normal, hoarse and shaken takes. **Final voices are AI-designed voices** (one designed voice per character, no cloning of real people), declared in the Steam AI disclosure; see AUDIO_DIRECTION §5 and §12.
 - **Hale's nightly addresses** (about 30) respond to the player's actions.
 
 ---
@@ -1038,7 +1038,7 @@ The full phase-by-phase plan, with work, deliverables and exit gates for each ph
 **Cut list** (from the top if behind):
 1. Microphone Mode
 2. Tape-damage scenes, the ARG, the prequel audio drama
-3. Recognisable-actor casting → experienced radio-drama actors only
+3. (Removed: voices are AI-designed, no casting.)
 4. The Saltmarsh district → merge its story into Foundry Bay (3 seats move to Foundry)
 5. Towns on foot → smaller "dock scenes"
 6. Companions 6 → 4 (Tobias and Varro become story-only)

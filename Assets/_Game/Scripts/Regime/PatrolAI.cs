@@ -34,7 +34,7 @@ namespace SignalState.Regime
         private Collider _ownHull, _targetHull;
         private IStealthTarget _target;
         private int _waypoint;
-        private float _suspicion, _seize, _sinceSeen, _lostTimer, _drainTimer;
+        private float _suspicion, _seize, _sinceSeen, _lostTimer, _drainTimer, _jamTimer, _distractTimer;
         private Vector3 _lastKnown;
 
         public PatrolState State { get; private set; }
@@ -65,12 +65,33 @@ namespace SignalState.Regime
         }
 
         /// <summary>Purpose: go and search a position (DF boat triangulation, noise).</summary>
-        public void Investigate(Vector3 position)
+        public void Investigate(Vector3 position) => Investigate(position, 12f);
+
+        /// <summary>Purpose: search a position for a given time once there.</summary>
+        public void Investigate(Vector3 position, float searchSeconds)
         {
             _lastKnown = position;
             State = PatrolState.Lost;
-            _lostTimer = 12f;
+            _lostTimer = searchSeconds;
             if (_agent.isOnNavMesh) { _agent.speed = chaseSpeed * 0.8f; _agent.SetDestination(position); }
+        }
+
+        /// <summary>True while a Jammer has this patrol's searchlight and radio dark (GDD §7.7).</summary>
+        public bool Jammed => _jamTimer > 0f;
+
+        /// <summary>Purpose: a Decoy Buoy: the patrol goes to look at it and ignores Wren while it does (GDD §7.7).</summary>
+        public void Distract(Vector3 position, float seconds)
+        {
+            if (State == PatrolState.Chase && _sinceSeen < 1f) return; // A patrol with Wren in sight won't fall for it.
+            _distractTimer = seconds + 6f;
+            Investigate(position, seconds);
+        }
+
+        /// <summary>Purpose: a Jammer: searchlight and radio dark for a few seconds (GDD §7.7).</summary>
+        public void Jam(float seconds)
+        {
+            _jamTimer = seconds;
+            if (searchlight != null) searchlight.gameObject.SetActive(false);
         }
 
         private float SightRange
@@ -78,14 +99,18 @@ namespace SignalState.Regime
             get
             {
                 var runner = session != null ? session.Runner : null;
-                bool night = runner != null && runner.Hour >= duskHour;
-                return (night ? nightRange : dayRange) * (_target != null ? _target.Visibility : 1f);
+                bool night = runner != null && runner.DisplayHour >= duskHour;
+                float range = (night ? nightRange : dayRange) * (_target != null ? _target.Visibility : 1f);
+                if (runner != null && night) range *= runner.Campaign.NightVisibilityMultiplier;
+                // Wanted after an escape: patrols look harder (proposed ×1.25, GDD §10.6).
+                if (runner != null && runner.Campaign.State.wantedDays > 0) range *= 1.25f;
+                return range;
             }
         }
 
         private bool CanSee()
         {
-            if (_target == null) return false;
+            if (_target == null || Jammed || _distractTimer > 0f) return false;
             Vector3 to = _target.Position - transform.position;
             to.y = 0f;
             float dist = to.magnitude;
@@ -108,8 +133,10 @@ namespace SignalState.Regime
             if (frozen) return;
 
             float dt = Time.deltaTime;
+            if (_jamTimer > 0f && (_jamTimer -= dt) <= 0f && searchlight != null) searchlight.gameObject.SetActive(true);
+            if (_distractTimer > 0f) _distractTimer -= dt;
             bool see = CanSee();
-            bool hear = CanHear();
+            bool hear = _distractTimer <= 0f && CanHear();
             if (see) { _lastKnown = _target.Position; _sinceSeen = 0f; } else _sinceSeen += dt;
 
             switch (State)

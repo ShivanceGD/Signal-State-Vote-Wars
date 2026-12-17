@@ -1,0 +1,1500 @@
+[
+ {
+  "key": "0d87e993f098",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "We'll get word of him. Prisons are leakier than boats.",
+  "file": "ActI_Day1.ink"
+ },
+ {
+  "key": "64d70103ed2e",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Then you'll need to know who's afraid of what. Go and listen first.",
+  "file": "ActI_Day1.ink"
+ },
+ {
+  "key": "a91e72ef6061",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Nobody else will. I've been saying that to myself for four years. Took you one night.",
+  "file": "ActI_Day1.ink"
+ },
+ {
+  "key": "b7776a00cab0",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Rule one: you can't persuade people you've never met.",
+  "file": "ActI_Day1.ink"
+ },
+ {
+  "key": "c848348cbcf8",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Rule two: the grey boats can hear you as well as the fishermen can.",
+  "file": "ActI_Day1.ink"
+ },
+ {
+  "key": "dfdc494c2956",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Every time you go on air they get a little closer to where you are.",
+  "file": "ActI_Day1.ink"
+ },
+ {
+  "key": "a0019d260335",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "And Captain: if they ever offer you tea, be careful what you say.",
+  "file": "ActI_Day1.ink"
+ },
+ {
+  "key": "152c48ef9f06",
+  "speaker": "Radio",
+  "voice": "Hale",
+  "text": "The State Radio of the Isles. The First Minister.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "2ad98de99fa1",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "Good evening, citizens of the Isles. The herring are late this year, and so is the rain. Both will come.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "028f614bb802",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "I am told there have been rumours of pirate signals in Fisher's Reach.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "2fb6acee58fe",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "Someone with a borrowed transmitter has been talking to you about money owed to fishermen. Money owed.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "4cf1e1b508c7",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "As if this government, which fed you through the blockade, needed reminding of what the fleet gave.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "38bfddc0ec5b",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "Someone with a borrowed transmitter has been telling you stories about your own island. As if you needed reminding.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "ad01ac02bf48",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "This morning's newspaper says some of you are listening. Of course you are.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "e318163ee428",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "People listen to a dog barking in the night. It doesn't mean they let the dog in.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "b125b10cbd0a",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "A new office in the capital now checks what is said on the air. If the pirate tells the truth, they have nothing to fear from it.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "3ec60a869816",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "Order. Safety. Strength.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "53552df3e23a",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "He said \"rumours\". Four years he's not had to say anything about anyone.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "a2392b076c1f",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "When a government denies something nobody asked about, print it on the front page.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "cb5714f69ca5",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "So we're a rumour now. That's a step up from nothing.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "675fa1baadae",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Then we keep going.",
+  "file": "ActI_Ending.ink"
+ },
+ {
+  "key": "1174af2d756a",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "The fishermen say there's a new grey boat out. Bigger than the patrols, and faster.",
+  "file": "ActI_FogChase.ink"
+ },
+ {
+  "key": "aa3cd74c62a8",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "If the fog comes in tonight, stay inside it, and stay quiet.",
+  "file": "ActI_FogChase.ink"
+ },
+ {
+  "key": "88da54fca3df",
+  "speaker": "Varro",
+  "voice": "Varro",
+  "text": "Unregistered vessel. Heave to.",
+  "file": "ActI_FogChase.ink"
+ },
+ {
+  "key": "5f0646ea4439",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "This is Lantern Radio. I'm not armed. I'm not going to run.",
+  "file": "ActI_FogChase.ink"
+ },
+ {
+  "key": "0329555a69d9",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "You'll have to catch me, Commander.",
+  "file": "ActI_FogChase.ink"
+ },
+ {
+  "key": "1f69129a8197",
+  "speaker": "Varro",
+  "voice": "Varro",
+  "text": "Lost them in the fog. Bring her about.",
+  "file": "ActI_FogChase.ink"
+ },
+ {
+  "key": "dbe95561a0ee",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "She had us. She had us cold.",
+  "file": "ActI_FogChase.ink"
+ },
+ {
+  "key": "b32594e9817d",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Then why are we still here?",
+  "file": "ActI_FogChase.ink"
+ },
+ {
+  "key": "2f51d83bf953",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "She had us. So why are we still here?",
+  "file": "ActI_FogChase.ink"
+ },
+ {
+  "key": "2a0d45580881",
+  "speaker": "Rosa",
+  "voice": "Rosa",
+  "text": "There's a new officer at the Gull Haven harbour office. Grey hair, lovely manners.",
+  "file": "ActI_GambitClues.ink"
+ },
+ {
+  "key": "df67888e7821",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "What else?",
+  "file": "ActI_GambitClues.ink"
+ },
+ {
+  "key": "14f04f849467",
+  "speaker": "Rosa",
+  "voice": "Rosa",
+  "text": "Brings his own teapot.",
+  "file": "ActI_GambitClues.ink"
+ },
+ {
+  "key": "1e10c538fe93",
+  "speaker": "Rosa",
+  "voice": "Rosa",
+  "text": "Nobody brings their own teapot to a harbour office.",
+  "file": "ActI_GambitClues.ink"
+ },
+ {
+  "key": "229e8230399a",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "\"Refreshments.\" That's never good.",
+  "file": "ActI_GambitClues.ink"
+ },
+ {
+  "key": "211759b5f3f5",
+  "speaker": "Rosa",
+  "voice": "Rosa",
+  "text": "You're Tobias's sibling. You've got his ears.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "39fa36885ff1",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "What are people saying?",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "351674b68bc6",
+  "speaker": "Rosa",
+  "voice": "Rosa",
+  "text": "About him? Nothing. About last night's radio?",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "d6af7f743f43",
+  "speaker": "Rosa",
+  "voice": "Rosa",
+  "text": "Nothing very loudly.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "8b97bf3b08bf",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "And quietly?",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "9f5517209669",
+  "speaker": "Rosa",
+  "voice": "Rosa",
+  "text": "Quietly, Mrs. Hallam on Net Lane left her lamp burning till morning. She says she forgot.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "c056007d23f2",
+  "speaker": "Rosa",
+  "voice": "Rosa",
+  "text": "The buyers on the quay pay what they like, and the harbour office takes its cut before the boats are tied up.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "8f706b6fd429",
+  "speaker": "Rosa",
+  "voice": "Rosa",
+  "text": "Ask anyone what a crate of herring fetched before the war. Then stand back.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "ba0dda751a0d",
+  "speaker": "Rosa",
+  "voice": "Rosa",
+  "text": "Some fires you leave in the grate, Captain. Order something or go.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "4c6001b68232",
+  "speaker": "Ibbot",
+  "voice": "Ibbot",
+  "text": "Render unto Caesar, Captain. The Admiral kept us fed when the sea was full of mines.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "8bb8111bbb35",
+  "speaker": "Ibbot",
+  "voice": "Ibbot",
+  "text": "Patience, mostly. And fair work. Pray for both, Captain. I do.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "d69999dd06a5",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "And your son?",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "f021639cc817",
+  "speaker": "Ibbot",
+  "voice": "Ibbot",
+  "text": "…My son was impatient. Good day.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "213fd50cae20",
+  "speaker": "Doran",
+  "voice": "Doran",
+  "text": "I sailed with Corvan Hale. He saved this country.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "d199fba88b6a",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I know. My father ran the blockade too.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "916176f0e872",
+  "speaker": "Doran",
+  "voice": "Doran",
+  "text": "Then you know what it cost. And you go on the air calling him a tyrant.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "256b7226784d",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I never called him that. I called the Act what it is.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "8063bf63bc4e",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "A hero can become a tyrant. It's happened before.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "06c7da8d05fc",
+  "speaker": "Doran",
+  "voice": "Doran",
+  "text": "Not this one. Not on this island. Good day, Captain.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "741c65c792a6",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "You'd know better than me what he's become.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "4bcc5e0b0ae2",
+  "speaker": "Doran",
+  "voice": "Doran",
+  "text": "…There's no polling station on this island, you know. Never was.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "5cd85160cb7f",
+  "speaker": "Doran",
+  "voice": "Doran",
+  "text": "If anybody wants our vote, they'll have to come and fetch us.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "bbbdc878186f",
+  "speaker": "Doran",
+  "voice": "Doran",
+  "text": "Lent? We gave them. Every trawler on this island ran the blockade at least once.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "28b82abc4e75",
+  "speaker": "Doran",
+  "voice": "Doran",
+  "text": "There was a promise in '45. Compensation, once the lenders paid up. We're still waiting.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "0b4939da08f3",
+  "speaker": "Finch",
+  "voice": "Finch",
+  "text": "Captain. Sit, sit. You look like somebody who's been up all night.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "7cdc2c71008d",
+  "speaker": "Finch",
+  "voice": "Finch",
+  "text": "Funny. So does half the point. Something on the wireless kept them awake.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "6cc072cf7271",
+  "speaker": "Finch",
+  "voice": "Finch",
+  "text": "Same as ever. Too few boats, too many forms. Ask me again after a shave.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "3af48180ece6",
+  "speaker": "Finch",
+  "voice": "Finch",
+  "text": "Nobody's saying anything. Which, on this point, is the loudest thing I've ever heard.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "4fff9fc72601",
+  "speaker": "Finch",
+  "voice": "Finch",
+  "text": "If they ever take you in, Captain, come here first when they let you out. Nobody else on this coast can shave a face after a cell.",
+  "file": "ActI_Influencers.ink"
+ },
+ {
+  "key": "b5a1e540277a",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "I heard your little broadcast. Very moving. Was any of it true?",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "52d340e4d226",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "All of it.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "3ec99715b94f",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "That's what Hale says too.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "2bca8048a555",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "Bring me something I can check, Captain. Then we'll talk.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "9710b15c90e7",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "Well, Captain? Something I can check?",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "5a60f9aa3f8c",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "That's a story, Captain. I asked for paper.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "76bc86f415f7",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "There isn't time to prove everything.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "7de3a508fddb",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "There's always time to be right. Come back with paper, Captain.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "142aee131086",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I'll put it on the air now, and prove it after.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "5be8c49c7ae1",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "Then you're a rumour with a transmitter. Come back when you're more than that.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "6c91e63534f2",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "My own paper. I printed that promise.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "a41eb9c39805",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "Fine. I'll check everything you say before you say it. Everything.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "17f74fec463a",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "If you lie to them, you lie to me, and I'll go.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "4713f70b776e",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "I hear you found the 1945 promise. Show me.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "c0ab49aadc94",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "Fine. I'll check everything you say before you say it. Everything. If you lie to them, you lie to me, and I'll go.",
+  "file": "ActI_Lena.ink"
+ },
+ {
+  "key": "83753b284c77",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Captain. Somebody's been helping themselves to the Coast Guard's fuel dump in the reeds past Gull Haven.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "9a123849afc7",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Brave or daft. Either way, worth a look.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "78b1a60cc4ce",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "This isn't what it looks like.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "d4340cf63b4e",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "It looks like the Coast Guard's fuel.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "9c7b90355eee",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "Then it's exactly what it looks like. What do you want?",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "1c4b0d1e5af5",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Someone who knows every reef between here and Foundry Bay.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "9fc6a8ea3eea",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "Lots of people know the reefs.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "c631102a3f91",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Someone who knows the minefields.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "505ce3cf4a99",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "…That's a shorter list.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "b3b73eef0fa3",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "You again. Still after someone who knows the minefields?",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "3793cbc51dda",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I can't pay much. I can pay something, and I'll never lie to you about the risk.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "5b9324d422ee",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "Something's more than Quill pays.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "5c512a55a8a1",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "Forget I said that name.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "938280682925",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Or I mention to the harbour office whose cans these are.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "9f524722ffaa",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "Right. So it's like that.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "6f3f02d7dbeb",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "Fine, Captain. I'll show you the reefs.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "7d2deb593218",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "Suit yourself. You know where the reeds are.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "bd388ea32dfc",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "One more thing. I rigged a buoy that hisses like a wireless. Drop it, and the grey boats go and look at it instead of you.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "9e6a85fb94d4",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "Was saving it for my own trouble. Yours is bigger.",
+  "file": "ActI_Pell.ink"
+ },
+ {
+  "key": "c02d91dfd3b2",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Now they'll hear you on Kettle Isle without you having to row there.",
+  "file": "ActI_Refit.ink"
+ },
+ {
+  "key": "ee9c4c5da3a7",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "And one more thing. Switch this on, and the nearest grey boat's searchlight and wireless go dark for a breath or two.",
+  "file": "ActI_Refit.ink"
+ },
+ {
+  "key": "08a336d66ceb",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Don't ask me where I learned to build it.",
+  "file": "ActI_Refit.ink"
+ },
+ {
+  "key": "11f69647a378",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Herring catch on the front. Weather on page four. And page nine.",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "37d0746fa0c2",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "\"Unlicensed signals reported off Fisher's Reach. Coast Guard investigating.\" Nine words, Captain. They gave you nine words.",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "22bab0abcda3",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Is that good?",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "f3ea45423892",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Last month they gave the Reach none at all.",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "1126da71039c",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "My dad reads this paper. He'll be reading page nine all week.",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "8c8171ad95ef",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Front page this time. \"Reach calm as Coast Guard dismisses 'pirate signals'.\"",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "8f3b9d9dc97f",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Nobody dismisses a thing on the front page unless they're worried about it.",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "024615e86478",
+  "speaker": "Pell",
+  "voice": "Pell",
+  "text": "Pirate. I like that. Can I have a hat?",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "d3733582f56a",
+  "speaker": "Lena",
+  "voice": "Lena",
+  "text": "Don't look at me like that. Somebody had to buy an advert.",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "3ff8a84c2693",
+  "speaker": "Marr",
+  "voice": "Marr",
+  "text": "Every word they say. Every night. Typed, dated, filed.",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "81f0f9822969",
+  "speaker": "Clerk",
+  "voice": "Dockhand",
+  "text": "To check whether it's true, Doctor?",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "2c7eb73df1fb",
+  "speaker": "Marr",
+  "voice": "Marr",
+  "text": "To check whether it's theirs.",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "b81755f96f60",
+  "speaker": "Marr",
+  "voice": "Marr",
+  "text": "I don't need them to confess. I only need them to keep talking.",
+  "file": "ActI_SundayPapers.ink"
+ },
+ {
+  "key": "9db7ce6721cb",
+  "speaker": "Officer",
+  "voice": "Officer",
+  "text": "Papers, please.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "33e47e97e38d",
+  "speaker": "Officer",
+  "voice": "Officer",
+  "text": "Wren. Master of the… \"Lantern\"? Unusual name.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "4af92e548185",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "My mother's idea.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "1acb0bf2845a",
+  "speaker": "Officer",
+  "voice": "Officer",
+  "text": "Right.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "d2ebee8593a6",
+  "speaker": "Officer",
+  "voice": "Officer",
+  "text": "There's… someone would like a word, Captain. It's just routine. There's tea.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "864114a8daf2",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "(Refreshments provided.)",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "9ec7bf4e3fcb",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "Sit, please. Milk? I never know with sailors. Some of you take it like engine oil.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "4dae23e735a8",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "However it comes.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "6bf2896fb317",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "A cooperative answer. We'll get on.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "890e76008f21",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "You were a navy operator. Very good marks. Then you came home and your brother was taken.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "65716fa3cbf6",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "I'm sorry about that. Truly. He's well, by the way. He's eating.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "d4238a23b393",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "You went up to the lighthouse that night. Old Brandt's. Visiting?",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "6b94a61e1b10",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Amos is an old family friend. I needed somewhere to sleep.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "6a891e3a759f",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I walked. I needed air.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "59ee2c4a8203",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I was where my brother should have been. At home.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "f27031f8f5ea",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I didn't go near the lighthouse.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "6ff2090c5404",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "Ah. Well. The lighthouse keeper's cat says otherwise.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "544ad3cc1238",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "I'm joking. Cats don't talk. People do.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "3b34bce4810b",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "Somebody spoke on the air that night. \"Lantern Radio.\" A nice phrase.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "d02cdbd4495c",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "You'd have the skills.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "54294c024055",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I did.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "2bfceaa80ed4",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Lots of navy operators came home.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "eb3fdbd388d0",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "If I had, would it have been wrong?",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "ad97658cae6c",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I don't own a transmitter.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "ea5cba9ab28e",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Your notice said refreshments. It didn't say questions.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "883716c57e15",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "You've made friends quickly. A café. A boy with fuel cans.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "f7c55396361b",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "What's the boy's name?",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "119ddbefdb49",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "You've made friends quickly. A café. An old man in a lighthouse.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "7aac3271f697",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "The woman at the café. What's her name?",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "6f57e9eda0db",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "…You're good at this.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "6763af305c44",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "It matters because the people above me think fear works best when you do the work for them. I think tea works better.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "a8808d438a21",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "There's a man at the Fact Desk who'll read everything you say on air from now on.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "8ebaa521c4c0",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "A woman, actually. Be careful with numbers. She loves numbers.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "1b5c76970839",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "Nicely done. Nearly. Your hands gave you away, Captain.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "0d64992f7cdd",
+  "speaker": "Whisper",
+  "voice": "Whisper",
+  "text": "More tea? Take your time. We have all the days in the world. You don't.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "f699f74b2ba4",
+  "speaker": "Officer",
+  "voice": "Officer",
+  "text": "Day after tomorrow, the patrol goes round Kettle Isle the long way.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "b289a1123b92",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "One light. Still on.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "8e8c63572f30",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "There you are. Did they give you tea?",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "9aac2d202c5f",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I gave him some back.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "c3ec32a21487",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "…Good. Don't make a habit of it.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "9055fe4d94b9",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I said a name.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "662b8ffe9529",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Then we'd best get to Pell before they do.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "bc3cb3264995",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Then we'd best get word to Rosa before they do.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "618cd547b8f5",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I drank it.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "416081f2923e",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Everyone does, the first time.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "23c7eeca549f",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Come home. The War Room will show you what we managed without you.",
+  "file": "ActI_TeaDuel.ink"
+ },
+ {
+  "key": "d5cc7e66a7d8",
+  "speaker": "Archivist",
+  "voice": "Archivist",
+  "text": "Reel one.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "eb9bef802342",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "…and the blockade is broken. You held. The Isles held.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "95aaba2ca9a6",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "Go home to your families. Order has returned.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "c3d62350c146",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "Citizens of the Isles. Our lenders abroad have asked for an election, and I have agreed, because I have nothing to fear from you.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "e3e76650a08e",
+  "speaker": "Hale",
+  "voice": "Hale",
+  "text": "In sixty days you will choose. Choose order. Choose safety. Choose strength.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "dd481c021b5e",
+  "speaker": "Dockhand",
+  "voice": "Dockhand",
+  "text": "Captain? Thought the navy kept you.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "d98956a45453",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "It let me go. Is my brother home?",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "f40fa6405bfb",
+  "speaker": "Dockhand",
+  "voice": "Dockhand",
+  "text": "…You'd best hurry.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "47be7cc09d57",
+  "speaker": "Officer",
+  "voice": "Officer",
+  "text": "Unlicensed receiver-transmitter. Under the Act.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "50a3370ee1de",
+  "speaker": "Tobias",
+  "voice": "Tobias",
+  "text": "It's a receiver. It only listens.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "4fd4ca231220",
+  "speaker": "Officer",
+  "voice": "Officer",
+  "text": "Then it's listened enough.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "706098e882f8",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "He's nineteen. Whatever he did, I'll answer for it.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "81fb95bade70",
+  "speaker": "Officer",
+  "voice": "Officer",
+  "text": "Nobody answers for anybody, Captain. That's the point of papers.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "b0b14fc5eea7",
+  "speaker": "Officer",
+  "voice": "Officer",
+  "text": "Routine questioning.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "7211b56a6caa",
+  "speaker": "Tobias",
+  "voice": "Tobias",
+  "text": "Wren, the frequency's still on the dial. Somebody should use it.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "ee7523183c86",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "They took Tobias.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "ee7c7df618b5",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "You heard.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "84a358e2adf7",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Everybody heard. That's what it was for.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "5d6a39194b3f",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Come and see something.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "52f108ac009f",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Built it out of three wrecks and one bad decision.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "d77dd9172d66",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "She'll make a signal from anywhere on the water, and nobody can knock on a boat's door.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "40277c4ad123",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "You want me to go on the air.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "6f990e91799c",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "I want somebody to. They have the guns, the boats and the towers, Captain. You have a voice.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "3834f4ec7f1e",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "It's the only weapon they can't confiscate.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "5a2fa22604cd",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "They took Tobias for a receiver.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "883a7914a02d",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "They did. And tomorrow every house in the Reach will know it, and nobody will say it out loud.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "2412f73176f2",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "A voice outlives the speaker. That's the trouble with them, and the hope.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "08b28f387861",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "She's decided. That's one of us.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "e1bc1da72d0f",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "For Tobias.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "313acbd6f3b5",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "For everyone who's afraid to say it.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "987307594cbc",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Because nobody else will.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "ad05e9ec3c92",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Easy. Keep the light on your stern. Lighthouse Point bay is past the second buoy.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "2b475c5df0cd",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Patrols don't bother with it at night. Yet.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "75e906d16210",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Short. People are frightened. A frightened man will listen to thirty seconds. He'll switch off a sermon.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "dbd4ad155373",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "The preview shows you who might hear you. It isn't a promise. People are people.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "e0bc3c88700f",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "This is Lantern Radio.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "f24dee17d941",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Tonight the Coast Guard broke a radio on the Gull Haven pier and called it order. I call it fear.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "13278a040326",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Tonight a boy named Tobias was taken for owning a radio. I was there. Remember his name.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "c2e0e5a8be9b",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Tonight they took a boy for listening. So listen. You're not the only one awake.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "443edd7bc279",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I'm holding a piece of his radio. It still works, if you know how to hold it.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "5de49265ebbd",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Every voice, every island.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "23e9b44e7bdc",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "I don't have a gun. I have a microphone, and you have a vote.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "ba1543ee1667",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "Leave a light on if you heard me.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "3545681ba7d3",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "…There. You see that?",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "a633f61cb875",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Every boat that's been in trouble wants a new name.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "2cb223706027",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "The Lantern.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "3961bfd82af3",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Hm. Easier to see than to catch. Let's hope.",
+  "file": "Prologue.ink"
+ },
+ {
+  "key": "07980187fda2",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "You know what's happening here better than I do. People listen to you. Tell them you're listening to me.",
+  "file": "Systems.ink"
+ },
+ {
+  "key": "74b16e48e2b0",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "That's not what I said. Here's what I said, word for word.",
+  "file": "Systems.ink"
+ },
+ {
+  "key": "60015d2c77d3",
+  "speaker": "Guard",
+  "voice": "Officer",
+  "text": "I never saw this. I can't read, anyway.",
+  "file": "Systems.ink"
+ },
+ {
+  "key": "4beec6a4f77c",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "Tea's spoiled for you for a while, I expect.",
+  "file": "Systems.ink"
+ },
+ {
+  "key": "acdba1a39640",
+  "speaker": "Wren",
+  "voice": "Wren",
+  "text": "They never touched me.",
+  "file": "Systems.ink"
+ },
+ {
+  "key": "7ff21287379a",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "They don't need to. That's the trick of it.",
+  "file": "Systems.ink"
+ },
+ {
+  "key": "e7bdbda86012",
+  "speaker": "Amos",
+  "voice": "Amos",
+  "text": "It wears off. It does. Drink that.",
+  "file": "Systems.ink"
+ }
+]

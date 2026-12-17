@@ -11,6 +11,7 @@ namespace SignalState.Simulation
             int age = s.day - claim.dayAired;
             if (b.factDeskStopAfterDays >= 0 && age > b.factDeskStopAfterDays) return 0f;
             float chance = b.factDeskBase + b.factDeskPerDay * age + (s.lenaInCrew ? 0f : b.factDeskNoLena);
+            if (claim.lenaRecorded) chance -= c.boat.lenaStationExposureCut;
             chance = SimMath.Clamp(chance, 0f, b.factDeskMax);
             if (claim.kind == EvidenceKind.Rumour) chance *= b.factDeskRumourFactor;
             return chance;
@@ -47,6 +48,23 @@ namespace SignalState.Simulation
             }
             s.integrity = SimMath.Clamp100(s.integrity - c.broadcast.integrityExposed);
             s.log.Add($"FACT DESK: state radio mocks a Lantern {claim.kind.ToString().ToLowerInvariant()} aired on day {claim.dayAired}.");
+            s.log.Add("FACT DESK: " + Rebuttal(claim));
+        }
+
+        // Marr's Fact Desk voice: dry, amused, never shouting (Bible Part 10). Picked by claim id so replays match.
+        private static readonly string[] Mockery =
+        {
+            "\"Our friends on the pirate wavelength said, and I quote, '{0}'. We checked. Goodnight.\"",
+            "\"'{0}.' A lovely story. The ledgers tell a duller one, and the ledgers are open to all.\"",
+            "\"The Lantern would like you to believe '{0}'. The Lantern would like a great many things.\"",
+            "\"Tonight's correction: '{0}' is untrue. Tomorrow's will be, too, I expect.\"",
+        };
+
+        /// <summary>Purpose: the state radio's mocking rebuttal line for an exposed claim (shown in telegrams and the newspaper).</summary>
+        public static string Rebuttal(AiredClaim claim)
+        {
+            string said = string.IsNullOrEmpty(claim.text) ? "the island is being robbed" : claim.text;
+            return string.Format(Mockery[(claim.id & 0x7fffffff) % Mockery.Length], said);
         }
     }
 }

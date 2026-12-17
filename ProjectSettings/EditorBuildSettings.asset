@@ -29,6 +29,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/District_FishersReach.unity
     guid: a9609f0445cc06740bfa5ca1226266f7
+  - enabled: 1
+    path: Assets/_Game/Scenes/Int_Lighthouse.unity
+    guid: 0f654b315778132449e9bea69b8dfc96
+  - enabled: 1
+    path: Assets/_Game/Scenes/Int_InterrogationRoom.unity
+    guid: 400699131ec4e7346aec637a80ff12a2
+  - enabled: 1
+    path: Assets/_Game/Scenes/Int_Archive.unity
+    guid: 5627fed964b14004d8e38fcd2c33cb73
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -21,6 +21,7 @@ namespace SignalState.Simulation
         public float voice = 100f;
         public float integrity = 70f;
         public float awareness;
+        /// <summary>True on the day of an interrogation, until a recovery scene or the night (GDD §6.2).</summary>
         public bool shaken;
         public int custodyDaysLeft;
         public int captures;
@@ -34,6 +35,15 @@ namespace SignalState.Simulation
         public bool sleepingAboard;
 
         public CampaignResources resources = new CampaignResources();
+        public BoatState boat = new BoatState();
+        /// <summary>Ink story state (JSON), saved with the campaign.</summary>
+        public string storyState = "";
+        /// <summary>HUD objective line set by the story.</summary>
+        public string objective = "";
+        /// <summary>Extra War Room actions tonight (e.g. a note smuggled out of custody, GDD §10.6).</summary>
+        public int extraApTonight;
+        /// <summary>Days left "wanted" after escaping custody (GDD §10.6).</summary>
+        public int wantedDays;
         public List<District> districts = new List<District>();
         public List<Constituency> constituencies = new List<Constituency>();
         public List<Household> households = new List<Household>();
@@ -42,6 +52,8 @@ namespace SignalState.Simulation
         public List<AiredClaim> claims = new List<AiredClaim>();
         public List<RumourWave> rumours = new List<RumourWave>();
         public List<Quote> quotes = new List<Quote>();
+        /// <summary>Ids of salvage already picked up (authored pickups stay gone after a load).</summary>
+        public List<string> salvageTaken = new List<string>();
         /// <summary>Messages for today's telegrams and newspaper; cleared at dawn.</summary>
         public List<string> log = new List<string>();
         public int nextClaimId;

@@ -1,0 +1,657 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a51d294ca9b7c634ebe0ea6fc1ad7c79, type: 3}
+  m_Name: VoiceLines
+  m_EditorClassIdentifier: SignalState.Narrative::SignalState.Narrative.VoiceLibrary
+  lines:
+  - key: 08a336d66ceb
+    voice: Amos
+    clip: {fileID: 8300000, guid: 6f393630a8b2ca94db089a2e4b9f33d8, type: 3}
+  - key: 08b28f387861
+    voice: Amos
+    clip: {fileID: 8300000, guid: 5e426d9fdfdb0d540beb7d9cd80e8891, type: 3}
+  - key: 0d87e993f098
+    voice: Amos
+    clip: {fileID: 8300000, guid: 6458ccdd4b1e0ad4d9f73dc6c79ee064, type: 3}
+  - key: 1174af2d756a
+    voice: Amos
+    clip: {fileID: 8300000, guid: ca8c76a1a94406a44b8bebb03473322a, type: 3}
+  - key: 11f69647a378
+    voice: Amos
+    clip: {fileID: 8300000, guid: b7103a97bb834d24eb83629304ed5642, type: 3}
+  - key: 23c7eeca549f
+    voice: Amos
+    clip: {fileID: 8300000, guid: c86ea17beea80f541ad12022c60b43b9, type: 3}
+  - key: 2412f73176f2
+    voice: Amos
+    clip: {fileID: 8300000, guid: 3a90c773b62433c4e97d6b88e1be6180, type: 3}
+  - key: 2b475c5df0cd
+    voice: Amos
+    clip: {fileID: 8300000, guid: 1356e283d89f111498f729843bed310a, type: 3}
+  - key: 3545681ba7d3
+    voice: Amos
+    clip: {fileID: 8300000, guid: bded72eabc4978041b470107f49d20f5, type: 3}
+  - key: 37d0746fa0c2
+    voice: Amos
+    clip: {fileID: 8300000, guid: 8d3e86510530de749af7c46e4501bfba, type: 3}
+  - key: 3834f4ec7f1e
+    voice: Amos
+    clip: {fileID: 8300000, guid: 99af0594c97217b468d0985e4d5ff6de, type: 3}
+  - key: 3961bfd82af3
+    voice: Amos
+    clip: {fileID: 8300000, guid: 45fe1af3c498ffa4ebc7e3fbdf9ba3ef, type: 3}
+  - key: 416081f2923e
+    voice: Amos
+    clip: {fileID: 8300000, guid: fecab6158d787a145bc812441ac7d384, type: 3}
+  - key: 4beec6a4f77c
+    voice: Amos
+    clip: {fileID: 8300000, guid: a5765592b142b5b49b31ed394b8a4820, type: 3}
+  - key: 52f108ac009f
+    voice: Amos
+    clip: {fileID: 8300000, guid: f01110e0beabbea408041b70b6812998, type: 3}
+  - key: 53552df3e23a
+    voice: Amos
+    clip: {fileID: 8300000, guid: 92ad52789dafe1843acd8ae52880ebe3, type: 3}
+  - key: 5d6a39194b3f
+    voice: Amos
+    clip: {fileID: 8300000, guid: 27fa891a407e89d48b30ec16b6dc951b, type: 3}
+  - key: 64d70103ed2e
+    voice: Amos
+    clip: {fileID: 8300000, guid: 0ac4440f0520d904d86f7a60b2bd46f2, type: 3}
+  - key: 662b8ffe9529
+    voice: Amos
+    clip: {fileID: 8300000, guid: 3a91b5279e3ac79448170442e5c48e10, type: 3}
+  - key: 6f990e91799c
+    voice: Amos
+    clip: {fileID: 8300000, guid: 5b78f4eb8d96895489c46aa55621feef, type: 3}
+  - key: 75e906d16210
+    voice: Amos
+    clip: {fileID: 8300000, guid: 38089064b6b95d94daf2cfbd6c4053c1, type: 3}
+  - key: 7ff21287379a
+    voice: Amos
+    clip: {fileID: 8300000, guid: fcacca80ea5a6f342a50df92ebfa9265, type: 3}
+  - key: 83753b284c77
+    voice: Amos
+    clip: {fileID: 8300000, guid: a5383303c3f8dcd4c830c5e1113883ff, type: 3}
+  - key: 84a358e2adf7
+    voice: Amos
+    clip: {fileID: 8300000, guid: cf061dcfc89fdbc46a218c98fc201fcb, type: 3}
+  - key: 883a7914a02d
+    voice: Amos
+    clip: {fileID: 8300000, guid: 89da4b5f525d5b049b686a36ba20d613, type: 3}
+  - key: 8c8171ad95ef
+    voice: Amos
+    clip: {fileID: 8300000, guid: b714d46c661f69b48bd2d7448cb3e2e1, type: 3}
+  - key: 8e8c63572f30
+    voice: Amos
+    clip: {fileID: 8300000, guid: 61d537d1027c2c7468f27c2e8f191f99, type: 3}
+  - key: 8f3b9d9dc97f
+    voice: Amos
+    clip: {fileID: 8300000, guid: 161b7082412ab324aaf0c1dfeaea2575, type: 3}
+  - key: 9a123849afc7
+    voice: Amos
+    clip: {fileID: 8300000, guid: 8dd2c76acb435f24583471f81b2b1936, type: 3}
+  - key: a0019d260335
+    voice: Amos
+    clip: {fileID: 8300000, guid: 991f61d738d7e01408d693c6defa3768, type: 3}
+  - key: a633f61cb875
+    voice: Amos
+    clip: {fileID: 8300000, guid: 69d14946c16a83e4ba827d25c0379694, type: 3}
+  - key: a91e72ef6061
+    voice: Amos
+    clip: {fileID: 8300000, guid: 1481c5ef7828c9046af529f49d090934, type: 3}
+  - key: aa3cd74c62a8
+    voice: Amos
+    clip: {fileID: 8300000, guid: 1a3a502f40f3a824ab46816ca764525a, type: 3}
+  - key: ad05e9ec3c92
+    voice: Amos
+    clip: {fileID: 8300000, guid: bd1b23725fcc531409ba846b35bc69c2, type: 3}
+  - key: b7776a00cab0
+    voice: Amos
+    clip: {fileID: 8300000, guid: 2b1b4c403259f7e40881a520e86edb76, type: 3}
+  - key: bc3cb3264995
+    voice: Amos
+    clip: {fileID: 8300000, guid: ceeb01182c80ad141bb3a5093770c0be, type: 3}
+  - key: c02d91dfd3b2
+    voice: Amos
+    clip: {fileID: 8300000, guid: 49d1ed006157562448e543545bb79a8f, type: 3}
+  - key: c3ec32a21487
+    voice: Amos
+    clip: {fileID: 8300000, guid: 12f6907b144cbe94783417d506ad6eb5, type: 3}
+  - key: c848348cbcf8
+    voice: Amos
+    clip: {fileID: 8300000, guid: 4aa15adb977e8cf4db9dd099f4897de3, type: 3}
+  - key: d77dd9172d66
+    voice: Amos
+    clip: {fileID: 8300000, guid: 5aee45bbc2c3dbb4ca1454548b544821, type: 3}
+  - key: dbd4ad155373
+    voice: Amos
+    clip: {fileID: 8300000, guid: fa0449fb33c62134ebc76e37fbb4ddf0, type: 3}
+  - key: dfdc494c2956
+    voice: Amos
+    clip: {fileID: 8300000, guid: fd0fb09162b34ca47a448dd37eb16893, type: 3}
+  - key: e7bdbda86012
+    voice: Amos
+    clip: {fileID: 8300000, guid: 4730ad52d32af8443b0131307e8b3ac5, type: 3}
+  - key: ee7523183c86
+    voice: Amos
+    clip: {fileID: 8300000, guid: 001e4dddd0e09d94289ea5af3e2b39b2, type: 3}
+  - key: ee9c4c5da3a7
+    voice: Amos
+    clip: {fileID: 8300000, guid: 8d282d3e01e415448928ed40c8db390d, type: 3}
+  - key: f3ea45423892
+    voice: Amos
+    clip: {fileID: 8300000, guid: 2a523bfeca5d3e844a903992c463cc0f, type: 3}
+  - key: d5cc7e66a7d8
+    voice: Archivist
+    clip: {fileID: 8300000, guid: bff5331606102f94391a150dcb9a0856, type: 3}
+  - key: 81f0f9822969
+    voice: Dockhand
+    clip: {fileID: 8300000, guid: ddaafaedd5a62a249804044d2e394624, type: 3}
+  - key: dd481c021b5e
+    voice: Dockhand
+    clip: {fileID: 8300000, guid: 3f12bb467cd745f4fb3ec7e6bc86d2d4, type: 3}
+  - key: f40fa6405bfb
+    voice: Dockhand
+    clip: {fileID: 8300000, guid: 6a3a5b87c8b70684f93314ddbbcea43b, type: 3}
+  - key: 06c7da8d05fc
+    voice: Doran
+    clip: {fileID: 8300000, guid: ecf9b5c15ad5d9d4f8db63eb96d41953, type: 3}
+  - key: 213fd50cae20
+    voice: Doran
+    clip: {fileID: 8300000, guid: 135da4688e78feb45a8030f1915573b1, type: 3}
+  - key: 28b82abc4e75
+    voice: Doran
+    clip: {fileID: 8300000, guid: 3074a2193b2564f4697a01411fd7740b, type: 3}
+  - key: 4bcc5e0b0ae2
+    voice: Doran
+    clip: {fileID: 8300000, guid: 69c041bad55e6aa4d8a64e01b7c699bf, type: 3}
+  - key: 5cd85160cb7f
+    voice: Doran
+    clip: {fileID: 8300000, guid: c93ec7a8f51962a4d9c7361f48ab06ee, type: 3}
+  - key: 916176f0e872
+    voice: Doran
+    clip: {fileID: 8300000, guid: 50016405bbc667846ab24b0e9998e292, type: 3}
+  - key: bbbdc878186f
+    voice: Doran
+    clip: {fileID: 8300000, guid: 00b394ce0f3ffc743aa6a83061252810, type: 3}
+  - key: 0b4939da08f3
+    voice: Finch
+    clip: {fileID: 8300000, guid: f8870ec40ff769947ba7fce32ed26f97, type: 3}
+  - key: 3af48180ece6
+    voice: Finch
+    clip: {fileID: 8300000, guid: a12c1c28b69b3a442a451cb32ace2e07, type: 3}
+  - key: 4fff9fc72601
+    voice: Finch
+    clip: {fileID: 8300000, guid: 81358106a98fbbb42a0e1f5b7466cb54, type: 3}
+  - key: 6cc072cf7271
+    voice: Finch
+    clip: {fileID: 8300000, guid: f466d8334b7b3b346a4e4af8bb5b653e, type: 3}
+  - key: 7cdc2c71008d
+    voice: Finch
+    clip: {fileID: 8300000, guid: c8bc17480ad54304d889d9bae6e23cbc, type: 3}
+  - key: 028f614bb802
+    voice: Hale
+    clip: {fileID: 8300000, guid: b004384eb31184447b78d5075c68caeb, type: 3}
+  - key: 152c48ef9f06
+    voice: Hale
+    clip: {fileID: 8300000, guid: f567df946c6160a40bd06beac6dfd184, type: 3}
+  - key: 2ad98de99fa1
+    voice: Hale
+    clip: {fileID: 8300000, guid: 6605b6413084e834c8190ebac50832e3, type: 3}
+  - key: 2fb6acee58fe
+    voice: Hale
+    clip: {fileID: 8300000, guid: 96e816e7d5610c1418da72cf8f6bab4a, type: 3}
+  - key: 38bfddc0ec5b
+    voice: Hale
+    clip: {fileID: 8300000, guid: 9264997d5ab41834981087832b397ac5, type: 3}
+  - key: 3ec60a869816
+    voice: Hale
+    clip: {fileID: 8300000, guid: 35ea80ef3fa5bc24fbd129e014c4eae2, type: 3}
+  - key: 4cf1e1b508c7
+    voice: Hale
+    clip: {fileID: 8300000, guid: ae2341fb848614641861b50de996624b, type: 3}
+  - key: 95aaba2ca9a6
+    voice: Hale
+    clip: {fileID: 8300000, guid: b1eed50e9769d7543a745ebcf20bfe5c, type: 3}
+  - key: ad01ac02bf48
+    voice: Hale
+    clip: {fileID: 8300000, guid: 36f13556fbb54fb4985de917b936a7dc, type: 3}
+  - key: b125b10cbd0a
+    voice: Hale
+    clip: {fileID: 8300000, guid: a694e118dad6e6a4a89a4976f325ec7e, type: 3}
+  - key: c3d62350c146
+    voice: Hale
+    clip: {fileID: 8300000, guid: db200678bd3b76a429bc08c0fc0e873f, type: 3}
+  - key: e318163ee428
+    voice: Hale
+    clip: {fileID: 8300000, guid: ade4a2a978f3bf74292ca8a544871a39, type: 3}
+  - key: e3e76650a08e
+    voice: Hale
+    clip: {fileID: 8300000, guid: ad7cc5614edceec4eb1d651c0ac6c3a5, type: 3}
+  - key: eb9bef802342
+    voice: Hale
+    clip: {fileID: 8300000, guid: 82745b5f9845d7345b1c85f6028f5948, type: 3}
+  - key: 4c6001b68232
+    voice: Ibbot
+    clip: {fileID: 8300000, guid: c916d8f7c948f9c48893e3845a9eb4a3, type: 3}
+  - key: 8bb8111bbb35
+    voice: Ibbot
+    clip: {fileID: 8300000, guid: 84eb2e709b90c364fb2194aeafb48bfc, type: 3}
+  - key: f021639cc817
+    voice: Ibbot
+    clip: {fileID: 8300000, guid: 36ffa88d00045fb4288ad8ba05959364, type: 3}
+  - key: 17f74fec463a
+    voice: Lena
+    clip: {fileID: 8300000, guid: 26d4de0d5eaadfe42bd4a5a1a41e619f, type: 3}
+  - key: 2bca8048a555
+    voice: Lena
+    clip: {fileID: 8300000, guid: cbd681369e2369f4d98929e4259fdb4f, type: 3}
+  - key: 3ec99715b94f
+    voice: Lena
+    clip: {fileID: 8300000, guid: d4b0c51ffa410c74380817b23fa20415, type: 3}
+  - key: 4713f70b776e
+    voice: Lena
+    clip: {fileID: 8300000, guid: 25d859194df8421439a100ca035a292e, type: 3}
+  - key: 5a60f9aa3f8c
+    voice: Lena
+    clip: {fileID: 8300000, guid: 24ea9e00953995e44a82fdacaa0f7bde, type: 3}
+  - key: 5be8c49c7ae1
+    voice: Lena
+    clip: {fileID: 8300000, guid: ac38026dd50c5bc4cb132fcf17ac80c3, type: 3}
+  - key: 6c91e63534f2
+    voice: Lena
+    clip: {fileID: 8300000, guid: aad63070bf54a7c40be91c9fa7afaca7, type: 3}
+  - key: 7de3a508fddb
+    voice: Lena
+    clip: {fileID: 8300000, guid: c9e65678c09622048aa360a9aaece561, type: 3}
+  - key: 9710b15c90e7
+    voice: Lena
+    clip: {fileID: 8300000, guid: 74ca228b378cda647ac7ed19ad4e2573, type: 3}
+  - key: a2392b076c1f
+    voice: Lena
+    clip: {fileID: 8300000, guid: ecc9dcdaf0c45a445afd04b023e9f8af, type: 3}
+  - key: a41eb9c39805
+    voice: Lena
+    clip: {fileID: 8300000, guid: 7820b5f6323ba3245b1a12682e746554, type: 3}
+  - key: b5a1e540277a
+    voice: Lena
+    clip: {fileID: 8300000, guid: cc7e5fd5e1f34b040a84b674afaab986, type: 3}
+  - key: c0ab49aadc94
+    voice: Lena
+    clip: {fileID: 8300000, guid: 13c3fc2f5d9e9e14fa9da07c2a4aa2a3, type: 3}
+  - key: d3733582f56a
+    voice: Lena
+    clip: {fileID: 8300000, guid: 28cf45c627845a14bb721c18e001ae61, type: 3}
+  - key: 2c7eb73df1fb
+    voice: Marr
+    clip: {fileID: 8300000, guid: 727f3cbb89875214d8bd7375ba70c4f2, type: 3}
+  - key: 3ff8a84c2693
+    voice: Marr
+    clip: {fileID: 8300000, guid: 19c8f5e617e1f6f4287faaeb26a313b8, type: 3}
+  - key: b81755f96f60
+    voice: Marr
+    clip: {fileID: 8300000, guid: 808cdff8a6c07c64f9e5e55c50338672, type: 3}
+  - key: 1acb0bf2845a
+    voice: Officer
+    clip: {fileID: 8300000, guid: 962a01b978b947f4ab3b1b62dda26b0f, type: 3}
+  - key: 33e47e97e38d
+    voice: Officer
+    clip: {fileID: 8300000, guid: 54cfc9ef2c648eb44861d2d6187d563b, type: 3}
+  - key: 47be7cc09d57
+    voice: Officer
+    clip: {fileID: 8300000, guid: 01ff1a9063ea77e4699ee110692caef1, type: 3}
+  - key: 4fd4ca231220
+    voice: Officer
+    clip: {fileID: 8300000, guid: 186cedaa6458f2049b05932737b727ee, type: 3}
+  - key: 60015d2c77d3
+    voice: Officer
+    clip: {fileID: 8300000, guid: 51f4fd8530ef35244bed3b54663f7770, type: 3}
+  - key: 81fb95bade70
+    voice: Officer
+    clip: {fileID: 8300000, guid: d3cbdfdd0756324479d1d17e968ea3b5, type: 3}
+  - key: 9db7ce6721cb
+    voice: Officer
+    clip: {fileID: 8300000, guid: d41cbd4bc56407d4c9f0bef146635cbf, type: 3}
+  - key: b0b14fc5eea7
+    voice: Officer
+    clip: {fileID: 8300000, guid: 019b7787a30a5e04a801e43f3fe050a4, type: 3}
+  - key: d2ebee8593a6
+    voice: Officer
+    clip: {fileID: 8300000, guid: 63ef0caba494e6544833db7c4bdd0487, type: 3}
+  - key: f699f74b2ba4
+    voice: Officer
+    clip: {fileID: 8300000, guid: d8f7a10f4b877ef4d9669cd8eaa625bf, type: 3}
+  - key: 024615e86478
+    voice: Pell
+    clip: {fileID: 8300000, guid: 1646647a1db9c514ba49ea75d5089365, type: 3}
+  - key: 1126da71039c
+    voice: Pell
+    clip: {fileID: 8300000, guid: a9b823f5f16236c42afbb6561ca646cd, type: 3}
+  - key: 229e8230399a
+    voice: Pell
+    clip: {fileID: 8300000, guid: c5d90a3fa6c50f04fa7ec65e60112eaf, type: 3}
+  - key: 505ce3cf4a99
+    voice: Pell
+    clip: {fileID: 8300000, guid: 3cc989b0fa1464545bbb507cb87e5072, type: 3}
+  - key: 5b9324d422ee
+    voice: Pell
+    clip: {fileID: 8300000, guid: 3b17495acdcc21f48865d3aacc2c17a6, type: 3}
+  - key: 5c512a55a8a1
+    voice: Pell
+    clip: {fileID: 8300000, guid: 4ae49becda9e5a243b7bf8fd0122488e, type: 3}
+  - key: 6f3f02d7dbeb
+    voice: Pell
+    clip: {fileID: 8300000, guid: 465869fc796e24844954a6dbc211cfb7, type: 3}
+  - key: 78b1a60cc4ce
+    voice: Pell
+    clip: {fileID: 8300000, guid: 63fd0f02bf26c9c43ba2fec4497598ca, type: 3}
+  - key: 7d2deb593218
+    voice: Pell
+    clip: {fileID: 8300000, guid: 5180f1be165112b46a18046f7773b7e2, type: 3}
+  - key: 9c7b90355eee
+    voice: Pell
+    clip: {fileID: 8300000, guid: bebea7f2b92ea9842b5589d2716efd9c, type: 3}
+  - key: 9e6a85fb94d4
+    voice: Pell
+    clip: {fileID: 8300000, guid: b7561d5a6e470c743b0c275ad405feb9, type: 3}
+  - key: 9f524722ffaa
+    voice: Pell
+    clip: {fileID: 8300000, guid: 5f590c5ea61155e45b634bc7cebd2aa2, type: 3}
+  - key: 9fc6a8ea3eea
+    voice: Pell
+    clip: {fileID: 8300000, guid: 2247637e1dc3ddc47b5df9b20dda0a2f, type: 3}
+  - key: b3b73eef0fa3
+    voice: Pell
+    clip: {fileID: 8300000, guid: a4065a67bd79edd40a9ac9ea2d5e3336, type: 3}
+  - key: bd388ea32dfc
+    voice: Pell
+    clip: {fileID: 8300000, guid: f9da97f957ae4b44b8f84b32aab0cf68, type: 3}
+  - key: cb5714f69ca5
+    voice: Pell
+    clip: {fileID: 8300000, guid: e13de6ee864afbe428fe7990ebc134f5, type: 3}
+  - key: dbe95561a0ee
+    voice: Pell
+    clip: {fileID: 8300000, guid: 531486daee6d5ed4cba2baacd6569c7a, type: 3}
+  - key: 14f04f849467
+    voice: Rosa
+    clip: {fileID: 8300000, guid: 672d312be8690bc408bef58cbd117e66, type: 3}
+  - key: 1e10c538fe93
+    voice: Rosa
+    clip: {fileID: 8300000, guid: 1949541135c613e45a0fcbb9151a16fe, type: 3}
+  - key: 211759b5f3f5
+    voice: Rosa
+    clip: {fileID: 8300000, guid: 4cf96485bf710884e9301936d4ded5f4, type: 3}
+  - key: 2a0d45580881
+    voice: Rosa
+    clip: {fileID: 8300000, guid: 13150284024fc6b4fb2d6d5ada310a85, type: 3}
+  - key: 351674b68bc6
+    voice: Rosa
+    clip: {fileID: 8300000, guid: d4c89be3e5380724089be38cb6b0ba6b, type: 3}
+  - key: 8f706b6fd429
+    voice: Rosa
+    clip: {fileID: 8300000, guid: 757a4fcc9a69263479fc006f835b1d5b, type: 3}
+  - key: 9f5517209669
+    voice: Rosa
+    clip: {fileID: 8300000, guid: 7c9f850d464679a47a89d3bb33387b57, type: 3}
+  - key: ba0dda751a0d
+    voice: Rosa
+    clip: {fileID: 8300000, guid: 209e051d6fb54244599b9cf597ec4b84, type: 3}
+  - key: c056007d23f2
+    voice: Rosa
+    clip: {fileID: 8300000, guid: e808851c20e32444b87c2f853e3f578b, type: 3}
+  - key: d6af7f743f43
+    voice: Rosa
+    clip: {fileID: 8300000, guid: 962d73be6ede219459c4388ccec65034, type: 3}
+  - key: 50a3370ee1de
+    voice: Tobias
+    clip: {fileID: 8300000, guid: 9fbe882772677194891d24a70854c255, type: 3}
+  - key: 7211b56a6caa
+    voice: Tobias
+    clip: {fileID: 8300000, guid: e5d86bc94681177428ec4ead2f3c6a1b, type: 3}
+  - key: 1f69129a8197
+    voice: Varro
+    clip: {fileID: 8300000, guid: feb264cc42465354d9a5074c39bb4c2d, type: 3}
+  - key: 88da54fca3df
+    voice: Varro
+    clip: {fileID: 8300000, guid: 14de8875d4d504d4ba7f3083c79f4599, type: 3}
+  - key: 0d64992f7cdd
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 52070546d13878a448bd6c79b6796189, type: 3}
+  - key: 119ddbefdb49
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 3d55d240df464d04ca21dc3fe9b6980d, type: 3}
+  - key: 1b5c76970839
+    voice: Whisper
+    clip: {fileID: 8300000, guid: fad4c274a8ad31846b4fe13680a2f48b, type: 3}
+  - key: 3b34bce4810b
+    voice: Whisper
+    clip: {fileID: 8300000, guid: a02db5e1bf92ad642b95b7e9bbe43845, type: 3}
+  - key: 544ad3cc1238
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 47db33943a0cdf2438966b16d66427f4, type: 3}
+  - key: 65716fa3cbf6
+    voice: Whisper
+    clip: {fileID: 8300000, guid: d249a0431d709a64fa2fdc70e1185734, type: 3}
+  - key: 6763af305c44
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 8e0c6f46bd0da844db55331c55d1b5da, type: 3}
+  - key: 6bf2896fb317
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 9f17ad843e1920b479853ea4ecc6d4f0, type: 3}
+  - key: 6f57e9eda0db
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 6944bc9c22901d24797df996ff4a8235, type: 3}
+  - key: 6ff2090c5404
+    voice: Whisper
+    clip: {fileID: 8300000, guid: e564343d5339e644eac829e7f7aaad7f, type: 3}
+  - key: 7aac3271f697
+    voice: Whisper
+    clip: {fileID: 8300000, guid: c0e404700d611964f872c31176cb8ec4, type: 3}
+  - key: 883716c57e15
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 0e43e15712bc7ac47bbd9c680c0811e2, type: 3}
+  - key: 890e76008f21
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 417472e886fefd547bc795e83db6e93e, type: 3}
+  - key: 8ebaa521c4c0
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 8d6e987ee2ccdc2468cac64f23896b0b, type: 3}
+  - key: 9ec7bf4e3fcb
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 6098a8190162cd54a9bf6c7f1fca1b3c, type: 3}
+  - key: a8808d438a21
+    voice: Whisper
+    clip: {fileID: 8300000, guid: c96d6b920678d434b8c79828cf9e1a6a, type: 3}
+  - key: d02cdbd4495c
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 3e29a0b78539aea46a0cb7f40be6fbd0, type: 3}
+  - key: d4238a23b393
+    voice: Whisper
+    clip: {fileID: 8300000, guid: e005ef2121d468947bd24832dbeadc8e, type: 3}
+  - key: f7c55396361b
+    voice: Whisper
+    clip: {fileID: 8300000, guid: 5eb29327e7325184c823acc43a6701ea, type: 3}
+  - key: 0329555a69d9
+    voice: Wren
+    clip: {fileID: 8300000, guid: dfec11351dff3854184e5e0c2f36ac43, type: 3}
+  - key: 07980187fda2
+    voice: Wren
+    clip: {fileID: 8300000, guid: 3ae534e795ddd3248bda1369ac467218, type: 3}
+  - key: 13278a040326
+    voice: Wren
+    clip: {fileID: 8300000, guid: 3ea6436b9f178ad47994662c9c342844, type: 3}
+  - key: 142aee131086
+    voice: Wren
+    clip: {fileID: 8300000, guid: 652f64f81e6d99740989d9e4924067ab, type: 3}
+  - key: 1c4b0d1e5af5
+    voice: Wren
+    clip: {fileID: 8300000, guid: a49591faeccbbee439733f973c2847f3, type: 3}
+  - key: 22bab0abcda3
+    voice: Wren
+    clip: {fileID: 8300000, guid: c7b1cd846b793414fb8fb142e9bab0bb, type: 3}
+  - key: 23e9b44e7bdc
+    voice: Wren
+    clip: {fileID: 8300000, guid: 4e189e39fd2cbb946b8366f468b70f8c, type: 3}
+  - key: 256b7226784d
+    voice: Wren
+    clip: {fileID: 8300000, guid: d38a8c0a003305b4eb0cadfb8a25023f, type: 3}
+  - key: 2bfceaa80ed4
+    voice: Wren
+    clip: {fileID: 8300000, guid: 6122c5c37046a5b4f868a7c0da535156, type: 3}
+  - key: 2cb223706027
+    voice: Wren
+    clip: {fileID: 8300000, guid: 524438cab3ddd294c9a8f76ccac38f8d, type: 3}
+  - key: 2f51d83bf953
+    voice: Wren
+    clip: {fileID: 8300000, guid: 8115bd416e31c4043a5561d82bfcfc3b, type: 3}
+  - key: 313acbd6f3b5
+    voice: Wren
+    clip: {fileID: 8300000, guid: 4f261995b7dabc84dbf29567099348fd, type: 3}
+  - key: 3793cbc51dda
+    voice: Wren
+    clip: {fileID: 8300000, guid: 363160f90f44b834b85696053763c6c9, type: 3}
+  - key: 39fa36885ff1
+    voice: Wren
+    clip: {fileID: 8300000, guid: af2363c06155c0d4c820750e8f58fe23, type: 3}
+  - key: 40277c4ad123
+    voice: Wren
+    clip: {fileID: 8300000, guid: ee2d408e3613a514f8e982543e8a088a, type: 3}
+  - key: 443edd7bc279
+    voice: Wren
+    clip: {fileID: 8300000, guid: ef8a649c1ae76cf4da28a95c877a13ee, type: 3}
+  - key: 4af92e548185
+    voice: Wren
+    clip: {fileID: 8300000, guid: d819367d14b408b42beacb8b2dd1d637, type: 3}
+  - key: 4dae23e735a8
+    voice: Wren
+    clip: {fileID: 8300000, guid: 27176860d4e91ef48ae88d10e21e4540, type: 3}
+  - key: 52d340e4d226
+    voice: Wren
+    clip: {fileID: 8300000, guid: 593fc0d87e005f64da19c6bb688a02b2, type: 3}
+  - key: 54294c024055
+    voice: Wren
+    clip: {fileID: 8300000, guid: 283f929badf7b1a4fbca6e968b150d2a, type: 3}
+  - key: 59ee2c4a8203
+    voice: Wren
+    clip: {fileID: 8300000, guid: 9e42a12d473ef004aa1cc3debf49082d, type: 3}
+  - key: 5a2fa22604cd
+    voice: Wren
+    clip: {fileID: 8300000, guid: 1b43a99f38bc5144f92ac4de5e2fdd34, type: 3}
+  - key: 5de49265ebbd
+    voice: Wren
+    clip: {fileID: 8300000, guid: a3e05da64ea009343815cbb514f809f2, type: 3}
+  - key: 5f0646ea4439
+    voice: Wren
+    clip: {fileID: 8300000, guid: 97a130a00fcb49a459897fa936815957, type: 3}
+  - key: 618cd547b8f5
+    voice: Wren
+    clip: {fileID: 8300000, guid: 774c87a964abe8f4a9a06a1f8578a623, type: 3}
+  - key: 675fa1baadae
+    voice: Wren
+    clip: {fileID: 8300000, guid: 21245d81eecc37444b18046b313b3eb7, type: 3}
+  - key: 6a891e3a759f
+    voice: Wren
+    clip: {fileID: 8300000, guid: 41dda3d9d82dc6c4e88e69d741602660, type: 3}
+  - key: 6b94a61e1b10
+    voice: Wren
+    clip: {fileID: 8300000, guid: d75b53001db334f4cac785d46f9e9790, type: 3}
+  - key: 706098e882f8
+    voice: Wren
+    clip: {fileID: 8300000, guid: b59bbcf37681cfa4d80f6269eaf89a5a, type: 3}
+  - key: 741c65c792a6
+    voice: Wren
+    clip: {fileID: 8300000, guid: 310d5f1754ef59b40b058973902bb31c, type: 3}
+  - key: 74b16e48e2b0
+    voice: Wren
+    clip: {fileID: 8300000, guid: 224b53b9eff75cb4db140dc35247db48, type: 3}
+  - key: 76bc86f415f7
+    voice: Wren
+    clip: {fileID: 8300000, guid: 4eb1a940f4b7a3543863e8710c8a97a6, type: 3}
+  - key: 8063bf63bc4e
+    voice: Wren
+    clip: {fileID: 8300000, guid: 1ce214bc7a423df498335c8496bd75e9, type: 3}
+  - key: 864114a8daf2
+    voice: Wren
+    clip: {fileID: 8300000, guid: 78186be873c897349939e5e29bb402b0, type: 3}
+  - key: 8b97bf3b08bf
+    voice: Wren
+    clip: {fileID: 8300000, guid: f2ce2ddeac1c41e4088b5e73222915ab, type: 3}
+  - key: 9055fe4d94b9
+    voice: Wren
+    clip: {fileID: 8300000, guid: 2426bf2a19cc7c34b8e955ad6387341d, type: 3}
+  - key: 938280682925
+    voice: Wren
+    clip: {fileID: 8300000, guid: 1e36115a417db734d960cf59babdb58a, type: 3}
+  - key: 987307594cbc
+    voice: Wren
+    clip: {fileID: 8300000, guid: a233e4e2007892047a8858ad5c1d08a6, type: 3}
+  - key: 9aac2d202c5f
+    voice: Wren
+    clip: {fileID: 8300000, guid: 394ff4380b27d14448a6f5a7ab2674cb, type: 3}
+  - key: acdba1a39640
+    voice: Wren
+    clip: {fileID: 8300000, guid: d1a13d27dabf8eb4b90b5c3a21766e3c, type: 3}
+  - key: ad97658cae6c
+    voice: Wren
+    clip: {fileID: 8300000, guid: b158aad9dbb57684488a71bdfdab8cd7, type: 3}
+  - key: b289a1123b92
+    voice: Wren
+    clip: {fileID: 8300000, guid: c041c9fb95be22e4dae7b59326e2d226, type: 3}
+  - key: b32594e9817d
+    voice: Wren
+    clip: {fileID: 8300000, guid: 15d6633eeb5c5c143b771b1ed98bf909, type: 3}
+  - key: ba1543ee1667
+    voice: Wren
+    clip: {fileID: 8300000, guid: 3f56d63d8e5dd1742ba57f9bd111631e, type: 3}
+  - key: c2e0e5a8be9b
+    voice: Wren
+    clip: {fileID: 8300000, guid: f4f78e12a16309b43b95f45f038d4a5e, type: 3}
+  - key: c631102a3f91
+    voice: Wren
+    clip: {fileID: 8300000, guid: f3865ccf1da68c8418160151a72bdfbc, type: 3}
+  - key: d199fba88b6a
+    voice: Wren
+    clip: {fileID: 8300000, guid: f37d3aea258c4f14e8c09f494a349793, type: 3}
+  - key: d4340cf63b4e
+    voice: Wren
+    clip: {fileID: 8300000, guid: 157e8a3c5bc27054d83a4c0f71559dcd, type: 3}
+  - key: d69999dd06a5
+    voice: Wren
+    clip: {fileID: 8300000, guid: 91c9653e5a2cb7b42a32891cd5d1fdd1, type: 3}
+  - key: d98956a45453
+    voice: Wren
+    clip: {fileID: 8300000, guid: 8d616bc5f714f4e478e24b1705ef1368, type: 3}
+  - key: df67888e7821
+    voice: Wren
+    clip: {fileID: 8300000, guid: 0cca3cae2d327ae4385f90eec35a4d86, type: 3}
+  - key: e0bc3c88700f
+    voice: Wren
+    clip: {fileID: 8300000, guid: ae4c46e7d89307a4bb9c0ef8ecf073fc, type: 3}
+  - key: e1bc1da72d0f
+    voice: Wren
+    clip: {fileID: 8300000, guid: 3b0582ae679ddbe4fbc2469e0397f605, type: 3}
+  - key: ea5cba9ab28e
+    voice: Wren
+    clip: {fileID: 8300000, guid: fbbe8e527f5633f49abfd2588acffdc2, type: 3}
+  - key: eb3fdbd388d0
+    voice: Wren
+    clip: {fileID: 8300000, guid: 6269b0ddf5f292a4cb8881ecc70e4ced, type: 3}
+  - key: ee7c7df618b5
+    voice: Wren
+    clip: {fileID: 8300000, guid: e3e9312666fd7704784bba9d6ee9e1d1, type: 3}
+  - key: f24dee17d941
+    voice: Wren
+    clip: {fileID: 8300000, guid: 471c9362f0b805b4da367beab22df860, type: 3}
+  - key: f27031f8f5ea
+    voice: Wren
+    clip: {fileID: 8300000, guid: 4732abee305b95b4eb84cb9f6ef9a73c, type: 3}

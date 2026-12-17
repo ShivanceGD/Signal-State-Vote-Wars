@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 809f66a4c9276c54abb9f8093533d92d, type: 3}
+  m_Name: AudioCues
+  m_EditorClassIdentifier: SignalState.Narrative::SignalState.Narrative.AudioCueLibrary
+  cues:
+  - id: act1_lanterns
+    clip: {fileID: 8300000, guid: 5167611c2815cc849a347cb756212587, type: 3}
+    volume: 1
+  - id: bells_1945
+    clip: {fileID: 8300000, guid: c9195948edfd7a64e846a5ae9c2d5317, type: 3}
+    volume: 1
+  - id: cell_night
+    clip: {fileID: 8300000, guid: 726787bf8c2946f46ad07d81e098ee8e, type: 3}
+    volume: 1
+  - id: fact_desk
+    clip: {fileID: 8300000, guid: 8189f4c9d8d619c43a751f6ae3889505, type: 3}
+    volume: 1
+  - id: fog_chase
+    clip: {fileID: 8300000, guid: a99beecb53805604b83d6ac44a83b57e, type: 3}
+    volume: 1
+  - id: lighthouse_night
+    clip: {fileID: 8300000, guid: 3390f2ccce5f1d34ca93130ccccc23af, type: 3}
+    volume: 1
+  - id: tea_duel
+    clip: {fileID: 8300000, guid: c93071754c714c341b79f0cb05812e39, type: 3}
+    volume: 1
+  - id: title_theme
+    clip: {fileID: 8300000, guid: 2ddbf739a717fce48b8c536b78bb739d, type: 3}
+    volume: 1
+  - id: brass_sting
+    clip: {fileID: 8300000, guid: 8f7ec42a37081db4f86f12fc55df52e1, type: 3}
+    volume: 1
+  - id: hammering
+    clip: {fileID: 8300000, guid: 31a7a31cf994dfb4cb11a13a5460a35d, type: 3}
+    volume: 1
+  - id: hiss
+    clip: {fileID: 8300000, guid: 389350074524b8242970854d1c1ca7b7, type: 3}
+    volume: 1
+  - id: loudhailer
+    clip: {fileID: 8300000, guid: f52662803a2bd2a438480b7d9fcd864d, type: 3}
+    volume: 1
+  - id: mic_key
+    clip: {fileID: 8300000, guid: 3f72c6f4da3c84146ae68bf9abc8e97a, type: 3}
+    volume: 1
+  - id: radio_crackle
+    clip: {fileID: 8300000, guid: 57796fc727842b742be9d7b762a82f13, type: 3}
+    volume: 1
+  - id: radio_quiet
+    clip: {fileID: 8300000, guid: 3de408b8c91034742acf2952cdccd14a, type: 3}
+    volume: 1
+  - id: tape_hiss
+    clip: {fileID: 8300000, guid: c226ca60b44cbd449af3a6d5fe049fcf, type: 3}
+    volume: 1
+  - id: tape_motor
+    clip: {fileID: 8300000, guid: 25a54e7da9338c14b81e8fc3a87eb19b, type: 3}
+    volume: 1
+  - id: valves_pop
+    clip: {fileID: 8300000, guid: 552d67142b394804b9ab75c0b97b4676, type: 3}
+    volume: 1
+  - id: p1_archivist_reel_one
+    clip: {fileID: 0}
+    volume: 1
+  - id: p2_hale_blockade
+    clip: {fileID: 0}
+    volume: 1
+  - id: p3_hale_election
+    clip: {fileID: 0}
+    volume: 1
+  - id: p5_amos_theme
+    clip: {fileID: 0}
+    volume: 1
+  - id: p7_wren_opening
+    clip: {fileID: 0}
+    volume: 1
+  - id: stinger_marr_keep_talking
+    clip: {fileID: 0}
+    volume: 1
+  - id: tea_whisper_more_tea
+    clip: {fileID: 0}
+    volume: 1
+  - id: explore_day
+    clip: {fileID: 8300000, guid: 90b14c2c6631ea34f8bf447e3aafe897, type: 3}
+    volume: 0.8
+  - id: patrol_chase
+    clip: {fileID: 8300000, guid: 67be9719aa6d4c94f8b8d01323b5a880, type: 3}
+    volume: 0.8
+  - id: sea_day
+    clip: {fileID: 8300000, guid: 891d188ef63bf494f984f37e61600807, type: 3}
+    volume: 0.7
+  - id: sea_night
+    clip: {fileID: 8300000, guid: 40de168253cc1d943b6f5bb52987fe99, type: 3}
+    volume: 0.7
+  - id: air_end
+    clip: {fileID: 8300000, guid: ed8b3adc56a435348b41ba45994845dc, type: 3}
+    volume: 1
+  - id: boat_engine
+    clip: {fileID: 8300000, guid: 98657483c0f3ff44f8c3b3b1086d2c07, type: 3}
+    volume: 1
+  - id: decoy_deploy
+    clip: {fileID: 8300000, guid: 4cecbbd4c59fb2c44a510edf6b18af85, type: 3}
+    volume: 1
+  - id: jammer
+    clip: {fileID: 8300000, guid: 9932aefb2050d7d49900755d522929bf, type: 3}
+    volume: 1
+  - id: patrol_alert
+    clip: {fileID: 8300000, guid: e145b8f668973e14581971f5aa350cd3, type: 3}
+    volume: 1
+  - id: reef_scrape
+    clip: {fileID: 8300000, guid: 054672fb9274f2f45be8afa1f46e14f0, type: 3}
+    volume: 1
+  - id: salvage_pickup
+    clip: {fileID: 8300000, guid: 9e6c68f3b0c389644abc882a4cdcfc42, type: 3}
+    volume: 1
+  - id: ui_click
+    clip: {fileID: 8300000, guid: 8e558f9e641440e46adf1ac3dffbe221, type: 3}
+    volume: 1
+  - id: ui_confirm
+    clip: {fileID: 8300000, guid: 2baa30a952caaae498a921535680310b, type: 3}
+    volume: 1

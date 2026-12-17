@@ -42,7 +42,7 @@ namespace SignalState.Core
 
         private void Update()
         {
-            float hour = session != null && session.Runner != null ? (session.Runner.IsNight ? 23f : session.Runner.Hour) : previewHour;
+            float hour = session != null && session.Runner != null ? session.Runner.DisplayHour : previewHour;
             if (!Application.isPlaying && Mathf.Approximately(hour, _lastHour)) return; // don't dirty the scene every Edit Mode frame
             _lastHour = hour;
             Apply(hour);
@@ -69,6 +69,14 @@ namespace SignalState.Core
             RenderSettings.fogColor = fogColour.Evaluate(t);
             RenderSettings.fogStartDistance = hour >= 21f ? 40f : 180f;
             RenderSettings.fogEndDistance = hour >= 21f ? 220f : 650f;
+            float fogOverride = session != null && session.Runner != null ? session.Runner.FogOverride : -1f;
+            if (fogOverride > 0f)
+            {
+                // A fog bank (fog chase set piece): thick, close fog in the sky colour.
+                RenderSettings.fogStartDistance = 4f;
+                RenderSettings.fogEndDistance = fogOverride;
+                RenderSettings.fogColor = Color.Lerp(RenderSettings.fogColor, new Color(0.62f, 0.64f, 0.66f) * (hour >= 21f ? 0.3f : 1f), 0.7f); // night fog stays dark
+            }
             if (targetCamera != null) { targetCamera.clearFlags = CameraClearFlags.SolidColor; targetCamera.backgroundColor = fogColour.Evaluate(t); }
         }
     }

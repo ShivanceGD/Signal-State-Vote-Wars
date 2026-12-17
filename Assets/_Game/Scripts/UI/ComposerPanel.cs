@@ -30,7 +30,10 @@ namespace SignalState.UI
         private BroadcastPlan _plan = new BroadcastPlan();
         private float _nextPreview;
 
-        private bool IsOpen => !_panel.ClassListContains("hidden");
+        /// <summary>True while the radio desk is open.</summary>
+        public bool IsOpen => _panel != null && !_panel.ClassListContains("hidden");
+        /// <summary>Frame on which the desk was last closed (so the same Esc press doesn't also open the pause menu).</summary>
+        public int ClosedFrame { get; private set; } = -1;
 
         private void OnEnable()
         {
@@ -156,6 +159,7 @@ namespace SignalState.UI
 
         public void Close()
         {
+            if (IsOpen) ClosedFrame = Time.frameCount;
             _panel.AddToClassList("hidden");
             if (_station != null) _station.ShowReach = false;
         }

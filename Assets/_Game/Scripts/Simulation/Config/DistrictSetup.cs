@@ -14,6 +14,8 @@ namespace SignalState.Simulation
         /// <summary>Relative share of each voter type, indexed by <see cref="VoterType"/>.</summary>
         public float[] voterTypeMix = new float[6];
         public string[] localIssues = Array.Empty<string>();
+        /// <summary>Story names of each constituency's influencer, in constituency order; empty or missing entries fall back to a generic name.</summary>
+        public string[] influencerNames = Array.Empty<string>();
         /// <summary>First campaign day of this district's act.</summary>
         public int actStartDay;
     }

@@ -1,7 +1,7 @@
 {
     "name": "SignalState.Tests.EditMode",
     "rootNamespace": "SignalState.Tests",
-    "references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "SignalState.Core", "SignalState.Simulation"],
+    "references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "SignalState.Core", "SignalState.Simulation", "SignalState.Narrative", "Ink-Libraries"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

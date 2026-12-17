@@ -57,8 +57,8 @@ namespace SignalState.Boat
                 if (!HasFuel) return 0f;
                 switch (State)
                 {
-                    case Drive.Ahead: return gearNoise[Gear];
-                    case Drive.Reverse: return reverseNoise;
+                    case Drive.Ahead: return gearNoise[Gear] * NoiseModule;
+                    case Drive.Reverse: return reverseNoise * NoiseModule;
                     default: return 0f;
                 }
             }
@@ -80,8 +80,10 @@ namespace SignalState.Boat
         }
 
         private CampaignRunner Runner => session != null ? session.Runner : null;
+        /// <summary>Silent Gear lowers engine noise at Slow and Cruise (GDD §7.6).</summary>
+        private float NoiseModule => Runner != null && (State == Drive.Reverse || Gear < 2) ? Runner.Campaign.NoiseMultiplier : 1f;
         private bool HasFuel => Runner == null || Runner.Campaign.State.resources.fuel > 0f;
-        private bool Frozen => Runner != null && (Runner.Paused || Runner.IsNight || Runner.SliceFinished);
+        private bool Frozen => Runner != null && (Runner.Paused || Runner.IsNight || Runner.SliceFinished || Runner.CustodyDay);
 
         private void Awake()
         {
@@ -147,7 +149,8 @@ namespace SignalState.Boat
         public void Step(float input, float steer, float dt)
         {
             float forward = Speed;
-            float sailPush = SailEfficiency * sailMaxSpeed;
+            float sailPush = SailEfficiency * sailMaxSpeed * (Runner != null ? Runner.Campaign.SpeedMultiplier(true) : 1f);
+            float engine = Runner != null ? Runner.Campaign.SpeedMultiplier(false) : 1f;
 
             // Pick the engine state from the held input.
             if (input > 0.2f && HasFuel) State = Drive.Ahead;
@@ -157,7 +160,7 @@ namespace SignalState.Boat
             float target, accel;
             switch (State)
             {
-                case Drive.Ahead: target = Mathf.Max(gearSpeed[Gear] * Mathf.Clamp01(input), sailPush); accel = acceleration; break;
+                case Drive.Ahead: target = Mathf.Max(gearSpeed[Gear] * engine * Mathf.Clamp01(input), sailPush); accel = acceleration; break;
                 case Drive.Braking: target = 0f; accel = brakeAcceleration; break;
                 case Drive.Reverse: target = -reverseSpeed * Mathf.Clamp01(-input); accel = acceleration; break;
                 default: target = sailPush; accel = sailPush > forward ? acceleration : coastDrag; break;
@@ -175,7 +178,7 @@ namespace SignalState.Boat
             if (Runner != null && (State == Drive.Ahead || State == Drive.Reverse))
             {
                 var res = Runner.Campaign.State.resources;
-                float burn = State == Drive.Ahead ? gearFuelPerSecond[Gear] * Mathf.Clamp01(input) : reverseFuelPerSecond;
+                float burn = (State == Drive.Ahead ? gearFuelPerSecond[Gear] * Mathf.Clamp01(input) : reverseFuelPerSecond) * Runner.Campaign.FuelUseMultiplier;
                 res.fuel = Mathf.Max(0f, res.fuel - burn * dt);
             }
         }

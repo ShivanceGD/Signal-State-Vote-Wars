@@ -36,6 +36,21 @@ namespace SignalState.Core
 
         public void RegisterPlayerBoat(GameObject boat) => _playerBoat = boat;
 
+        [NonSerialized] private GameSettings _settings;
+        /// <summary>Player preferences, loaded from disk on first use.</summary>
+        public GameSettings Settings => _settings ??= GameSettings.Load();
+        public event Action<GameSettings> SettingsChanged;
+        /// <summary>Purpose: write the settings to disk and tell listeners (UI scale, outlines, palettes, bindings).</summary>
+        public void SaveSettings() { Settings.Save(); SettingsChanged?.Invoke(Settings); }
+
+        /// <summary>Set by the title screen: continue the autosaved campaign instead of starting a new one.</summary>
+        [NonSerialized] public bool ContinueRequested;
+
+        [NonSerialized] private IStoryPlayer _story;
+        /// <summary>The story player in the Core scene (Ink), or null in test scenes.</summary>
+        public IStoryPlayer Story => _story;
+        public void RegisterStory(IStoryPlayer story) => _story = story;
+
         /// <summary>World labels (seat names, influencer flags) currently in loaded scenes, for the UI overlay.</summary>
         public System.Collections.Generic.IReadOnlyList<WorldLabel> Labels => _labels;
         public event Action LabelsChanged;

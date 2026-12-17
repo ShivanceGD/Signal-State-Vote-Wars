@@ -1,0 +1,544 @@
+{
+  "voices": {
+    "Wren": "https://storage.googleapis.com/ludo-assets/api/686f8cfb97fe7b0026124792-e8ae0fdec123d7b4a51783bac062a686.mp3",
+    "Tobias": "https://storage.googleapis.com/ludo-assets/api/686f8cfb97fe7b0026124792-f9dfad3ac6085664ac15c29f6a33afe6.mp3",
+    "Archivist": "https://storage.googleapis.com/ludo-assets/api/686f8cfb97fe7b0026124792-2ef6975ed8240cb33366303da0e53596.mp3",
+    "Varro": "https://storage.googleapis.com/ludo-assets/api/686f8cfb97fe7b0026124792-270181afa1f0683d24479caf68f8db45.mp3",
+    "Officer": "https://storage.googleapis.com/ludo-assets/api/686f8cfb97fe7b0026124792-774b01f715b67ab1ff5750cb9a6188a5.mp3",
+    "Dockhand": "https://storage.googleapis.com/ludo-assets/api/686f8cfb97fe7b0026124792-f5664fd9c07dee360be62557113a1dc8.mp3"
+  },
+  "lines": [
+    {
+      "key": "675fa1baadae",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_675fa1baadae.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "88da54fca3df",
+      "voice": "Varro",
+      "file": "Assets/_Game/Audio/TEMP_VO/Varro/TEMP_VO_Varro_88da54fca3df.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "5f0646ea4439",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_5f0646ea4439.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "0329555a69d9",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_0329555a69d9.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "1f69129a8197",
+      "voice": "Varro",
+      "file": "Assets/_Game/Audio/TEMP_VO/Varro/TEMP_VO_Varro_1f69129a8197.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "b32594e9817d",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_b32594e9817d.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "2f51d83bf953",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_2f51d83bf953.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "df67888e7821",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_df67888e7821.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "39fa36885ff1",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_39fa36885ff1.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "8b97bf3b08bf",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_8b97bf3b08bf.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "d69999dd06a5",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_d69999dd06a5.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "d199fba88b6a",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_d199fba88b6a.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "256b7226784d",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_256b7226784d.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "8063bf63bc4e",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_8063bf63bc4e.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "741c65c792a6",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_741c65c792a6.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "52d340e4d226",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_52d340e4d226.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "76bc86f415f7",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_76bc86f415f7.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "142aee131086",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_142aee131086.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "d4340cf63b4e",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_d4340cf63b4e.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "1c4b0d1e5af5",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_1c4b0d1e5af5.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "c631102a3f91",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_c631102a3f91.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "3793cbc51dda",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_3793cbc51dda.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "938280682925",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_938280682925.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "22bab0abcda3",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_22bab0abcda3.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "81f0f9822969",
+      "voice": "Dockhand",
+      "file": "Assets/_Game/Audio/TEMP_VO/Dockhand/TEMP_VO_Dockhand_81f0f9822969.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "9db7ce6721cb",
+      "voice": "Officer",
+      "file": "Assets/_Game/Audio/TEMP_VO/Officer/TEMP_VO_Officer_9db7ce6721cb.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "33e47e97e38d",
+      "voice": "Officer",
+      "file": "Assets/_Game/Audio/TEMP_VO/Officer/TEMP_VO_Officer_33e47e97e38d.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "4af92e548185",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_4af92e548185.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "1acb0bf2845a",
+      "voice": "Officer",
+      "file": "Assets/_Game/Audio/TEMP_VO/Officer/TEMP_VO_Officer_1acb0bf2845a.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "d2ebee8593a6",
+      "voice": "Officer",
+      "file": "Assets/_Game/Audio/TEMP_VO/Officer/TEMP_VO_Officer_d2ebee8593a6.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "864114a8daf2",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_864114a8daf2.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "4dae23e735a8",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_4dae23e735a8.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "6b94a61e1b10",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_6b94a61e1b10.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "6a891e3a759f",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_6a891e3a759f.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "59ee2c4a8203",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_59ee2c4a8203.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "f27031f8f5ea",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_f27031f8f5ea.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "54294c024055",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_54294c024055.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "2bfceaa80ed4",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_2bfceaa80ed4.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "eb3fdbd388d0",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_eb3fdbd388d0.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "ad97658cae6c",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_ad97658cae6c.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "ea5cba9ab28e",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_ea5cba9ab28e.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "f699f74b2ba4",
+      "voice": "Officer",
+      "file": "Assets/_Game/Audio/TEMP_VO/Officer/TEMP_VO_Officer_f699f74b2ba4.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "b289a1123b92",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_b289a1123b92.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "9aac2d202c5f",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_9aac2d202c5f.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "9055fe4d94b9",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_9055fe4d94b9.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "618cd547b8f5",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_618cd547b8f5.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "d5cc7e66a7d8",
+      "voice": "Archivist",
+      "file": "Assets/_Game/Audio/TEMP_VO/Archivist/TEMP_VO_Archivist_d5cc7e66a7d8.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "dd481c021b5e",
+      "voice": "Dockhand",
+      "file": "Assets/_Game/Audio/TEMP_VO/Dockhand/TEMP_VO_Dockhand_dd481c021b5e.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "d98956a45453",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_d98956a45453.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "f40fa6405bfb",
+      "voice": "Dockhand",
+      "file": "Assets/_Game/Audio/TEMP_VO/Dockhand/TEMP_VO_Dockhand_f40fa6405bfb.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "47be7cc09d57",
+      "voice": "Officer",
+      "file": "Assets/_Game/Audio/TEMP_VO/Officer/TEMP_VO_Officer_47be7cc09d57.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "50a3370ee1de",
+      "voice": "Tobias",
+      "file": "Assets/_Game/Audio/TEMP_VO/Tobias/TEMP_VO_Tobias_50a3370ee1de.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "4fd4ca231220",
+      "voice": "Officer",
+      "file": "Assets/_Game/Audio/TEMP_VO/Officer/TEMP_VO_Officer_4fd4ca231220.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "706098e882f8",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_706098e882f8.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "81fb95bade70",
+      "voice": "Officer",
+      "file": "Assets/_Game/Audio/TEMP_VO/Officer/TEMP_VO_Officer_81fb95bade70.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "b0b14fc5eea7",
+      "voice": "Officer",
+      "file": "Assets/_Game/Audio/TEMP_VO/Officer/TEMP_VO_Officer_b0b14fc5eea7.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "7211b56a6caa",
+      "voice": "Tobias",
+      "file": "Assets/_Game/Audio/TEMP_VO/Tobias/TEMP_VO_Tobias_7211b56a6caa.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "ee7c7df618b5",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_ee7c7df618b5.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "40277c4ad123",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_40277c4ad123.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "5a2fa22604cd",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_5a2fa22604cd.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "e1bc1da72d0f",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_e1bc1da72d0f.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "313acbd6f3b5",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_313acbd6f3b5.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "987307594cbc",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_987307594cbc.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "e0bc3c88700f",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_e0bc3c88700f.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "f24dee17d941",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_f24dee17d941.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "13278a040326",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_13278a040326.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "c2e0e5a8be9b",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_c2e0e5a8be9b.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "443edd7bc279",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_443edd7bc279.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "5de49265ebbd",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_5de49265ebbd.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "23e9b44e7bdc",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_23e9b44e7bdc.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "ba1543ee1667",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_ba1543ee1667.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "2cb223706027",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_2cb223706027.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "07980187fda2",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_07980187fda2.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "74b16e48e2b0",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_74b16e48e2b0.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "60015d2c77d3",
+      "voice": "Officer",
+      "file": "Assets/_Game/Audio/TEMP_VO/Officer/TEMP_VO_Officer_60015d2c77d3.mp3",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "key": "acdba1a39640",
+      "voice": "Wren",
+      "file": "Assets/_Game/Audio/TEMP_VO/Wren/TEMP_VO_Wren_acdba1a39640.mp3",
+      "attempts": 1,
+      "error": null
+    }
+  ]
+}

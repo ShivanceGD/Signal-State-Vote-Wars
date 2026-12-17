@@ -26,8 +26,17 @@ namespace SignalState.Core
         public Campaign Campaign { get; private set; }
         public float Hour { get; private set; }
         public bool IsNight { get; private set; }
-        /// <summary>True while a full-screen panel (Composer, War Room) holds the clock.</summary>
-        public bool Paused { get; set; }
+        /// <summary>True while anything holds the clock (War Room, dialogue, menus, focus loss). See <see cref="Hold"/>.</summary>
+        public bool Paused => _holds.Count > 0;
+        /// <summary>Hour shown by the lighting; a story scene can override it (e.g. the night Prologue).</summary>
+        public float DisplayHour => IsNight ? 23f : HourOverride >= 0f ? HourOverride : Hour;
+        /// <summary>−1 = follow the clock. Set by the story for scenes at another time of day.</summary>
+        public float HourOverride { get; set; } = -1f;
+        /// <summary>Fog end distance forced by a set piece (the fog chase), or −1 for the normal fog.</summary>
+        public float FogOverride { get; set; } = -1f;
+        /// <summary>True on a day Wren spends in custody (GDD §10.6): the boat is idle and the day is played in the cell.</summary>
+        public bool CustodyDay => Campaign != null && Campaign.InCustody && !IsNight;
+        private readonly HashSet<object> _holds = new HashSet<object>();
         public bool SliceFinished => Campaign != null && Campaign.State.day > lastPlayableDay;
         public NightReport LastNight { get; private set; }
 
@@ -37,11 +46,27 @@ namespace SignalState.Core
         public event Action NightStarted;
         public event Action<NightReport> Dawned;
         public event Action<int> Captured;
+        /// <summary>Raised at dawn of each custody day, after <see cref="Dawned"/>.</summary>
+        public event Action CustodyDawn;
+
+        /// <summary>Purpose: stop the clock and the boat until <see cref="Release"/> is called with the same key.</summary>
+        /// <remarks>Notes: several holders can pause at once (the War Room and a dialogue, say); the clock runs again when all have released.</remarks>
+        public void Hold(object key) { if (key != null) _holds.Add(key); }
+        public void Release(object key) { if (key != null) _holds.Remove(key); }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            // GDD §15: the game pauses when the window loses focus (players only; the Editor keeps running for tools).
+            if (Application.isEditor || session == null || !session.Settings.pauseOnFocusLoss) return;
+            if (focused) Release(_focusKey); else Hold(_focusKey);
+        }
+
+        private readonly object _focusKey = new object();
 
         private void Awake()
         {
             var config = configAsset != null ? configAsset.CreateRuntimeCopy() : SimConfig.CreateDefault();
-            if (loadAutosave && SaveSystem.TryLoad(autosaveSlot, out var state)) Campaign = new Campaign(config, state);
+            if ((loadAutosave || (session != null && session.ContinueRequested)) && SaveSystem.TryLoad(autosaveSlot, out var state)) Campaign = new Campaign(config, state);
             else Campaign = Campaign.New(config, (ulong)seed);
             Hour = dayStartHour;
             if (session != null) session.Register(this);
@@ -90,24 +115,18 @@ namespace SignalState.Core
             Changed?.Invoke();
         }
 
-        /// <summary>Purpose: after the War Room: the regime turn, the overnight simulation and dawn. Skips custody days (P0: custody is not playable yet).</summary>
+        /// <summary>Purpose: after the War Room: the regime turn, the overnight simulation and dawn.</summary>
+        /// <remarks>Notes: on a custody day the day is played in the cell (<see cref="CustodyDawn"/>); call <see cref="BeginNight"/> when that scene ends.</remarks>
         public NightReport EndNight()
         {
             var report = Campaign.EndDay();
-            while (Campaign.InCustody && !SliceFinished)
-            {
-                var more = Campaign.EndDay();
-                report.telegrams.AddRange(more.telegrams);
-                report.regimeMoves.AddRange(more.regimeMoves);
-                report.claimsExposed += more.claimsExposed;
-                if (more.newspaper != null) { report.newspaper = more.newspaper; report.newspaperSeats = more.newspaperSeats; }
-            }
             LastNight = report;
             IsNight = false;
             Hour = dayStartHour;
             SaveSystem.Save(Campaign.State, autosaveSlot);
             Dawned?.Invoke(report);
             Changed?.Invoke();
+            if (CustodyDay && !SliceFinished) CustodyDawn?.Invoke();
             return report;
         }
 

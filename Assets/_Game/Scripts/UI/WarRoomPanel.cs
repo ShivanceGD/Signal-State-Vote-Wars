@@ -21,6 +21,7 @@ namespace SignalState.UI
         private bool _dawnShown;
         private NightReport _report;
         private readonly StringBuilder _crew = new StringBuilder();
+        private WorkshopSection _workshop;
 
         private void OnEnable()
         {
@@ -39,15 +40,30 @@ namespace SignalState.UI
                 var k = kind;
                 button.clicked += () => Order(k);
             }
-            session.WhenReady(r => r.NightStarted += Open);
+            _workshop = new WorkshopSection(root, session, UpdateAp);
+            session.WhenReady(r => r.NightStarted += RequestOpen);
         }
 
         private void OnDisable()
         {
-            if (session.Runner != null) session.Runner.NightStarted -= Open;
+            if (session.Runner != null) session.Runner.NightStarted -= RequestOpen;
         }
 
         private Campaign Camp => session.Runner.Campaign;
+
+        private bool _openPending;
+
+        // Night story scenes (gambit clues, the refit, the Act I ending) play first; the War Room opens once they end.
+        private void RequestOpen() => _openPending = true;
+
+        private void Update()
+        {
+            if (!_openPending) return;
+            var story = session.Story;
+            if (story != null && (story.IsPlaying || story.EndedFrame == Time.frameCount)) return;
+            _openPending = false;
+            if (session.Runner != null && session.Runner.IsNight) Open();
+        }
 
         private void Open()
         {
@@ -64,6 +80,7 @@ namespace SignalState.UI
             _dawnShown = false;
             _log.text = "";
             UpdateAp();
+            _workshop.Refresh();
             _panel.RemoveFromClassList("hidden");
         }
 
@@ -128,11 +145,19 @@ namespace SignalState.UI
             foreach (var row in report.newspaper)
                 sb.AppendLine($"{s.constituencies[row.constituency].name,-22} Lantern {row.lanternShare,3:0}%  {(row.LanternAhead ? "LANTERN AHEAD" : "Iron Tide")}");
             sb.AppendLine();
-            foreach (var t in report.telegrams) if (t.StartsWith("FACT DESK")) sb.AppendLine("HEADLINE: " + t);
+            foreach (var t in report.telegrams) if (t.StartsWith("FACT DESK")) sb.AppendLine("HEADLINE: " + t.Substring(11));
+            // Quote Echo (GDD §6.7): what the island thinks the Lantern said, mutations and all.
+            int shown = 0;
+            for (int i = s.quotes.Count - 1; i >= 0 && shown < 3; i--, shown++)
+            {
+                var q = s.quotes[i];
+                if (shown == 0) { sb.AppendLine(); sb.AppendLine("OVERHEARD ON THE QUAYS"); }
+                sb.AppendLine($"\"{q.text}\"" + (q.corrected ? "  (corrected on air)" : q.mutations > 0 ? "  (garbled in the retelling)" : ""));
+            }
             _paperTitle.text = "THE ISLES GAZETTE";
             _paperBody.text = sb.ToString();
             _paper.RemoveFromClassList("hidden");
-            session.Runner.Paused = true;
+            session.Runner.Hold(this);
         }
 
         private void ShowSummary()
@@ -164,7 +189,7 @@ namespace SignalState.UI
         private void ClosePaper()
         {
             _paper.AddToClassList("hidden");
-            if (!session.Runner.SliceFinished) session.Runner.Paused = false;
+            if (!session.Runner.SliceFinished) session.Runner.Release(this);
         }
     }
 }

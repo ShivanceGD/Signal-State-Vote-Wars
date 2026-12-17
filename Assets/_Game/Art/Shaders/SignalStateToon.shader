@@ -42,6 +42,8 @@ Shader "SignalState/Toon"
             float _OutlineFadeStart;
             float _OutlineFadeEnd;
         CBUFFER_END
+        // Global, set from the accessibility outline slider (GDD §15): 0 = normal, 1 = no outlines, negative = thicker.
+        float _SS_OutlineReduce;
         TEXTURE2D(_BaseMap);
         SAMPLER(sampler_BaseMap);
         ENDHLSL
@@ -150,7 +152,8 @@ Shader "SignalState/Toon"
                 float3 nWS = TransformObjectToWorldNormal(v.normalOS);
                 float dist = distance(posWS, GetCameraPositionWS());
                 float fade = 1.0 - saturate((dist - _OutlineFadeStart) / max(1.0, _OutlineFadeEnd - _OutlineFadeStart));
-                posWS += nWS * _OutlineWidth * fade * (1.0 + dist * 0.01);
+                float nearThin = max(0.12, saturate(dist / 30.0)); // close-ups (interiors) get a fine line, not a fat one
+                posWS += nWS * _OutlineWidth * (1.0 - _SS_OutlineReduce) * fade * nearThin * (1.0 + dist * 0.01);
                 o.positionCS = TransformWorldToHClip(posWS);
                 o.fogFactor = ComputeFogFactor(o.positionCS.z);
                 return o;
