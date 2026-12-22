@@ -1,42 +1,65 @@
 namespace SignalState.Simulation
 {
-    /// <summary>Purpose: the regime's nightly check of aired Rumours and Fabrications, and the exposure backlash (GDD §6.4).</summary>
+    /// <summary>Purpose: the regime's Fact Desk: a file of aired Rumours and Fabrications, a limited number of investigations each night, and what exposure costs (GDD §6.4).</summary>
     /// <remarks>Notes: rolls use the campaign's seeded SimRandom, so reloading a save never changes an exposure.</remarks>
     public static class FactDesk
     {
-        /// <returns>The chance tonight that the regime exposes this claim.</returns>
+        /// <returns>The chance that an investigation exposes this claim (0 for a Rumour that is true).</returns>
         public static float ExposureChance(CampaignState s, SimConfig c, AiredClaim claim)
         {
             var b = c.broadcast;
-            int age = s.day - claim.dayAired;
-            if (b.factDeskStopAfterDays >= 0 && age > b.factDeskStopAfterDays) return 0f;
-            float chance = b.factDeskBase + b.factDeskPerDay * age + (s.lenaInCrew ? 0f : b.factDeskNoLena);
+            if (claim.kind == EvidenceKind.Rumour && claim.isTrue) return 0f;
+            float chance = claim.kind == EvidenceKind.Fabrication ? b.factDeskFabricationChance : b.factDeskRumourChance;
+            if (s.lenaInCrew) chance -= b.factDeskLenaCut;
             if (claim.lenaRecorded) chance -= c.boat.lenaStationExposureCut;
-            chance = SimMath.Clamp(chance, 0f, b.factDeskMax);
-            if (claim.kind == EvidenceKind.Rumour) chance *= b.factDeskRumourFactor;
-            return chance;
+            return System.Math.Max(chance * b.factDeskChanceFactor, b.factDeskMinChance);
         }
 
-        /// <summary>Purpose: check every unexposed claim once; expose the ones that fail.</summary>
-        /// <param name="extraChecks">Extra checks from the regime's "expose a claim" move.</param>
+        /// <summary>True once the Fact Desk is working: from its opening night, and never on Election Day or Count Night.</summary>
+        public static bool IsOpen(CampaignState s, SimConfig c) => s.day >= c.broadcast.factDeskOpensDay && s.day < s.electionDay;
+
+        /// <summary>True for a claim still in the file.</summary>
+        public static bool InFile(AiredClaim claim) => !claim.exposed && !claim.verified && !claim.cold;
+
+        /// <summary>Purpose: whether a Rumour aired as claim <paramref name="claimId"/> is true.</summary>
+        /// <remarks>Notes: fixed by the campaign seed and the claim's id, without using the campaign's generator, so airing a Rumour never shifts any other roll.</remarks>
+        public static bool RumourIsTrue(CampaignState s, SimConfig c, int claimId)
+        {
+            ulong x = (ulong)s.seed * 0x9E3779B97F4A7C15UL + (ulong)(claimId + 1) * 0xBF58476D1CE4E5B9UL;
+            x ^= x >> 31; x *= 0x94D049BB133111EBUL; x ^= x >> 29;
+            return (x % 10000UL) / 10000f < c.broadcast.rumourTrueChance;
+        }
+
+        /// <summary>Purpose: tonight's investigations: the most-heard claims in the file get one roll each; a claim that survives, or waits too long, goes cold.</summary>
+        /// <param name="extraChecks">Extra investigations from the regime pressing the Fact Desk.</param>
         /// <returns>Number of claims exposed.</returns>
         public static int RunChecks(CampaignState s, SimConfig c, SimRandom rng, int extraChecks = 0)
         {
+            if (!IsOpen(s, c)) return 0;
+            var b = c.broadcast;
             int exposed = 0;
-            for (int pass = 0; pass <= extraChecks; pass++)
+            for (int n = b.factDeskChecksPerNight + extraChecks; n > 0; n--)
+            {
+                AiredClaim pick = null;
                 foreach (var claim in s.claims)
                 {
-                    if (claim.exposed || claim.verified) continue;
-                    if (rng.Chance(ExposureChance(s, c, claim)))
-                    {
-                        Expose(s, c, claim);
-                        exposed++;
-                    }
+                    if (!InFile(claim)) continue;
+                    // The claim the most households heard; the newest wins a tie.
+                    if (pick == null || claim.households.Length > pick.households.Length || (claim.households.Length == pick.households.Length && claim.id > pick.id)) pick = claim;
                 }
+                if (pick == null) break;
+                float chance = ExposureChance(s, c, pick);
+                if (chance > 0f && rng.Chance(chance)) { Expose(s, c, pick); exposed++; }
+                else pick.cold = true;
+            }
+            // Claims nobody got to in time. Nights are counted from the airing, or from the opening night for claims aired before it.
+            if (b.factDeskColdAfterNights >= 0)
+                foreach (var claim in s.claims)
+                    if (InFile(claim) && s.day - System.Math.Max(claim.dayAired, b.factDeskOpensDay) + 1 >= b.factDeskColdAfterNights) claim.cold = true;
             return exposed;
         }
 
-        /// <summary>Purpose: reverse the claim's Support at the backlash rate, cost Integrity, and log the rebuttal.</summary>
+        /// <summary>Purpose: take back the Support the claim gave, cost those households Trust, cost Integrity, and log the rebuttal.</summary>
         public static void Expose(CampaignState s, SimConfig c, AiredClaim claim)
         {
             claim.exposed = true;
@@ -44,6 +67,7 @@ namespace SignalState.Simulation
             {
                 var h = s.households[claim.households[i]];
                 h.support = SimMath.ClampSupport(h.support - claim.supportGiven[i] * c.broadcast.exposureBacklash);
+                h.trust = SimMath.Clamp100(h.trust - c.broadcast.exposureTrustLoss);
                 h.lastReason = "State radio exposed a Lantern " + (claim.kind == EvidenceKind.Fabrication ? "lie" : "rumour");
             }
             s.integrity = SimMath.Clamp100(s.integrity - c.broadcast.integrityExposed);

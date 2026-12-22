@@ -15,13 +15,10 @@ namespace SignalState.Core
         [SerializeField] private long seed = 1948;
         [Tooltip("Continue from the autosave if there is one.")]
         [SerializeField] private bool loadAutosave;
-        [Tooltip("Real minutes for one in-game day (06:00–21:00). GDD §3.2: 10–15.")]
-        [SerializeField] private float realMinutesPerDay = 12f;
-        [SerializeField] private float dayStartHour = 6f;
-        [SerializeField] private float curfewHour = 21f;
         [SerializeField] private string autosaveSlot = "autosave";
-        [Tooltip("Grey-box slice: the last day that can be played (Act I ends on Day 14).")]
-        [SerializeField] private int lastPlayableDay = 14;
+
+        private GameplayTuning.DayTuning Day => _day ??= (session != null ? session.Tuning : ScriptableObject.CreateInstance<GameplayTuning>()).day;
+        private GameplayTuning.DayTuning _day;
 
         public Campaign Campaign { get; private set; }
         public float Hour { get; private set; }
@@ -37,10 +34,13 @@ namespace SignalState.Core
         /// <summary>True on a day Wren spends in custody (GDD §10.6): the boat is idle and the day is played in the cell.</summary>
         public bool CustodyDay => Campaign != null && Campaign.InCustody && !IsNight;
         private readonly HashSet<object> _holds = new HashSet<object>();
-        public bool SliceFinished => Campaign != null && Campaign.State.day > lastPlayableDay;
+        public bool SliceFinished => Campaign != null && Campaign.State.day > Day.lastPlayableDay;
         /// <summary>The last day this build can play; the HUD shows it once the slice has ended.</summary>
-        public int LastPlayableDay => lastPlayableDay;
+        public int LastPlayableDay => Day.lastPlayableDay;
         public NightReport LastNight { get; private set; }
+        /// <summary>The simulation district the Lantern is in (set by the district scene's boat), or −1. Heat cools more slowly there (GDD §6.5).</summary>
+        public int PresentDistrict { get; set; } = -1;
+        private float _heatNotice;
 
         /// <summary>Raised after any change to the campaign state (houses, HUD and lens refresh on it).</summary>
         public event Action Changed;
@@ -71,7 +71,7 @@ namespace SignalState.Core
             if ((loadAutosave || (session != null && session.ContinueRequested)) && SaveSystem.TryLoad(autosaveSlot, out var state)) Campaign = new Campaign(config, state);
             else Campaign = Campaign.New(config, (ulong)seed);
             // A save made part-way through a day resumes at its hour; a save made at night resumes at curfew, so the night starts again at once.
-            Hour = Campaign.State.clockHour >= dayStartHour ? Mathf.Min(Campaign.State.clockHour, curfewHour) : dayStartHour;
+            Hour = Campaign.State.clockHour >= Day.dayStartHour ? Mathf.Min(Campaign.State.clockHour, Day.curfewHour) : Day.dayStartHour;
             if (session != null) session.Register(this);
         }
 
@@ -83,8 +83,17 @@ namespace SignalState.Core
         private void Update()
         {
             if (IsNight || Paused || SliceFinished) return;
-            Hour += Time.deltaTime * (curfewHour - dayStartHour) / (realMinutesPerDay * 60f);
-            if (Hour >= curfewHour) BeginNight();
+            Hour += Time.deltaTime * (Day.curfewHour - Day.dayStartHour) / (Day.realMinutesPerDay * 60f);
+            Campaign.CoolHeat(Time.deltaTime, PresentDistrict);
+            // The HUD's Heat reading follows the cooling about once a second, not every frame.
+            if ((_heatNotice += Time.deltaTime) >= 1f) { _heatNotice = 0f; if (AnyHeat()) Changed?.Invoke(); }
+            if (Hour >= Day.curfewHour) BeginNight();
+        }
+
+        private bool AnyHeat()
+        {
+            foreach (var d in Campaign.State.districts) if (d.heat > 0f) return true;
+            return false;
         }
 
         /// <summary>Purpose: air a broadcast from a world position and raise events (Heat makes DF boats react).</summary>
@@ -102,7 +111,7 @@ namespace SignalState.Core
         /// <summary>Purpose: a patrol seized the Lantern: custody starts and the day ends (GDD §7.3, §10.6).</summary>
         public void Capture()
         {
-            if (IsNight) return;
+            if (IsNight || Campaign.InCustody) return;
             int days = Campaign.Capture();
             Captured?.Invoke(days);
             BeginNight();
@@ -113,7 +122,7 @@ namespace SignalState.Core
         {
             if (IsNight) return;
             IsNight = true;
-            Hour = curfewHour;
+            Hour = Day.curfewHour;
             NightStarted?.Invoke();
             Changed?.Invoke();
         }
@@ -125,7 +134,7 @@ namespace SignalState.Core
             var report = Campaign.EndDay();
             LastNight = report;
             IsNight = false;
-            Hour = dayStartHour;
+            Hour = Day.dayStartHour;
             Campaign.State.clockHour = -1f;       // a dawn save: the day starts at its normal hour, at the safehouse
             Campaign.State.hasBoatPose = false;
             SaveSystem.Save(Campaign.State, autosaveSlot);
@@ -141,7 +150,7 @@ namespace SignalState.Core
         {
             var s = Campaign.State;
             bool midDay = !SliceFinished;
-            s.clockHour = midDay ? (IsNight ? curfewHour : Hour) : -1f;
+            s.clockHour = midDay ? (IsNight ? Day.curfewHour : Hour) : -1f;
             var boat = session != null ? session.PlayerBoat : null;
             s.hasBoatPose = midDay && boat != null && !CustodyDay;
             if (s.hasBoatPose)
@@ -150,6 +159,7 @@ namespace SignalState.Core
                 s.boatZ = boat.transform.position.z;
                 s.boatHeading = boat.transform.eulerAngles.y;
             }
+            if (session != null && session.Story != null) session.Story.WriteSave();
             SaveSystem.Save(s, autosaveSlot);
         }
 

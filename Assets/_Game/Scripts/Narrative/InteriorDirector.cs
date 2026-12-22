@@ -7,7 +7,7 @@ namespace SignalState.Narrative
 {
     /// <summary>Purpose: shows interiors behind the story and the War Room: the lighthouse at night, the cell in custody, the interrogation room, the 2008 archive, and the town landmarks (meeting hall, windmill, net loft).</summary>
     /// <remarks>Usage: one in the Core scene. Interior scenes are authored in the Editor (Assets/_Game/Scenes/Int_*.unity) and loaded additively the first time they are needed; switching is done with Cinemachine camera priorities.
-    /// Notes: reacts to <c>#scene:</c> story tags, nightfall (lighthouse War Room) and dawn (back to the boat).</remarks>
+    /// Notes: reacts to <c>#scene:</c> story tags, the end of a daytime scene (back to the boat), nightfall (lighthouse War Room) and dawn (back to the boat).</remarks>
     public class InteriorDirector : MonoBehaviour
     {
         [System.Serializable]
@@ -37,6 +37,7 @@ namespace SignalState.Narrative
         private void OnEnable()
         {
             story.TagRaised += OnTag;
+            story.SceneEnded += OnSceneEnded;
             session.WhenReady(r => { r.NightStarted += OnNight; r.Dawned += OnDawn; r.CustodyDawn += OnCustody; });
         }
 
@@ -44,6 +45,7 @@ namespace SignalState.Narrative
         {
             Shader.SetGlobalFloat(IndoorId, 0f);
             story.TagRaised -= OnTag;
+            story.SceneEnded -= OnSceneEnded;
             if (session.Runner == null) return;
             session.Runner.NightStarted -= OnNight;
             session.Runner.Dawned -= OnDawn;
@@ -55,6 +57,13 @@ namespace SignalState.Narrative
             if (key == "scene") Show(value == "none" ? "" : value);
             else if (key == "sail" || key == "wait") Show(""); // sailing objectives need the world view
         }
+        /// <summary>A daytime scene that went indoors hands the view back to the boat when it ends; at night and in custody the room stays.</summary>
+        private void OnSceneEnded(string knot)
+        {
+            var runner = session.Runner;
+            if (runner != null && !runner.IsNight && !runner.CustodyDay && _wanted.Length > 0) Show("");
+        }
+
         private void OnNight() => Show(session.Runner.Campaign.InCustody ? "cell" : "lighthouse");
         private void OnDawn(Simulation.NightReport _) => Show("");
         private void OnCustody() => Show("cell");

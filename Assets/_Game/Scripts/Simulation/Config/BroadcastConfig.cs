@@ -42,21 +42,39 @@ namespace SignalState.Simulation
 
         public float integrityStart = 70f;
         public float integrityExposed = 10f;
+        /// <summary>Integrity gained when an aired Rumour is investigated and proves true (GDD §6.4).</summary>
+        public float integrityVerified = 3f;
         public float influencersRefuseBelow = 40f;
 
-        public float factDeskBase = 0.20f;
-        public float factDeskPerDay = 0.05f;
-        public float factDeskNoLena = 0.15f;
-        public float factDeskMax = 0.95f;
-        public float factDeskRumourFactor = 0.5f;
-        /// <summary>Days after which a claim stops being checked; −1 = never (Hardline).</summary>
-        public int factDeskStopAfterDays = 14;
-        public float exposureBacklash = 1.5f;
+        // Fact Desk (GDD §6.4).
+        /// <summary>The night the Fact Desk opens; nothing is checked before it.</summary>
+        public int factDeskOpensDay = 14;
+        public int factDeskChecksPerNight = 1;
+        /// <summary>Extra checks on a night the regime presses the Fact Desk (GDD §10.2).</summary>
+        public int factDeskPressExtraChecks = 2;
+        public float factDeskFabricationChance = 0.60f;
+        /// <summary>For a Rumour that is false; a true Rumour is never exposed.</summary>
+        public float factDeskRumourChance = 0.40f;
+        public float factDeskLenaCut = 0.15f;
+        /// <summary>Floor of the chance after every reduction.</summary>
+        public float factDeskMinChance = 0.10f;
+        /// <summary>Multiplier on every exposure chance, set by the difficulty (GDD §14.1).</summary>
+        public float factDeskChanceFactor = 1f;
+        /// <summary>Nights in the file after which an unchecked claim goes cold; −1 = never (Hardline).</summary>
+        public int factDeskColdAfterNights = 10;
+        /// <summary>Share of the Support a claim gave that exposure takes back.</summary>
+        public float exposureBacklash = 1f;
+        public float exposureTrustLoss = 10f;
+        /// <summary>proposed: chance that a Rumour card is true (the GDD gives the rule, not the odds).</summary>
+        public float rumourTrueChance = 0.5f;
 
         public float heatDfBoat = 40f;
         public float heatTwoDfBoats = 70f;
         public float heatLockdown = 100f;
-        public float heatDecayPerMinute = 2f;
+        public float heatMax = 100f;
+        /// <summary>Heat lost per real minute while Wren is in the area, and once Wren has left it (GDD §6.5).</summary>
+        public float heatDecayPerMinute = 8f;
+        public float heatDecayAwayPerMinute = 16f;
         /// <summary>proposed: share of Heat that stays local when the district has a relay tower.</summary>
         public float relayHeatShare = 0.6f;
     }

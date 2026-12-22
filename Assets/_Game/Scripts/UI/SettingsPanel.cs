@@ -51,6 +51,10 @@ namespace SignalState.UI
             cb.choices = new List<string>(Enum.GetNames(typeof(ColourBlindMode)));
             cb.index = (int)s.colourBlind;
             cb.RegisterValueChangedCallback(_ => { s.colourBlind = (ColourBlindMode)cb.index; Changed(); });
+            var quality = root.Q<DropdownField>("set-quality");
+            quality.choices = new List<string>(Enum.GetNames(typeof(GraphicsQuality)));
+            quality.index = (int)s.graphics;
+            quality.RegisterValueChangedCallback(_ => { s.graphics = (GraphicsQuality)quality.index; Changed(); });
             root.Q<Button>("set-resume").clicked += Close;
             root.Q<Button>("set-quit").clicked += QuitToTitle;
             root.Q<Button>("set-resetbinds").clicked += () => { actions.RemoveAllBindingOverrides(); s.bindingOverrides = ""; Changed(); RefreshBindings(); };

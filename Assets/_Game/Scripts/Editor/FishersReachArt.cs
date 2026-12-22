@@ -159,6 +159,7 @@ namespace SignalState.Editor
             Save(lampPost);
             BuildCoverPrefabs();
             BuildLandmarkPrefabs();
+            BuildSeaPrefabs();
             AssetDatabase.SaveAssets();
         }
 
@@ -629,6 +630,41 @@ namespace SignalState.Editor
             wren.transform.localPosition = new Vector3(0.5f, 1.24f, 0.62f);
         }
 
+        /// <summary>Purpose: give the Lantern its refit parts (GDD §7.5) and the <see cref="BoatRefitVisuals"/> that shows them by stage.</summary>
+        /// <remarks>Usage: called by the scene builder on the boat prefab root and by <see cref="UpgradePrefabs"/>. Safe to run again. The bow lantern's glass is treated as a Refit I part ("a lantern hung at the bow").
+        /// Notes: the parts are saved switched off, so the prefab shows the Prologue boat; Play Mode switches them on from the campaign.</remarks>
+        public static void AddRefitParts(Transform boat, GameSession session)
+        {
+            var list = new List<BoatRefitVisuals.Part>();
+            for (int stage = 1; stage <= 3; stage++)
+            {
+                var old = boat.Find("Refit" + stage);
+                if (old != null) Object.DestroyImmediate(old.gameObject);
+                var part = MeshObject("Refit" + stage, boat, ArtKit.LanternRefit(stage), M("Kit"));
+                part.SetActive(false);
+                list.Add(new BoatRefitVisuals.Part { target = part, fromStage = stage });
+            }
+            var bowLamp = boat.Find("BowLantern");
+            if (bowLamp != null) { bowLamp.gameObject.SetActive(false); list.Add(new BoatRefitVisuals.Part { target = bowLamp.gameObject, fromStage = 1 }); }
+            var visuals = boat.GetComponent<BoatRefitVisuals>();
+            if (visuals == null) visuals = boat.gameObject.AddComponent<BoatRefitVisuals>();
+            visuals.Configure(session, list.ToArray());
+            EditorUtility.SetDirty(visuals);
+        }
+
+        /// <summary>Purpose: the sea-dressing prefabs: the wreck that marks a salvage ground and the regime's searchlight tower.</summary>
+        /// <remarks>Notes: the tower is a model only for now; its sweep and its sabotage are R2 work, so no scene places it yet.</remarks>
+        public static void BuildSeaPrefabs()
+        {
+            var wreck = MeshObject("Wreck", null, ArtKit.Wreck(), M("Kit"));
+            var hull = wreck.AddComponent<BoxCollider>(); hull.center = new Vector3(0.3f, 0.4f, 0f); hull.size = new Vector3(4.6f, 3f, 8.6f);
+            Save(wreck);
+            var tower = MeshObject("SearchlightTower", null, ArtKit.SearchlightTower(), M("Kit"));
+            MeshObject("Lens", tower.transform, ArtKit.SearchlightLens(), M("LampGlow"), false);
+            var foot = tower.AddComponent<BoxCollider>(); foot.center = new Vector3(0f, 4.6f, 0f); foot.size = new Vector3(3f, 9.2f, 3f);
+            Save(tower);
+        }
+
         /// <summary>Purpose: give a boat its foam: a wake of flat foam patches behind the stern and spray at the bow (Art Bible §11), driven by <see cref="BoatFoam"/>.</summary>
         /// <remarks>Usage: called by the scene builder on each boat prefab root and by <see cref="UpgradePrefabs"/>. Safe to run again: it replaces the boat's Wake and Spray children.
         /// Notes: both systems emit by distance travelled, in world space, so a still boat makes no foam. Mesh particles without GPU instancing, because the toon shader has no particle-instancing path.</remarks>
@@ -696,6 +732,7 @@ namespace SignalState.Editor
             var boat = PrefabUtility.LoadPrefabContents(boatPath);
             AddWren(boat.transform);
             AddBoatFoam(boat.transform, 1.5f, -3.5f, 3.9f);
+            AddRefitParts(boat.transform, AssetDatabase.LoadAssetAtPath<GameSession>(HouseholdAuthoring.SessionPath));
             PrefabUtility.SaveAsPrefabAsset(boat, boatPath);
             PrefabUtility.UnloadPrefabContents(boat);
             foreach (string patrol in new[] { "PatrolCutter", "DFBoat" })

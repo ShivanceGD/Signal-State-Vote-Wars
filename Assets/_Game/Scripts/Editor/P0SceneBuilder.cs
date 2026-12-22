@@ -19,7 +19,7 @@ namespace SignalState.Editor
 {
     /// <summary>Purpose: Edit Mode generator for the P0 grey-box: materials, prefabs, data assets and the Boot / Core / UI / District_FishersReach / Test_StyleTest / Test_LanternStress scenes.</summary>
     /// <remarks>Usage: Tools > Signal State > P0 > Build Grey-box Scenes. Every result is saved as assets and scenes and is hand-editable afterwards; nothing here runs in Play Mode.
-    /// Notes: re-running overwrites the generated scenes and prefabs (hand edits to them are lost). Layout numbers here are blockout placement, not game rules.</remarks>
+    /// Notes: the menu asks before replacing anything that exists (<see cref="SceneBuildChoice"/>); a replaced scene or prefab loses its hand edits. Layout numbers here are blockout placement, not game rules.</remarks>
     public static class P0SceneBuilder
     {
         private const string Root = "Assets/_Game";
@@ -34,24 +34,40 @@ namespace SignalState.Editor
             new Vector3(-85f, 1f, 85f), new Vector3(85f, 1f, 85f), new Vector3(-85f, 1f, -85f), new Vector3(85f, 1f, -85f),
         };
 
+        /// <summary>The scenes this builder generates.</summary>
+        public static readonly string[] SceneNames = { "Core", "UI", "District_FishersReach", "Test_StyleTest", "Test_LanternStress", "Boot" };
+
         [MenuItem("Tools/Signal State/P0/Build Grey-box Scenes")]
         public static void BuildAll()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            if (!SceneBuildChoice.Ask(SceneNames, out var build, out bool rebuildPrefabs)) return;
+            Build(build, rebuildPrefabs);
+            EditorSceneManager.OpenScene($"{Scenes}/District_FishersReach.unity");
+            Debug.Log($"[P0] Grey-box scenes built and saved: {(build.Count == 0 ? "none" : string.Join(", ", build))}.");
+        }
+
+        /// <summary>Purpose: generate the named grey-box scenes, and the prefabs they are made of when asked or when one is missing.</summary>
+        /// <remarks>Usage: scenes not in <paramref name="build"/> are left untouched, so hand edits in them survive. Replaces the open scene; the caller saves first.</remarks>
+        /// <param name="build">Scene names from <see cref="SceneNames"/> to replace with generated ones.</param>
+        /// <param name="rebuildPrefabs">Overwrite the generated prefabs and materials too.</param>
+        /// <returns>True if the prefabs were regenerated (builders that extend them must then extend them again).</returns>
+        public static bool Build(HashSet<string> build, bool rebuildPrefabs)
+        {
             EnsureFolders();
             SimConfigAssetCreator.CreateAll();
             var session = EnsureSession();
-            BuildPrefabs(session);
-            BuildCore(session);
-            BuildUI(session);
-            BuildDistrict(session);
-            BuildStyleTest();
-            BuildLanternStress();
-            BuildBoot();
+            rebuildPrefabs |= !File.Exists(HouseholdAuthoring.HousePrefabPath) || !File.Exists(Prefabs + "/TheLantern.prefab") || !File.Exists(Prefabs + "/PatrolCutter.prefab") || !File.Exists(Prefabs + "/DFBoat.prefab");
+            if (rebuildPrefabs) BuildPrefabs(session);
+            if (build.Contains("Core")) BuildCore(session);
+            if (build.Contains("UI")) BuildUI(session);
+            if (build.Contains("District_FishersReach")) BuildDistrict(session);
+            if (build.Contains("Test_StyleTest")) BuildStyleTest();
+            if (build.Contains("Test_LanternStress")) BuildLanternStress();
+            if (build.Contains("Boot")) BuildBoot();
             AddToBuildSettings();
             AssetDatabase.SaveAssets();
-            EditorSceneManager.OpenScene($"{Scenes}/District_FishersReach.unity");
-            Debug.Log("[P0] Grey-box scenes built and saved.");
+            return rebuildPrefabs;
         }
 
         // ---------- assets ----------
@@ -66,9 +82,12 @@ namespace SignalState.Editor
         private static GameSession EnsureSession()
         {
             var s = AssetDatabase.LoadAssetAtPath<GameSession>(HouseholdAuthoring.SessionPath);
-            if (s != null) return s;
-            s = ScriptableObject.CreateInstance<GameSession>();
-            AssetDatabase.CreateAsset(s, HouseholdAuthoring.SessionPath);
+            if (s == null)
+            {
+                s = ScriptableObject.CreateInstance<GameSession>();
+                AssetDatabase.CreateAsset(s, HouseholdAuthoring.SessionPath);
+            }
+            SimConfigAssetCreator.LinkTuning(s);
             return s;
         }
 
@@ -186,6 +205,7 @@ namespace SignalState.Editor
             var sail = InteriorArt.Place("Sail", boat.transform, ArtKit.LanternSail(), FishersReachArt.M("Sheet"), Vector3.zero); // no outline: a two-sided sheet
             FishersReachArt.AddWren(boat.transform);
             FishersReachArt.AddBoatFoam(boat.transform, 1.5f, -3.5f, 3.9f);
+            FishersReachArt.AddRefitParts(boat.transform, session);
             var col = boat.AddComponent<BoxCollider>();
             col.center = new Vector3(0f, 1.2f, 0f); col.size = new Vector3(3f, 1.6f, 8f);
             var rb = boat.AddComponent<Rigidbody>();
@@ -308,6 +328,8 @@ namespace SignalState.Editor
             Set(composer, "hud", hud); Set(composer, "actions", actions);
             var overlay = go.AddComponent<WorldOverlay>();
             Set(overlay, "document", doc); Set(overlay, "session", session);
+            var inspect = go.AddComponent<HouseInspectPanel>();
+            Set(inspect, "document", doc); Set(inspect, "session", session);
             Set(debug, "actions", actions);
             Save(s, "UI");
         }

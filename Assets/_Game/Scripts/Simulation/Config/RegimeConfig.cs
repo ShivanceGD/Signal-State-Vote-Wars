@@ -12,18 +12,21 @@ namespace SignalState.Simulation
         public float crackdownAt = 75f;
         /// <summary>Moves per night, indexed by <see cref="RegimeStance"/>.</summary>
         public int[] movesPerStance = { 2, 3, 3, 4 };
-        public float quietDayDecay = 3f;
-        /// <summary>Awareness falls this much every night, on top of the quiet-day decay (GDD §10.1). 0 = off.</summary>
-        public float nightlyAwarenessDecay = 2f;
+        /// <summary>Awareness falls every night by this share of its value, and by at least <see cref="nightlyAwarenessDecayMin"/> (GDD §10.1). Both 0 = off.</summary>
+        public float nightlyAwarenessDecayShare = 0.10f;
+        public float nightlyAwarenessDecayMin = 2f;
+        /// <summary>The nightly fall is multiplied by this after a quiet day.</summary>
+        public float quietDayDecayFactor = 2f;
+        /// <summary>A Lie Low day drops Awareness by this, or to the top of the stance below if that is lower.</summary>
+        public float lieLowAwareness = 8f;
+        /// <summary>A broadcast adds the area's Heat after it, divided by this and rounded down.</summary>
+        public float broadcastAwarenessHeatDivisor = 25f;
+        public float lockdownAwareness = 5f;
         public float leafletAwareness = 2f;
         public float rallyAwareness = 6f;
         public float escapeAwareness = 15f;
         /// <summary>proposed</summary>
         public float captureAwareness = 10f;
-        /// <summary>proposed: Awareness from a broadcast that pushes Heat to the two-DF-boat level.</summary>
-        public float highHeatAwareness = 3f;
-        /// <summary>proposed: Awareness from any broadcast.</summary>
-        public float broadcastAwareness = 1f;
         /// <summary>proposed</summary>
         public float counterBroadcastSupport = 6f;
         /// <summary>proposed</summary>

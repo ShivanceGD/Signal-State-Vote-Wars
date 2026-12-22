@@ -854,6 +854,8 @@ namespace SignalState.Editor
             Wren();
             Fence(); Pier(14f); QuayClutter(); Boathouse(); Lighthouse(); LighthouseLamp(); Buoy(); BuoyLight(); LampPost(); LampHead();
             LanternTop(); LanternGlow(); BowLamp(); LanternSail(); PatrolTop(false); PatrolTop(true); PatrolGlow();
+            for (int i = 1; i <= 3; i++) LanternRefit(i);
+            Wreck(); SearchlightTower(); SearchlightLens();
             HullMesh("Hull_Lantern", 3f, 7f, 1.6f, new Color(0.16f, 0.3f, 0.45f), WoodLight, Amber);
             HullMesh("Hull_Patrol", 2.6f, 6.2f, 1.7f, Steel, Steel * 0.8f, SignalRed);
             foreach (string guid in AssetDatabase.FindAssets("Terrain_ t:Mesh", new[] { MeshDir }))
@@ -1651,6 +1653,155 @@ namespace SignalState.Editor
             var b = new Builder();
             b.Prism(new Vector3(0.5f, 2.89f, 0f), 0.12f, 0.31f, 6, Amber, 1.35f);
             return b.Save("LampHead");
+        }
+
+        /// <summary>Purpose: what a refit adds to the Lantern (GDD §7.5), as one mesh per stage, in the boat's own space so it sits on <see cref="LanternTop"/>.</summary>
+        /// <remarks>Usage: 1 = Refit I (tall antenna mast behind the wheelhouse, its wires, the lettered name boards); 2 = the Dockyard Refit (engine housing and stack aft, a cargo hatch, union-red trim);
+        /// 3 = the Last Transmitter (a directional loop on the antenna mast, the transmitter cabinet, brass fittings). Each stage is added to the ones before it; <c>BoatRefitVisuals</c> switches them on.</remarks>
+        public static Mesh LanternRefit(int stage)
+        {
+            var b = new Builder();
+            const float deck = 1.24f;
+            Color brass = C(0.8f, 0.62f, 0.26f), red = C(0.72f, 0.2f, 0.16f);
+            var mastFoot = new Vector3(-0.55f, deck + 1.63f, -0.75f);
+            float mastTop = deck + 9.4f;
+            if (stage == 1)
+            {
+                b.Prism(mastFoot, 0.1f, 0.25f, 8, Ink);                                                         // mast step on the wheelhouse roof
+                b.Prism(mastFoot, 0.055f, mastTop - mastFoot.y, 8, Steel, 0.5f);                                // the antenna mast
+                foreach (float h in new[] { 0.45f, 0.78f })                                                     // two spreaders with insulators
+                {
+                    float y = Mathf.Lerp(mastFoot.y, mastTop, h);
+                    b.Bar(new Vector3(mastFoot.x - 0.7f, y, mastFoot.z), new Vector3(mastFoot.x + 0.7f, y, mastFoot.z), 0.035f, Steel);
+                    foreach (float sx in new[] { -1f, 1f }) b.Prism(new Vector3(mastFoot.x + sx * 0.7f, y - 0.06f, mastFoot.z), 0.05f, 0.14f, 6, Paper);
+                }
+                var top = new Vector3(mastFoot.x, mastTop, mastFoot.z);
+                b.Bar(top, new Vector3(0f, deck + 6.6f, 1.2f), 0.02f, Ink);                                     // aerial wire across to the sailing mast
+                b.Bar(top, new Vector3(-1.2f, deck + 0.35f, -3.1f), 0.02f, Ink);                                // backstays to the stern
+                b.Bar(top, new Vector3(1.2f, deck + 0.35f, -3.1f), 0.02f, Ink);
+                b.Prism(new Vector3(mastFoot.x, mastTop, mastFoot.z), 0.07f, 0.16f, 6, Amber);                  // masthead cap
+                foreach (float sx in new[] { -1f, 1f })                                                         // the name, lettered properly: a board on each side of the wheelhouse
+                {
+                    b.Box(new Vector3(sx * 1.03f, deck + 0.42f, -1.2f), new Vector3(0.03f, 0.26f, 1.5f), Amber);
+                    for (int i = 0; i < 7; i++) b.Box(new Vector3(sx * 1.05f, deck + 0.42f, -1.74f + i * 0.18f), new Vector3(0.02f, 0.14f, i % 3 == 1 ? 0.05f : 0.1f), Ink);
+                }
+                return b.Save("Lantern_Refit1");
+            }
+            if (stage == 2)
+            {
+                b.Box(new Vector3(0.35f, deck + 0.3f, -2.95f), new Vector3(1.3f, 0.6f, 0.8f), Steel);          // engine housing aft
+                b.Box(new Vector3(0.35f, deck + 0.63f, -2.95f), new Vector3(1.4f, 0.06f, 0.9f), Ink);
+                for (int i = 0; i < 4; i++) b.Box(new Vector3(-0.1f + i * 0.3f, deck + 0.3f, -2.54f), new Vector3(0.18f, 0.3f, 0.02f), Ink);   // louvres
+                b.Prism(new Vector3(0.8f, deck + 0.66f, -3.05f), 0.11f, 1.5f, 8, Ink);                          // exhaust stack
+                b.Prism(new Vector3(0.8f, deck + 2.16f, -3.05f), 0.15f, 0.1f, 8, red);
+                b.Box(new Vector3(0.2f, deck + 0.1f, 2.2f), new Vector3(1.1f, 0.2f, 1.1f), Trim);              // cargo hatch on the foredeck
+                b.Box(new Vector3(0.2f, deck + 0.22f, 2.2f), new Vector3(0.96f, 0.05f, 0.96f), red);
+                foreach (float sx in new[] { -1f, 1f })                                                         // union-red rubbing strake and plated bow
+                {
+                    b.Box(new Vector3(sx * 1.5f, 1.08f, -0.6f), new Vector3(0.06f, 0.12f, 5.6f), red);
+                    b.Bar(new Vector3(sx * 1.47f, 1.08f, 2.2f), new Vector3(sx * 0.2f, 1.2f, 4.55f), 0.1f, red);
+                    b.Bar(new Vector3(sx * 1.47f, 0.7f, 2.2f), new Vector3(sx * 0.2f, 0.82f, 4.5f), 0.08f, Steel);
+                }
+                return b.Save("Lantern_Refit2");
+            }
+            // Stage 3: the directional loop on the antenna mast, the transmitter cabinet and the brass.
+            var hub = new Vector3(mastFoot.x, deck + 8.1f, mastFoot.z);
+            const int seg = 14;
+            for (int i = 0; i < seg; i++)
+            {
+                float a0 = i * Mathf.PI * 2f / seg, a1 = (i + 1) * Mathf.PI * 2f / seg;
+                b.Bar(hub + new Vector3(0f, Mathf.Sin(a0) * 0.75f, Mathf.Cos(a0) * 0.75f), hub + new Vector3(0f, Mathf.Sin(a1) * 0.75f, Mathf.Cos(a1) * 0.75f), 0.05f, brass);
+            }
+            b.Bar(hub + new Vector3(0f, -0.75f, 0f), hub + new Vector3(0f, 0.75f, 0f), 0.03f, brass);
+            b.Bar(hub + new Vector3(0f, 0f, -0.75f), hub + new Vector3(0f, 0f, 0.75f), 0.03f, brass);
+            b.Box(new Vector3(-0.35f, deck + 1.9f, -1.75f), new Vector3(0.9f, 0.55f, 0.6f), Steel);            // Amos's wartime transmitter, in its cabinet on the roof
+            b.Box(new Vector3(-0.35f, deck + 1.9f, -1.44f), new Vector3(0.7f, 0.36f, 0.02f), Ink);
+            foreach (float x in new[] { -0.55f, -0.35f, -0.15f }) b.Prism(new Vector3(x, deck + 1.8f, -1.42f), 0.05f, 0.05f, 8, brass);
+            foreach (float sx in new[] { -1f, 1f })                                                             // brass: rail caps, bollards, the bell
+                foreach (float z in new[] { 0.3f, 1.3f, 2.3f }) b.Prism(new Vector3(sx * 1.28f, deck + 0.78f, z), 0.06f, 0.08f, 6, brass);
+            foreach (float sx in new[] { -1f, 1f }) b.Prism(new Vector3(sx * 0.9f, deck, 3.4f), 0.1f, 0.3f, 8, brass, 0.8f);
+            b.Prism(new Vector3(0.9f, deck + 1.15f, 0.02f), 0.12f, 0.2f, 8, brass, 0.5f);
+            return b.Save("Lantern_Refit3");
+        }
+
+        /// <summary>Purpose: a wreck on a shoal (GDD §7.6: salvage comes from shipwrecks): an old wooden hull heeled over and half under water, its planking gone in places, a mast stump and a trailing spar.</summary>
+        /// <remarks>Usage: origin at the waterline. Only what stands above the water is meant to be seen; the sea hides the rest.</remarks>
+        public static Mesh Wreck()
+        {
+            var b = new Builder();
+            Color old = C(0.33f, 0.29f, 0.25f), oldDeck = C(0.42f, 0.37f, 0.3f), weed = C(0.27f, 0.36f, 0.27f);
+            var saved = b.Transform;
+            b.Transform = saved * Matrix4x4.TRS(new Vector3(0f, -0.75f, 0f), Quaternion.Euler(-11f, 0f, 27f), Vector3.one);
+            HullShape(b, 3.3f, 8.4f, 1.9f, old, oldDeck, weed);
+            b.Prism(new Vector3(0f, 1.5f, 0.8f), 0.17f, 2.3f, 7, Trunk, 0.8f);                                  // mast stump
+            b.Bar(new Vector3(0f, 3.7f, 0.8f), new Vector3(1.5f, 1.7f, -1.6f), 0.11f, Trunk);                   // the fallen top, hanging by its rigging
+            b.Bar(new Vector3(0f, 3.6f, 0.8f), new Vector3(-1.5f, 1.55f, 2.4f), 0.03f, Ink);
+            for (int i = 0; i < 6; i++)                                                                         // bare ribs where the planks have gone
+            {
+                float z = -3.1f + i * 0.5f;
+                b.Bar(new Vector3(-1.52f, 0.5f, z), new Vector3(-1.66f, 2.25f, z), 0.1f, Trunk);
+            }
+            b.Box(new Vector3(-0.1f, 1.62f, -2.2f), new Vector3(1.7f, 0.9f, 1.5f), old);                       // what is left of the deckhouse
+            b.Box(new Vector3(-0.1f, 2.1f, -2.2f), new Vector3(1.9f, 0.08f, 1.7f), oldDeck);
+            b.Blob(new Vector3(0.9f, 1.55f, 1.9f), new Vector3(0.7f, 0.18f, 0.5f), Net, 3, 8, 4);
+            b.Transform = saved;
+            b.Blob(new Vector3(2.3f, -0.15f, 1.2f), new Vector3(1.4f, 0.8f, 1.1f), Rock, 9, 9, 5, 0.3f);        // the shoal it struck
+            b.Blob(new Vector3(-2.2f, -0.2f, -2.4f), new Vector3(1.1f, 0.7f, 0.9f), Rock, 4, 9, 5, 0.3f);
+            return b.Save("Wreck");
+        }
+
+        /// <summary>Purpose: a regime searchlight tower (GDD §7.3): a steel lattice tower on a concrete foot, with a railed platform, a ladder and the lamp housing. The lens is <see cref="SearchlightLens"/>.</summary>
+        /// <remarks>Usage: origin at the foot, the lamp looks along +z. The tower's behaviour (sweeping, spotting, sabotage) is R2 work; this is the model.</remarks>
+        public static Mesh SearchlightTower()
+        {
+            var b = new Builder();
+            const float top = 8.5f, foot = 1.15f, head = 0.6f;
+            b.Box(new Vector3(0f, 0.3f, 0f), new Vector3(3f, 0.6f, 3f), Stone);
+            for (int c = 0; c < 4; c++)
+            {
+                float sx = c % 2 == 0 ? -1f : 1f, sz = c < 2 ? -1f : 1f;
+                b.Bar(new Vector3(sx * foot, 0.6f, sz * foot), new Vector3(sx * head, top, sz * head), 0.11f, Steel);
+            }
+            const int bays = 5;
+            for (int i = 0; i < bays; i++)
+            {
+                float y0 = Mathf.Lerp(0.6f, top, i / (float)bays), y1 = Mathf.Lerp(0.6f, top, (i + 1) / (float)bays);
+                float r0 = Mathf.Lerp(foot, head, i / (float)bays), r1 = Mathf.Lerp(foot, head, (i + 1) / (float)bays);
+                float flip = i % 2 == 0 ? 1f : -1f;
+                b.Bar(new Vector3(-r0 * flip, y0, -r0), new Vector3(r1 * flip, y1, -r1), 0.05f, Steel);        // zigzag bracing on each face
+                b.Bar(new Vector3(-r0 * flip, y0, r0), new Vector3(r1 * flip, y1, r1), 0.05f, Steel);
+                b.Bar(new Vector3(-r0, y0, -r0 * flip), new Vector3(-r1, y1, r1 * flip), 0.05f, Steel);
+                b.Bar(new Vector3(r0, y0, -r0 * flip), new Vector3(r1, y1, r1 * flip), 0.05f, Steel);
+                b.Bar(new Vector3(-r1, y1, -r1), new Vector3(r1, y1, -r1), 0.04f, Steel);
+                b.Bar(new Vector3(-r1, y1, r1), new Vector3(r1, y1, r1), 0.04f, Steel);
+                b.Bar(new Vector3(-r1, y1, -r1), new Vector3(-r1, y1, r1), 0.04f, Steel);
+                b.Bar(new Vector3(r1, y1, -r1), new Vector3(r1, y1, r1), 0.04f, Steel);
+            }
+            b.Box(new Vector3(0f, top + 0.07f, 0f), new Vector3(2.3f, 0.14f, 2.3f), Ink);                       // platform
+            foreach (float s1 in new[] { -1f, 1f })
+            {
+                foreach (float s2 in new[] { -1f, 1f }) b.Box(new Vector3(s1 * 1.1f, top + 0.6f, s2 * 1.1f), new Vector3(0.06f, 0.95f, 0.06f), Ink);
+                b.Bar(new Vector3(s1 * 1.1f, top + 1.05f, -1.1f), new Vector3(s1 * 1.1f, top + 1.05f, 1.1f), 0.05f, Ink);
+                b.Bar(new Vector3(-1.1f, top + 1.05f, s1 * 1.1f), new Vector3(1.1f, top + 1.05f, s1 * 1.1f), 0.05f, Ink);
+            }
+            for (int i = 0; i < 16; i++)                                                                        // ladder up the back
+            {
+                float y = 0.9f + i * 0.48f, r = Mathf.Lerp(foot, head, (y - 0.6f) / (top - 0.6f)) + 0.08f;
+                b.Box(new Vector3(0f, y, -r), new Vector3(0.5f, 0.04f, 0.04f), Ink);
+            }
+            b.Prism(new Vector3(0f, top + 0.14f, 0.2f), 0.16f, 0.7f, 8, Steel);                                 // lamp pedestal
+            b.Box(new Vector3(0f, top + 1.15f, 0.25f), new Vector3(0.85f, 0.85f, 1.0f), Steel);                // lamp housing
+            b.Box(new Vector3(0f, top + 1.15f, 0.76f), new Vector3(0.95f, 0.95f, 0.06f), Ink);
+            b.Box(new Vector3(0f, top + 1.62f, 0.15f), new Vector3(0.5f, 0.1f, 0.6f), SignalRed);              // regime red cap
+            return b.Save("SearchlightTower");
+        }
+
+        /// <summary>Purpose: the glass of the searchlight tower's lamp (drawn with the glow material).</summary>
+        public static Mesh SearchlightLens()
+        {
+            var b = new Builder();
+            b.Box(new Vector3(0f, 8.5f + 1.15f, 0.8f), new Vector3(0.74f, 0.74f, 0.03f), Color.white);
+            return b.Save("SearchlightLens");
         }
     }
 }

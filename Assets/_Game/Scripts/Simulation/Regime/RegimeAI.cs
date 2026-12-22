@@ -43,7 +43,7 @@ namespace SignalState.Simulation
                 if (target != null) options.Add(new RegimeMove { kind = RegimeMoveKind.ArrestInfluencer, influencer = target.id, constituency = target.constituency, score = 2f + s.awareness / 50f });
                 int relayDistrict = s.districts.FindIndex(d => d.relays > 0);
                 if (relayDistrict >= 0) options.Add(new RegimeMove { kind = RegimeMoveKind.RaidRelay, district = relayDistrict, score = 1.5f });
-                int open = s.claims.FindAll(x => !x.exposed && !x.verified).Count;
+                int open = FactDesk.IsOpen(s, c) ? s.claims.FindAll(FactDesk.InFile).Count : 0;
                 if (open > 0) options.Add(new RegimeMove { kind = RegimeMoveKind.ExposeClaim, score = 0.8f * open });
             }
             if (stance >= RegimeStance.Hunting)
@@ -61,7 +61,7 @@ namespace SignalState.Simulation
         }
 
         /// <summary>Purpose: carry out one move; sets its telegram text.</summary>
-        /// <returns>Extra Fact Desk checks requested by the move (0 or 1).</returns>
+        /// <returns>Extra Fact Desk checks requested by the move.</returns>
         public static int Apply(CampaignState s, SimConfig c, RegimeMove m)
         {
             var r = c.regime;
@@ -102,7 +102,7 @@ namespace SignalState.Simulation
                     break;
                 case RegimeMoveKind.ExposeClaim:
                     m.telegram = "THE FACT DESK WORKS LATE TONIGHT.";
-                    return 1;
+                    return c.broadcast.factDeskPressExtraChecks;
                 case RegimeMoveKind.IntimidateVoters:
                     ForEach(s, m.constituency, h => OpinionSim.AddRegimeFear(h, r.intimidateFear, "Soldiers knocked on doors"));
                     m.telegram = $"SOLDIERS GO DOOR TO DOOR IN {place.ToUpperInvariant()}.";
@@ -113,6 +113,25 @@ namespace SignalState.Simulation
                     break;
             }
             return 0;
+        }
+
+        /// <summary>Purpose: the nightly fall of Awareness: a share of its value with a floor, doubled after a quiet day (GDD §10.1).</summary>
+        public static void NightlyDecay(CampaignState s, SimConfig c, bool quietDay)
+        {
+            var r = c.regime;
+            float fall = System.Math.Max(s.awareness * r.nightlyAwarenessDecayShare, r.nightlyAwarenessDecayMin);
+            if (quietDay) fall *= r.quietDayDecayFactor;
+            s.awareness = SimMath.Clamp100(s.awareness - fall);
+        }
+
+        /// <summary>Purpose: a Lie Low day: Awareness drops by a fixed amount, or to the top of the stance below if that is lower (GDD §10.1).</summary>
+        public static void LieLow(CampaignState s, SimConfig c)
+        {
+            var r = c.regime;
+            float target = s.awareness - r.lieLowAwareness;
+            float floorOfStance = s.awareness >= r.crackdownAt ? r.crackdownAt : s.awareness >= r.huntingAt ? r.huntingAt : s.awareness >= r.concernedAt ? r.concernedAt : 0f;
+            if (floorOfStance > 0f) target = System.Math.Min(target, floorOfStance - 1f);
+            s.awareness = SimMath.Clamp100(target);
         }
 
         /// <returns>Custody length in days, from Awareness and the difficulty's range (GDD §10.6).</returns>

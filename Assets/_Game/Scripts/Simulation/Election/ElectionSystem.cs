@@ -6,11 +6,13 @@ namespace SignalState.Simulation
     public static class ElectionSystem
     {
         /// <returns>The chance this registered household goes to vote (GDD §4.4 step 1).</returns>
-        public static float Turnout(SimConfig c, Household h, bool watched, bool gotv, bool ferriesCancelled, bool ferried)
+        /// <param name="watchers">Poll Watchers in the household's constituency: none, one, or two and more each count differently.</param>
+        public static float Turnout(SimConfig c, Household h, int watchers, bool gotv, bool ferriesCancelled, bool ferried)
         {
             var e = c.election;
+            float watcherFactor = watchers >= e.watchersToStopFraud ? e.watcherFearFactor : watchers >= 1 ? e.oneWatcherFearFactor : 1f;
             float t = e.turnoutBase + e.turnoutInterest * h.interest / 100f
-                      - e.turnoutFear * h.fear / 100f * (watched ? e.watcherFearFactor : 1f)
+                      - e.turnoutFear * h.fear / 100f * watcherFactor
                       + (gotv ? e.gotvBonus : 0f)
                       - (h.island && ferriesCancelled && !ferried ? e.ferryPenalty : 0f);
             return SimMath.Clamp(t, e.turnoutMin, e.turnoutMax);
@@ -26,7 +28,7 @@ namespace SignalState.Simulation
             {
                 var h = s.households[i];
                 if (!h.registered) continue;
-                float votes = h.voters * Turnout(c, h, false, false, false, false);
+                float votes = h.voters * Turnout(c, h, 0, false, false, false);
                 // P(Support + U(−n, n) > 0)
                 float p = SimMath.Clamp((h.support + noise) / (2f * noise), 0f, 1f);
                 lantern += votes * p;
@@ -86,20 +88,20 @@ namespace SignalState.Simulation
             foreach (var con in s.constituencies)
             {
                 plan.watchers.TryGetValue(con.id, out int watchers);
-                bool watched = watchers >= e.watchersToStopFraud;
                 var r = new ConstituencyResult { constituency = con.id };
                 for (int i = con.firstHousehold; i < con.firstHousehold + con.householdCount; i++)
                 {
                     var h = s.households[i];
                     r.eligibleVoters += h.voters;
                     if (!h.registered) continue;
-                    float t = Turnout(c, h, watched, plan.gotv.Contains(con.id), plan.ferriesCancelled, plan.ferried.Contains(con.id));
+                    float t = Turnout(c, h, watchers, plan.gotv.Contains(con.id), plan.ferriesCancelled, plan.ferried.Contains(con.id));
                     if (!rng.Chance(t)) continue;
                     r.turnoutVoters += h.voters;
                     if (h.support + SimMath.Uniform(rng, -e.choiceNoise, e.choiceNoise) > 0f) r.lanternVotes += h.voters;
                     else r.ironTideVotes += h.voters;
                 }
-                if (!watched) r.fraudVotes = (int)System.Math.Round(r.turnoutVoters * e.fraudRate);
+                // One Poll Watcher halves the fraud; enough of them stop it (GDD §4.4 step 3).
+                if (watchers < e.watchersToStopFraud) r.fraudVotes = (int)System.Math.Round(r.turnoutVoters * e.fraudRate * (watchers >= 1 ? e.oneWatcherFraudFactor : 1f));
                 int it = r.ironTideVotes + r.fraudVotes;
                 r.recount = r.lanternVotes == it;
                 r.lanternWins = r.lanternVotes > it; // a tie goes to the regime's Speaker (GDD §4.4 step 4)

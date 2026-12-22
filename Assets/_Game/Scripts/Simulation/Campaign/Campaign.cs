@@ -134,7 +134,8 @@ namespace SignalState.Simulation
                 if (e != EvidenceKind.Rumour && e != EvidenceKind.Fabrication) continue;
                 var share = new float[given.Count];
                 for (int i = 0; i < share.Length; i++) share[i] = given[i] / risky;
-                s.claims.Add(new AiredClaim { id = s.nextClaimId++, kind = e, dayAired = s.day, households = reached.ToArray(), supportGiven = share, text = plan.text, lenaRecorded = IsAboard(CrewMember.Lena) });
+                int claimId = s.nextClaimId++;
+                s.claims.Add(new AiredClaim { id = claimId, kind = e, dayAired = s.day, households = reached.ToArray(), supportGiven = share, text = plan.text, lenaRecorded = IsAboard(CrewMember.Lena), isTrue = e == EvidenceKind.Rumour && FactDesk.RumourIsTrue(s, Config, claimId) });
                 if (e == EvidenceKind.Rumour)
                 {
                     var frontier = reached.Count > 30 ? reached.GetRange(0, 30) : reached;
@@ -144,12 +145,13 @@ namespace SignalState.Simulation
 
             // Heat and Awareness (GDD §6.5, §10.1).
             float heat = b.heat[(int)plan.length] * (dist.relays > 0 ? b.relayHeatShare : 1f) * HeatMultiplier;
-            bool wasHigh = dist.heat >= b.heatTwoDfBoats;
-            dist.heat += heat;
+            dist.heat = Math.Min(dist.heat + heat, b.heatMax);
             result.heatAfter = dist.heat;
             result.dfBoats = dist.heat >= b.heatTwoDfBoats ? 2 : dist.heat >= b.heatDfBoat ? 1 : 0;
-            if (dist.heat >= b.heatLockdown) { dist.lockdown = true; result.lockdown = true; }
-            RegimeAI.AddAwareness(s, Config, Config.regime.broadcastAwareness + (!wasHigh && dist.heat >= b.heatTwoDfBoats ? Config.regime.highHeatAwareness : 0f));
+            float aware = (float)Math.Floor(dist.heat / Config.regime.broadcastAwarenessHeatDivisor);
+            if (dist.heat >= b.heatLockdown && !dist.lockdown) { dist.lockdown = true; aware += Config.regime.lockdownAwareness; }
+            result.lockdown = dist.lockdown;
+            RegimeAI.AddAwareness(s, Config, aware);
 
             dist.knowsLantern = true;
             dist.lastBroadcastDay = s.day;
@@ -197,8 +199,10 @@ namespace SignalState.Simulation
 
         /// <summary>Purpose: Wren is seized by a patrol (GDD §7.3) or a gambit: custody starts tonight.</summary>
         /// <returns>Custody length in days.</returns>
+        /// <remarks>Notes: while Wren is already held, a second call changes nothing and returns the days left.</remarks>
         public int Capture()
         {
+            if (InCustody) return State.custodyDaysLeft;
             int days = RegimeAI.CustodyDays(State, Config);
             State.custodyDaysLeft = days;
             State.captures++;
@@ -210,9 +214,24 @@ namespace SignalState.Simulation
         /// <summary>Purpose: Lie Low instead of a full day: Awareness down, Voice fully restored (GDD §3.2).</summary>
         public NightReport LieLow()
         {
-            RegimeAI.AddAwareness(State, Config, -8f);
+            RegimeAI.LieLow(State, Config);
             State.voice = Config.broadcast.voiceMax;
-            return EndDay();
+            return EndDay(true);
+        }
+
+        /// <summary>Purpose: Heat falls in real time, faster in areas Wren has left (GDD §6.5).</summary>
+        /// <param name="realSeconds">Real seconds since the last call (day time only).</param>
+        /// <param name="presentDistrict">The district Wren is in, or −1.</param>
+        /// <remarks>Notes: a Lockdown stays for the rest of the day even when the Heat under it has fallen.</remarks>
+        public void CoolHeat(float realSeconds, int presentDistrict)
+        {
+            var b = Config.broadcast;
+            foreach (var d in State.districts)
+            {
+                if (d.heat <= 0f) continue;
+                float perMinute = d.id == presentDistrict ? b.heatDecayPerMinute : b.heatDecayAwayPerMinute;
+                d.heat = Math.Max(0f, d.heat - perMinute * realSeconds / 60f);
+            }
         }
 
         // ───────────────────────── Night: War Room ─────────────────────────
@@ -277,8 +296,13 @@ namespace SignalState.Simulation
                     {
                         var claim = s.claims.Find(x => x.id == o.claim);
                         if (claim == null || claim.exposed || claim.kind != EvidenceKind.Rumour) return new WarRoomOutcome { message = "Nothing to investigate there." };
-                        claim.verified = true;
-                        outcome.message = "Lena confirmed it. The rumour stands as fact.";
+                        if (claim.isTrue)
+                        {
+                            claim.verified = true;
+                            s.integrity = SimMath.Clamp100(s.integrity + Config.broadcast.integrityVerified);
+                            outcome.message = "Lena confirmed it. The rumour stands as fact.";
+                        }
+                        else outcome.message = "Lena checked it. The rumour is false, and it is still in the Fact Desk's file.";
                     }
                     else
                     {
@@ -325,14 +349,16 @@ namespace SignalState.Simulation
         // ───────────────────────── Night: regime turn, simulation, dawn ─────────────────────────
 
         /// <summary>Purpose: end the day: quiet-day check, regime turn, Fact Desk, overnight opinion changes, income, sleep, then dawn of the next day.</summary>
-        public NightReport EndDay()
+        public NightReport EndDay() => EndDay(false);
+
+        /// <param name="liedLow">The day was a Lie Low day: its own Awareness drop replaces the nightly fall.</param>
+        private NightReport EndDay(bool liedLow)
         {
             var s = State;
             var c = Config;
             var report = new NightReport { dayEnded = s.day };
 
-            if (s.broadcastsToday == 0 && !s.loudNight) RegimeAI.AddAwareness(s, c, -c.regime.quietDayDecay);
-            RegimeAI.AddAwareness(s, c, -c.regime.nightlyAwarenessDecay);
+            if (!liedLow) RegimeAI.NightlyDecay(s, c, s.broadcastsToday == 0 && !s.loudNight);
 
             int extraChecks = 0;
             foreach (var move in RegimeAI.ChooseMoves(s, c, _rng))

@@ -16,8 +16,6 @@ namespace SignalState.UI
         [SerializeField] private UIDocument document;
         [SerializeField] private GameSession session;
         [SerializeField] private InputActionAsset actions;
-        [Tooltip("How close the boat must be to talk to the people in a house (grey-box stand-in for docking and walking).")]
-        [SerializeField] private float talkDistance = 14f;
 
         private Label _day, _time, _act, _voice, _integrity, _heat, _awareness, _fuel, _boat, _message, _prompt, _objective;
         private InputAction _open, _endDay, _tea;
@@ -108,7 +106,7 @@ namespace SignalState.UI
         private Influencer NearbyInfluencer(Campaign camp)
         {
             if (_station == null) return null;
-            var house = _station.NearestHouse(talkDistance, h => camp.State.influencers.Exists(i => i.household == h.HouseholdId));
+            var house = _station.NearestHouse(session.Tuning.boat.talkDistance, h => camp.State.influencers.Exists(i => i.household == h.HouseholdId));
             return house != null ? camp.State.influencers.Find(i => i.household == house.HouseholdId) : null;
         }
 

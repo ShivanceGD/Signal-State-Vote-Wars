@@ -11,8 +11,6 @@ namespace SignalState.Boat
     {
         [SerializeField] private GameSession session;
         [SerializeField] private GameObject warningMarker;
-        [SerializeField] private float fuelCost = 5f;
-        [SerializeField] private float cooldown = 4f;
 
         private float _next;
 
@@ -34,11 +32,11 @@ namespace SignalState.Boat
             if (Time.time < _next || session == null || session.Runner == null) return;
             var boat = other.attachedRigidbody != null ? other.attachedRigidbody.GetComponent<LanternBoatController>() : null;
             if (boat == null) return;
-            _next = Time.time + cooldown;
+            _next = Time.time + session.Tuning.boat.reefCooldown;
             var rb = boat.GetComponent<Rigidbody>();
             rb.linearVelocity *= 0.1f;
             var res = session.Runner.Campaign.State.resources;
-            res.fuel = Mathf.Max(0f, res.fuel - fuelCost);
+            res.fuel = Mathf.Max(0f, res.fuel - session.Tuning.boat.reefFuelCost);
             Scraped?.Invoke();
         }
     }

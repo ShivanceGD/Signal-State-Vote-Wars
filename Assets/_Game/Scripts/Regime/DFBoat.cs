@@ -13,8 +13,6 @@ namespace SignalState.Regime
         [SerializeField] private int district;
         [Tooltip("1 = first DF boat (Heat ≥ 40), 2 = second (Heat ≥ 70).")]
         [SerializeField] private int order = 1;
-        [Tooltip("Triangulation error in metres.")]
-        [SerializeField] private float error = 12f;
 
         private PatrolAI _patrol;
         private CampaignRunner _runner;
@@ -40,7 +38,7 @@ namespace SignalState.Regime
         private void OnBroadcast(BroadcastResult result, Vector3 from, int d)
         {
             if (d != district || result.dfBoats < order) return;
-            Vector2 jitter = Random.insideUnitCircle * error; // visual-only error; simulation rolls stay seeded
+            Vector2 jitter = Random.insideUnitCircle * (session != null ? session.Tuning.patrol.dfError : 0f); // visual-only error; simulation rolls stay seeded
             _patrol.Investigate(from + new Vector3(jitter.x, 0f, jitter.y));
         }
     }

@@ -139,6 +139,7 @@ GameObject:
   - component: {fileID: 854886248}
   - component: {fileID: 854886247}
   - component: {fileID: 854886246}
+  - component: {fileID: 854886251}
   m_Layer: 0
   m_Name: GameUI
   m_TagString: Untagged
@@ -223,7 +224,6 @@ MonoBehaviour:
   document: {fileID: 854886244}
   session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
   actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  talkDistance: 14
 --- !u!114 &854886244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -434,6 +434,24 @@ MonoBehaviour:
   - A game about one voice and sixty days
   - Written and designed by the Signal State team
   - Recorded from the Lantern Tapes, 1948
+--- !u!114 &854886251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 854886238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07045f42871b6234da31fa4cad111b9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SignalState.UI::SignalState.UI.HouseInspectPanel
+  document: {fileID: 854886244}
+  session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
+  pickRadius: 3.2
+  nearBoatRange: 16
+  mouseIdleSeconds: 4
+  checkInterval: 0.1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -90,5 +90,21 @@ namespace SignalState.Tests
             UnityEngine.Debug.Log($"[Perf] Night update median: {medianMs:0.00} ms (target < 50 ms, Production Roadmap P0)");
             Assert.Less(medianMs, 50.0);
         }
+
+        [Test]
+        public void HouseInspection_SaysWhoLivesThereAndWhyTheyChanged()
+        {
+            var camp = SimTestUtil.NewCampaign();
+            var s = camp.State;
+            var h = s.households[0];
+            h.lastReason = "Heard about the unpaid wages";
+            h.registered = true;
+            Assert.AreEqual(HouseInspection.FamilyName(s, 0), HouseInspection.FamilyName(s, 0), "a family keeps its name");
+            StringAssert.Contains(s.constituencies[h.constituency].name, HouseInspection.Title(s, 0));
+            string body = HouseInspection.Body(s, 0);
+            StringAssert.Contains("Registered to vote", body);
+            StringAssert.Contains("Heard about the unpaid wages", body);
+            StringAssert.Contains("Has not heard Lantern Radio yet", body);
+        }
     }
 }

@@ -11,7 +11,7 @@
 ~ temp asked_issue = false
 ~ temp pitched = false
 ~ temp corrected = false
-{who}: Captain. Back again.
+{who}: Captain. Back again. #scene:{influencer_room()}
 - (opts)
 + {not asked_issue} [Ask what's worrying {current_influencer}.]
     ~ asked_issue = true
@@ -54,7 +54,7 @@
     You gained Testimony.
     -> opts
 + [Leave.]
-- {who}: Mind how you go, Captain.
+- {who}: Mind how you go, Captain. #scene:none
 -> DONE
 
 // ---------------------------------------------------------------
@@ -164,6 +164,20 @@ Wren sleeps. #objective:Back to work at dawn
     ~ return "Finch"
 - else:
     ~ return current_influencer
+}
+
+// Where a later talk is staged: the landmark room of the influencer's island ("none" = outside, by the boat).
+// PROPOSAL: needs sign-off. The script does not say where later talks happen; these rooms are the built landmark interiors.
+=== function influencer_room() ===
+{
+- current_influencer == "Gull Haven":
+    ~ return "hall"
+- current_influencer == "Netmakers' Row":
+    ~ return "loft"
+- current_influencer == "Kettle Isle":
+    ~ return "mill"
+- else:
+    ~ return "none"
 }
 
 // Tea Duel round 3: the name the Whisper asks for (Pell, or Rosa if Wren hasn't met Pell yet).

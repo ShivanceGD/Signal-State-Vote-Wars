@@ -14,6 +14,12 @@ namespace SignalState.Core
         [NonSerialized] private GameObject _playerBoat;
         [NonSerialized] private readonly System.Collections.Generic.List<WorldLabel> _labels = new System.Collections.Generic.List<WorldLabel>();
 
+        [Tooltip("Real-time tuning (day clock, boat, patrols, gadgets, air times). Linked once, on this asset.")]
+        [SerializeField] private GameplayTuning tuning;
+        [NonSerialized] private GameplayTuning _defaultTuning;
+        /// <summary>The real-time tuning asset; the code defaults if none is linked (test scenes).</summary>
+        public GameplayTuning Tuning => tuning != null ? tuning : _defaultTuning != null ? _defaultTuning : (_defaultTuning = CreateInstance<GameplayTuning>());
+
         public CampaignRunner Runner => _runner;
         public LensMode Lens => _lens;
         /// <summary>The player's boat (district scene), for the UI in another scene.</summary>

@@ -18,6 +18,8 @@ namespace SignalState.Core
         public bool dyslexiaFont;
         public bool highContrast;
         [Header("Visuals")]
+        [Tooltip("Graphics tier (GDD §19.4).")]
+        public GraphicsQuality graphics = GraphicsQuality.High;
         public ColourBlindMode colourBlind = ColourBlindMode.Off;
         [Tooltip("Ink outline width multiplier (0 = no outlines).")]
         [Range(0f, 2f)] public float outlineWidth = 1f;

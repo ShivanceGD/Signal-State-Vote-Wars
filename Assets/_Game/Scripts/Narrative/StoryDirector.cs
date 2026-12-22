@@ -9,23 +9,29 @@ namespace SignalState.Narrative
 {
     /// <summary>Purpose: plays the Ink story: picks scenes for campaign moments (<see cref="ActOneBeats"/>), steps through lines and choices, runs the external functions and raises presentation tags.</summary>
     /// <remarks>Usage: one in the Core scene, with the compiled story (SignalState.json). The dialogue UI listens to <see cref="LineShown"/>, <see cref="ChoicesShown"/>, <see cref="TagRaised"/> and calls <see cref="Advance"/> / <see cref="Choose"/>; world set pieces listen to <see cref="TagRaised"/>.
-    /// Notes: the clock is held while a scene plays and released while the story waits for the player (<c>#wait:</c>). The story state is written into the campaign state after every scene, so it is saved with it. Follows Docs/Narrative/INK_CONTRACT.md.</remarks>
+    /// Notes: the clock is held while a scene plays and released while the story waits for the player (<c>#wait:</c>). The story state is written into the campaign state after every scene, whenever it starts waiting, and on a mid-day save (<see cref="WriteSave"/>), so a scene that was open at the save carries on from there. Follows Docs/Narrative/INK_CONTRACT.md.</remarks>
     public class StoryDirector : MonoBehaviour, IStoryPlayer
     {
         [SerializeField] private GameSession session;
         [SerializeField] private TextAsset storyJson;
-        [Tooltip("Seconds per tea-cooling step in a duel: each step adds 1 Pressure (GDD §10.7).")]
-        [SerializeField] private float teaStepSeconds = 7f;
         [Tooltip("Play the Prologue when a new campaign starts.")]
         [SerializeField] private bool playPrologue = true;
+
+        private float TeaStepSeconds => session != null ? session.Tuning.air.teaStepSeconds : 7f;
 
         private Story _story;
         private CampaignRunner _runner;
         private readonly Queue<string> _queue = new Queue<string>();
         private string _knot = "";
         private string _waitFor = "";
-        private bool _suspended, _choosing, _duel;
+        private bool _suspended, _choosing, _duel, _resumePending;
         private float _teaTimer;
+        /// <summary>Tags that stay in force until the scene changes them (fog, sail, scene, duel): saved, and replayed after a load.</summary>
+        private readonly Dictionary<string, string> _sticky = new Dictionary<string, string>();
+        private static readonly string[] StickyKeys = { "fog", "sail", "scene", "duel" };
+
+        /// <summary>Tags still in force in the open scene, for listeners that start after the story does (district set pieces).</summary>
+        public IReadOnlyDictionary<string, string> StickyTags => _sticky;
 
         public bool IsPlaying => _knot.Length > 0 && !_suspended;
         public int EndedFrame { get; private set; } = -1;
@@ -35,7 +41,7 @@ namespace SignalState.Narrative
         public string WaitingFor => _suspended ? _waitFor : "";
         public bool DuelActive => _duel;
         /// <summary>0..1 how cold the tea is within the current step (for the tea timer UI).</summary>
-        public float TeaCooling => _duel && _choosing ? Mathf.Clamp01(_teaTimer / teaStepSeconds) : 0f;
+        public float TeaCooling => _duel && _choosing ? Mathf.Clamp01(_teaTimer / TeaStepSeconds) : 0f;
         public int Pressure => GetInt("pressure");
         public int Composure => GetInt("composure");
 
@@ -79,13 +85,67 @@ namespace SignalState.Narrative
             if (!string.IsNullOrEmpty(Camp.State.storyState))
             {
                 try { _story.state.LoadJson(Camp.State.storyState); }
-                catch (Exception e) { Debug.LogWarning("[Story] Saved story state could not be loaded: " + e.Message); }
+                catch (Exception e) { Debug.LogWarning("[Story] Saved story state could not be loaded: " + e.Message); Camp.State.storyKnot = ""; }
+                RestoreOpenScene();
             }
             _runner.Dawned += OnDawn;
             _runner.NightStarted += OnNight;
             _runner.Captured += OnCaptured;
             _runner.CustodyDawn += OnCustodyDawn;
-            if (playPrologue) Enqueue(ActOneBeats.Pick(StoryTrigger.NewGame, Camp.State.day, Played));
+            if (playPrologue)
+            {
+                // Not the scenes a loaded save already has open or queued.
+                var opening = ActOneBeats.Pick(StoryTrigger.NewGame, Camp.State.day, Played);
+                opening.RemoveAll(k => k == _knot || _queue.Contains(k));
+                Enqueue(opening);
+            }
+        }
+
+        // ───────────────────────── Save and resume ─────────────────────────
+
+        /// <summary>Purpose: put the open scene (if any) into the campaign state, so a save made now resumes it.</summary>
+        /// <remarks>Usage: called when the story starts waiting, when a scene ends, and by <see cref="CampaignRunner.SaveNow"/>.
+        /// Notes: a save in the middle of dialogue resumes at the line after the one on screen.</remarks>
+        public void WriteSave()
+        {
+            if (_story == null || _runner == null) return;
+            var s = Camp.State;
+            s.storyState = _story.state.ToJson();
+            s.storyKnot = _knot;
+            s.storyWaitFor = _knot.Length > 0 ? _waitFor : "";
+            s.storyQueue.Clear();
+            s.storyQueue.AddRange(_queue);
+            s.storyTags.Clear();
+            if (_knot.Length > 0)
+                foreach (var kv in _sticky) s.storyTags.Add(kv.Key + ":" + kv.Value);
+        }
+
+        private void RestoreOpenScene()
+        {
+            var s = Camp.State;
+            foreach (var k in s.storyQueue) _queue.Enqueue(k);
+            if (string.IsNullOrEmpty(s.storyKnot)) return;
+            _knot = s.storyKnot;
+            _waitFor = s.storyWaitFor ?? "";
+            _suspended = _waitFor.Length > 0;
+            foreach (var t in s.storyTags)
+            {
+                int i = t.IndexOf(':');
+                if (i > 0) _sticky[t.Substring(0, i)] = t.Substring(i + 1);
+            }
+            if (_sticky.TryGetValue("duel", out var duel)) _duel = duel != "end";
+            if (_knot == "prologue") _runner.HourOverride = 22f;
+            if (!_suspended) _runner.Hold(this);
+            _resumePending = true; // the UI scene may load after Core: carry on once something is listening
+        }
+
+        private void Resume()
+        {
+            _resumePending = false;
+            SceneStarted?.Invoke(_knot);
+            foreach (var kv in new List<KeyValuePair<string, string>>(_sticky)) TagRaised?.Invoke(kv.Key, kv.Value);
+            if (_suspended) { Hidden?.Invoke(); return; }
+            if (_story.currentChoices.Count > 0 && !_story.canContinue) ShowChoices(); else Step();
         }
 
         // ───────────────────────── Triggers ─────────────────────────
@@ -214,6 +274,7 @@ namespace SignalState.Narrative
         private void Suspend()
         {
             _suspended = true;
+            WriteSave();
             EndedFrame = Time.frameCount;
             _runner.Release(this);
             Hidden?.Invoke();
@@ -228,7 +289,8 @@ namespace SignalState.Narrative
             _waitFor = "";
             if (_duel) { _duel = false; TagRaised?.Invoke("duel", "end"); }
             if (ended == "prologue") _runner.HourOverride = -1f;
-            Camp.State.storyState = _story.state.ToJson();
+            _sticky.Clear();
+            WriteSave();
             _runner.Release(this);
             _runner.NotifyChanged();
             EndedFrame = Time.frameCount;
@@ -248,15 +310,17 @@ namespace SignalState.Narrative
                 case "objective": Camp.State.objective = value; _runner.NotifyChanged(); break;
                 case "duel": _duel = value != "end"; _teaTimer = 0f; break;
             }
+            if (Array.IndexOf(StickyKeys, key) >= 0) _sticky[key] = value;
             TagRaised?.Invoke(key, value);
         }
 
         private void Update()
         {
+            if (_resumePending && LineShown != null) Resume();
             if (_knot.Length == 0 && _queue.Count > 0 && LineShown != null) PlayNext();
             if (!_duel || !_choosing || _story == null) return;
             _teaTimer += Time.deltaTime;
-            if (_teaTimer < teaStepSeconds) return;
+            if (_teaTimer < TeaStepSeconds) return;
             _teaTimer = 0f;
             // The tea cools: Pressure rises (GDD §10.7). The story checks the bars after each answer.
             _story.variablesState["pressure"] = Pressure + 1;

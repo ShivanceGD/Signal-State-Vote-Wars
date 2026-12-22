@@ -12,7 +12,7 @@ The repository began as a jam game, "Vote Wars": main menu, three levels, one bo
 **Status (P0 grey-box, 2026-12-17):** assemblies `SignalState.Core` → `Simulation`; `.Simulation` (pure C#, no engine references); `.Broadcast`, `.Boat` (+ Input System), `.Regime` (+ Broadcast), `.Narrative` (empty), `.UI` (UI Toolkit), `.Editor`; tests `SignalState.Tests.EditMode`. Per-type detail: [CODEMAP.md](CODEMAP.md).
 - **Simulation** (`Simulation/`): `Model/` (state DTOs with public fields, JsonUtility-saveable), `Config/` (`SimConfig` + per-system configs; defaults mirror the GDD), `Systems/` (`IslandGenerator`, `BroadcastResolver`, `OpinionSim`, `FactDesk`, `ReachModel`), `Election/` (`ElectionSystem`), `Regime/` (`RegimeAI`), `Campaign/` (`Campaign` facade: day actions, War Room `Order`, `EndDay`), `Bot/` (`BalanceBot` + strategies).
 - **Unity side:** `GameSession` (ScriptableObject, replaces static singletons) holds the `CampaignRunner` (Core scene: clock, broadcasts, nights, autosave). `HouseView`/`HouseRegistry`/`BroadcastStation` (Broadcast), `LanternBoatController`/`WindSystem`/`BoatCamera` (Boat), `PatrolAI`/`DFBoat` (Regime), `HudPanel`/`ComposerPanel` (radio-desk strip, live airing)/`WorldOverlay` (seat labels, floating numbers)/`WarRoomPanel`/`DebugOverlay` + `Assets/_Game/UI/GameUI.uxml|uss` (UI), `TimeOfDayLighting`, `WorldLabel` (registered in `GameSession`), `SaveSystem`, `SimConfigAsset` (Core).
-- **Editor tools:** `P0SceneBuilder` (Tools > Signal State > P0 > Build Grey-box Scenes: prefabs, materials, scenes; re-running overwrites them), `HouseholdAuthoring`, `SimConfigAssetCreator`, `BalanceBotRunner`, `CodeMapGenerator`, `BuildScript`.
+- **Editor tools:** `P0SceneBuilder` (Tools > Signal State > P0 > Build Grey-box Scenes: prefabs, materials, scenes; asks before replacing anything, see the R0 status below), `HouseholdAuthoring`, `SimConfigAssetCreator`, `BalanceBotRunner`, `CodeMapGenerator`, `BuildScript`.
 - **Shaders** (`Assets/_Game/Art/Shaders/`): `SignalState/Toon` (two-step ramp, tinted shadow, `_Saturation`, rim, vertex colour, night-only emission, own shadow/depth/normals passes; no outline pass), `SignalState/Water`, `SignalState/Sky` (three bands, flat clouds, sun/moon disc, stars), `SignalState/LightCone`, and `Hidden/SignalState/InkEdges` (all ink lines: a full-screen depth + normals edge pass, added to `Settings/PC_Renderer` as the renderer feature "InkEdges" with `M_InkEdges`). Globals: `TimeOfDayLighting` sets `_SS_Night`, `_SS_SkyTop/Mid/Horizon`, `_SS_Cloud`, `_SS_SunDisc`, `_SS_SeaDay/Deep/Night`; `InteriorDirector` sets `_SS_Indoor` (1 while an interior is on screen: rooms ignore the sun and outdoor ambient); `SettingsApplier` sets `_SS_OutlineReduce`.
 - **Colour space:** the project is linear; palette colours are authored in sRGB. The Toon shader converts vertex colours, and scripts pass `.linear` to `Shader.SetGlobal*` and to `[HDR]` emission colours. Forgetting this washes the picture out.
 - **Post-processing:** `Art/PostFX/PP_Base` is the default volume profile of `Settings/PC_RPAsset` (neutral tonemapping, bloom, colour adjustments, vignette). `PP_Night` sits on the district's global Volume `PostFX_Night`, whose weight `TimeOfDayLighting` drives. Cameras: post-processing on, SMAA; the pipeline asset uses HDR grading, MSAA 4x and a 180 m shadow distance. `Mobile_RPAsset` is unchanged.
@@ -28,20 +28,28 @@ The repository began as a jam game, "Vote Wars": main menu, three levels, one bo
 - **Camera:** Cinemachine brain on the main camera; `CM_Chase` follows the Lantern; interior cameras win by priority (cut blends). `BoatCamera` remains for old scenes only.
 - **Scenes:** `Boot` (title) → `Core`, `UI`, `District_FishersReach`; interiors `Int_Lighthouse`, `Int_InterrogationRoom` (interrogation + cell), `Int_Archive` load on demand. Built by `VerticalSliceBuilder` (Tools > Signal State > P1), which runs `P0SceneBuilder` first. `StoryCompiler` (Tools > Signal State > Compile Story) compiles the Ink.
 
+**Status (R0, 2026-12-23):**
+- **Tuning has two homes.** Simulation rules: `SimConfig` (code defaults mirror the GDD) and the `SimConfig_<Difficulty>` assets the game reads. Real-time feel (day clock, boat handling, patrol senses, gadgets, air times, tea timer): `Core/GameplayTuning` (one asset, `Data/Config/GameplayTuning.asset`), read through `GameSession.Tuning`; behaviours hold no tunable numbers. `CampaignTests` fails if either asset differs from the code defaults (`SimConfigAssetCreator.ResetAll` rewrites the SimConfig assets).
+- **Scene builders** write only the scenes they are told to: `P0SceneBuilder.Build(set, rebuildPrefabs)` and `VerticalSliceBuilder.Build(...)`; the menus ask through `SceneBuildChoice` (build missing / rebuild everything), and Tools > Signal State > Rebuild One Scene regenerates a single scene.
+- **House inspection** (GDD §5.4): `Simulation/Systems/HouseInspection` (pure text: family name from seed + id, type, values, mood, Trust, registration, last broadcast, last reason) and `UI/HouseInspectPanel` (`house-card` in `GameUI.uxml`; picks the house from the pointer ray, or the one nearest the boat).
+- **Heat** cools in real time: `CampaignRunner.Update` → `Campaign.CoolHeat(seconds, PresentDistrict)`; the boat sets `PresentDistrict`. **Story saves:** `StoryDirector.WriteSave` stores the open knot, what it waits for, the queue and the sticky tags (fog, sail, scene, duel); `SetPieceDirector` replays them after a load.
+- **Graphics tiers:** `GraphicsQuality` (Low / Medium / High) in `GameSettings`; `SettingsApplier` switches the Unity quality level of the same name (High = "PC"). `QualityTierSetup` (Editor) makes `Settings/PC_Low_RPAsset` and `PC_Medium_RPAsset`; all tiers share `PC_Renderer`.
+- **Boat refits:** `Boat/BoatRefitVisuals` switches the prefab's `Refit1..3` children (and the bow lantern glass) on by `BoatState.refit`; meshes from `ArtKit.LanternRefit`. Also new in the kit: `Wreck`, `SearchlightTower` (prefabs in `Prefabs/Art/`).
+
 **Target tree: built and planned** (checked against `Assets/_Game/Scripts` on 2026-12-21). The planned names follow GDD §19.2 and are a guide, not a promise; no class with a *planned* name exists yet. For what exists, [CODEMAP.md](CODEMAP.md) is the truth.
 ```
 Assets/_Game/
   Scripts/
     Core/        BUILT:   SaveSystem, GameSession, CampaignRunner, SimConfigAsset,       (SignalState.Core)
-                          GameSettings, TimeOfDayLighting
+                          GameSettings, GameplayTuning, GraphicsQuality, TimeOfDayLighting
                  PLANNED: EpisodeFramer
     Simulation/  BUILT:   OpinionSim, ElectionSystem, FactDesk, BroadcastResolver,       (SignalState.Simulation)
-                          ReachModel, RegimeAI, Campaign, CampaignClock, BalanceBot
+                          ReachModel, RegimeAI, Campaign, CampaignClock, BalanceBot, HouseInspection
                  PLANNED: IntegrityLedger, BroadcastHistory, QuoteEcho, SilenceTracker
                  pure C#, seeded, unit-tested
     Broadcast/   BUILT:   BroadcastStation, HouseView, HouseRegistry
                  PLANNED: BroadcastComposer, VoiceResource, HeatSystem, MicInputService
-    Boat/        BUILT:   LanternBoatController, WindSystem, SalvagePickup, ReefHazard
+    Boat/        BUILT:   LanternBoatController, WindSystem, SalvagePickup, ReefHazard, BoatFoam, BoatRefitVisuals
                  PLANNED: BoatLoadout, ShipsLog, TideSystem, SoundStealth, OnFootController
     Regime/      BUILT:   PatrolAI, DFBoat, GadgetLauncher
                  PLANNED: GambitDirector, ChorusDirector, CustodyController, InterrogationDuel
@@ -49,8 +57,8 @@ Assets/_Game/
                  PLANNED: QuestSystem, DuelFramework, MetaTouches
     Audio/       BUILT:   GameplayAudio                                                  (SignalState.Audio)
     UI/          BUILT:   HudPanel, ComposerPanel, WarRoomPanel (with the newspaper), DialoguePanel,
-                          SettingsPanel, TitleMenu, WorldOverlay
-                 PLANNED: map and journal, house inspection, election board, Count Night
+                          SettingsPanel, TitleMenu, WorldOverlay, HouseInspectPanel
+                 PLANNED: map and journal, election board, Count Night
     Editor/      BUILT:   scene builders, art generators, CodeMapGenerator, BalanceBotRunner, BuildScript
   Data/          ScriptableObjects (tuning numbers from the GDD)
   Art/ Audio/ Scenes/

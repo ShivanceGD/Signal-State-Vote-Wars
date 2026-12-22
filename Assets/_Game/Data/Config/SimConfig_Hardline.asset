@@ -98,18 +98,26 @@ MonoBehaviour:
       rumoursOfCaptureFear: 5
       integrityStart: 70
       integrityExposed: 10
+      integrityVerified: 3
       influencersRefuseBelow: 40
-      factDeskBase: 0.2
-      factDeskPerDay: 0.05
-      factDeskNoLena: 0.15
-      factDeskMax: 0.95
-      factDeskRumourFactor: 0.5
-      factDeskStopAfterDays: -1
-      exposureBacklash: 1.5
+      factDeskOpensDay: 14
+      factDeskChecksPerNight: 1
+      factDeskPressExtraChecks: 2
+      factDeskFabricationChance: 0.6
+      factDeskRumourChance: 0.4
+      factDeskLenaCut: 0.15
+      factDeskMinChance: 0.1
+      factDeskChanceFactor: 1
+      factDeskColdAfterNights: -1
+      exposureBacklash: 1
+      exposureTrustLoss: 10
+      rumourTrueChance: 0.5
       heatDfBoat: 40
       heatTwoDfBoats: 70
       heatLockdown: 100
-      heatDecayPerMinute: 2
+      heatMax: 100
+      heatDecayPerMinute: 8
+      heatDecayAwayPerMinute: 16
       relayHeatShare: 0.6
     election:
       seatsToWin: 11
@@ -119,6 +127,7 @@ MonoBehaviour:
       turnoutInterest: 0.3
       turnoutFear: 0.4
       watcherFearFactor: 0.5
+      oneWatcherFearFactor: 0.75
       gotvBonus: 0.1
       ferryPenalty: 0.5
       turnoutMin: 0.05
@@ -126,6 +135,7 @@ MonoBehaviour:
       choiceNoise: 10
       fraudRate: 0.12
       watchersToStopFraud: 2
+      oneWatcherFraudFactor: 0.5
       pollMargin: 7
       canvassMargin: 2
       registerCloseDay: 50
@@ -142,14 +152,16 @@ MonoBehaviour:
       huntingAt: 50
       crackdownAt: 75
       movesPerStance: 02000000030000000300000004000000
-      quietDayDecay: 3
-      nightlyAwarenessDecay: 2
+      nightlyAwarenessDecayShare: 0.1
+      nightlyAwarenessDecayMin: 2
+      quietDayDecayFactor: 2
+      lieLowAwareness: 8
+      broadcastAwarenessHeatDivisor: 25
+      lockdownAwareness: 5
       leafletAwareness: 2
       rallyAwareness: 6
       escapeAwareness: 15
       captureAwareness: 10
-      highHeatAwareness: 3
-      broadcastAwareness: 1
       counterBroadcastSupport: 6
       intimidateFear: 10
       curfewFear: 5
@@ -184,6 +196,28 @@ MonoBehaviour:
       startVolunteers: 10
       startFacts: 1
       sabotageDays: 2
+    boat:
+      moduleCost: 28000000500000008c000000dc00000040010000
+      levelCapByRefit: 02000000030000000400000005000000
+      engineSpeedPerLevel: 0.08
+      sailSpeedPerLevel: 0.1
+      fuelPerLevel: 20
+      fuelUsePerLevel: 0.05
+      transmitterRangePerLevel: 0.15
+      antennaHeatPerLevel: 0.08
+      silentNoisePerLevel: 0.1
+      lightsVisibilityPerLevel: 0.08
+      gadgetUsesPerDay: 020000000200000001000000010000000200000001000000
+      mountsEarly: 2
+      mountsLate: 3
+      maxCrewAboard: 2
+      teaVoice: 15
+      lenaStationExposureCut: 0.1
+      escapeAwareness: 15
+      wantedDays: 3
+      conscienceTrust: 5
+      correctionIntegrity: 2
+      correctionTrust: 2
     voterTypes:
     - type: 0
       values:
@@ -253,6 +287,11 @@ MonoBehaviour:
       - The confiscated nets
       - The harbour tax
       - The silenced lighthouse
+      influencerNames:
+      - Abel Finch
+      - Rosa Vell
+      - Father Ibbot
+      - Captain Doran
       actStartDay: 1
     - name: Foundry Bay
       constituencies:
@@ -275,6 +314,7 @@ MonoBehaviour:
       - The unpaid wages
       - The company store
       - The shipyard accidents
+      influencerNames: []
       actStartDay: 15
     - name: The Saltmarsh
       constituencies:
@@ -294,6 +334,7 @@ MonoBehaviour:
       - The land seizures
       - The drained marsh
       - The closed monastery school
+      influencerNames: []
       actStartDay: 31
     - name: Capital Harbour
       constituencies:
@@ -318,4 +359,5 @@ MonoBehaviour:
       - The closed university press
       - The ration queues
       - The political prisoners
+      influencerNames: []
       actStartDay: 46

@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8599025be0d8f443980619ad629ee18, type: 3}
   m_Name: GameSession
   m_EditorClassIdentifier: SignalState.Core::SignalState.Core.GameSession
+  tuning: {fileID: 11400000, guid: bfa46cd7e3fb3d24ebbf6c76e61f241f, type: 2}

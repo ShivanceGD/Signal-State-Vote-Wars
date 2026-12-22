@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26d37dea355a0dd488f53c76e421f154, type: 3}
+  m_Name: GameplayTuning
+  m_EditorClassIdentifier: SignalState.Core::SignalState.Core.GameplayTuning
+  day:
+    realMinutesPerDay: 12
+    dayStartHour: 6
+    curfewHour: 21
+    lastPlayableDay: 14
+  boat:
+    gearSpeed:
+    - 3
+    - 6
+    - 9
+    gearNoise:
+    - 6
+    - 14
+    - 24
+    gearFuelPerSecond:
+    - 0.03
+    - 0.06
+    - 0.12
+    reverseSpeed: 3
+    reverseNoise: 8
+    reverseFuelPerSecond: 0.05
+    acceleration: 1.2
+    brakeAcceleration: 4
+    coastDrag: 0.25
+    turnDegreesPerSecond: 55
+    lateralGrip: 3
+    sailMaxSpeed: 6.5
+    noGoDegrees: 60
+    reefFuelCost: 5
+    reefCooldown: 4
+    talkDistance: 14
+  patrol:
+    coneDegrees: 60
+    dayRange: 18
+    nightRange: 24
+    duskHour: 19
+    patrolSpeed: 4
+    chaseSpeed: 8.5
+    suspicionSeconds: 1.2
+    loseAfterSeconds: 4
+    seizeDistance: 2.5
+    seizeSeconds: 2
+    wantedSightFactor: 1.25
+    fogSightFactor: 0.5
+    dfError: 12
+  gadgets:
+    decoyRadius: 15
+    decoySeconds: 5
+    decoyLifetime: 20
+    jamRange: 40
+    jamSeconds: 3
+  air:
+    range: 90
+    airSeconds:
+    - 4
+    - 7
+    - 11
+    teaStepSeconds: 7

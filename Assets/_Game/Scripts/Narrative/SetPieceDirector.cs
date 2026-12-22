@@ -64,7 +64,10 @@ namespace SignalState.Narrative
             if (_station != null) _station.AirEnded += OnAired;
             foreach (var g in goals) if (g != null) g.SetActive(false);
             if (varroCutter != null) varroCutter.gameObject.SetActive(false);
-            if (_story.CurrentKnot == "prologue") OnSceneStarted("prologue");
+            // A scene that was already open when this district loaded (a loaded save): take up its fog and chase where they stood.
+            if (_story.Waiting)
+                foreach (var kv in new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, string>>(_story.StickyTags)) OnTag(kv.Key, kv.Value);
+            else if (_story.CurrentKnot == "prologue") OnSceneStarted("prologue");
             return true;
         }
 

@@ -20,7 +20,7 @@ namespace SignalState.Editor
 {
     /// <summary>Purpose: Edit Mode generator for the P1 vertical slice. It runs the P0 grey-box build, then adds the story systems, the title screen, the settings menu, the Cinemachine chase camera, the Act I set pieces (lighthouse, cave, buoys, reeds, salvage, reefs, Varro's cutter) and the interior scenes.</summary>
     /// <remarks>Usage: Tools > Signal State > P1 > Build Vertical Slice Scenes. Everything is saved into scenes and assets and is hand-editable afterwards; nothing is built at runtime (AGENTS.md §6).
-    /// Notes: re-running overwrites the generated scenes. Positions are blockout placement for Fisher's Reach, not game rules.</remarks>
+    /// Notes: the menu asks before replacing anything that exists (<see cref="SceneBuildChoice"/>), and Rebuild One Scene regenerates a single scene; a replaced scene loses its hand edits. Positions are blockout placement for Fisher's Reach, not game rules.</remarks>
     public static class VerticalSliceBuilder
     {
         private const string Root = "Assets/_Game";
@@ -36,29 +36,75 @@ namespace SignalState.Editor
         private static readonly Vector3 Bay = new Vector3(-38f, 0f, 38f);
         private static readonly Vector3[] Buoys = { new Vector3(-160f, 0f, 40f), new Vector3(-95f, 0f, 12f) };
         private static readonly Vector3 Reeds = new Vector3(128f, 0f, 42f);
+        /// <summary>Wrecks: which salvage ground each one marks, where it lies from the flotsam, and its heading.</summary>
+        public static readonly int[] WreckAt = { 0, 2, 4 };
+        public static readonly Vector3[] WreckOffset = { new Vector3(8f, 0f, 3f), new Vector3(-7f, 0f, 5f), new Vector3(6f, 0f, -7f) };
+        public static readonly float[] WreckYaw = { 35f, 200f, 110f };
+
+        /// <summary>The Prologue start: metres out from the cave mouth, and the bow's heading (west-south-west, along the shore toward the first buoy).</summary>
+        public const float PrologueStartOut = 12f;
+        public static readonly Vector3 PrologueStartHeading = new Vector3(-0.8f, 0f, -0.6f);
+
+        /// <summary>Every scene the P1 build generates: the grey-box scenes and the interiors.</summary>
+        public static IReadOnlyList<string> SceneNames
+        {
+            get { var all = new List<string>(P0SceneBuilder.SceneNames); all.AddRange(Interiors); return all; }
+        }
 
         [MenuItem("Tools/Signal State/P1/Build Vertical Slice Scenes")]
         public static void BuildAll()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            if (!SceneBuildChoice.Ask(SceneNames, out var build, out bool rebuildPrefabs)) return;
+            Build(build, rebuildPrefabs);
+            EditorSceneManager.OpenScene($"{Scenes}/District_FishersReach.unity");
+            Debug.Log($"[P1] Vertical slice scenes built and saved: {(build.Count == 0 ? "none" : string.Join(", ", build))}.");
+        }
+
+        /// <summary>Purpose: generate the named scenes (grey-box layer, then the vertical-slice layer on top) and leave every other scene untouched.</summary>
+        /// <remarks>Usage: from the menus here, or from a script with <see cref="SceneBuildChoice.Missing"/>. Replaces the open scene; the caller saves first.</remarks>
+        /// <param name="build">Scene names from <see cref="SceneNames"/>.</param>
+        /// <param name="rebuildPrefabs">Overwrite generated prefabs and materials too.</param>
+        public static void Build(HashSet<string> build, bool rebuildPrefabs)
+        {
             StoryCompiler.Compile();
-            P0SceneBuilder.BuildAll();
+            rebuildPrefabs = P0SceneBuilder.Build(build, rebuildPrefabs);
             AudioLinker.LinkAll();
             Directory.CreateDirectory(StoryData);
             AssetDatabase.Refresh();
-            MakeMaterials();
-            BuildPrefabs();
+            if (rebuildPrefabs || !File.Exists(Prefabs + "/DecoyBuoy.prefab") || !File.Exists(Prefabs + "/Salvage.prefab") || !File.Exists(Prefabs + "/Reef.prefab"))
+            {
+                MakeMaterials();
+                BuildPrefabs();
+            }
             var comics = ComicLibrary();
             var cues = CueLibrary();
-            AugmentCore(cues);
-            AugmentUI(comics);
-            AugmentBoot();
-            AugmentDistrict();
-            BuildInteriors();
+            if (build.Contains("Core")) AugmentCore(cues);
+            if (build.Contains("UI")) AugmentUI(comics);
+            if (build.Contains("Boot")) AugmentBoot();
+            if (build.Contains("District_FishersReach")) AugmentDistrict();
+            BuildInteriors(build);
             AddToBuildSettings();
             AssetDatabase.SaveAssets();
-            EditorSceneManager.OpenScene($"{Scenes}/District_FishersReach.unity");
-            Debug.Log("[P1] Vertical slice scenes built and saved.");
+        }
+
+        [MenuItem("Tools/Signal State/Rebuild One Scene/Boot")] private static void RebuildBoot() => RebuildOne("Boot");
+        [MenuItem("Tools/Signal State/Rebuild One Scene/Core")] private static void RebuildCore() => RebuildOne("Core");
+        [MenuItem("Tools/Signal State/Rebuild One Scene/UI")] private static void RebuildUI() => RebuildOne("UI");
+        [MenuItem("Tools/Signal State/Rebuild One Scene/District_FishersReach")] private static void RebuildDistrict() => RebuildOne("District_FishersReach");
+        [MenuItem("Tools/Signal State/Rebuild One Scene/Int_Lighthouse")] private static void RebuildLighthouse() => RebuildOne("Int_Lighthouse");
+        [MenuItem("Tools/Signal State/Rebuild One Scene/Int_InterrogationRoom")] private static void RebuildInterrogation() => RebuildOne("Int_InterrogationRoom");
+        [MenuItem("Tools/Signal State/Rebuild One Scene/Int_Archive")] private static void RebuildArchive() => RebuildOne("Int_Archive");
+        [MenuItem("Tools/Signal State/Rebuild One Scene/Int_Landmarks")] private static void RebuildLandmarks() => RebuildOne("Int_Landmarks");
+
+        /// <summary>Purpose: regenerate one scene and nothing else, after asking; then reopen the scene that was open.</summary>
+        private static void RebuildOne(string scene)
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo() || !SceneBuildChoice.ConfirmOne(scene)) return;
+            string previous = SceneManager.GetActiveScene().path;
+            Build(new HashSet<string> { scene }, false);
+            EditorSceneManager.OpenScene(string.IsNullOrEmpty(previous) ? $"{Scenes}/{scene}.unity" : previous, OpenSceneMode.Single);
+            Debug.Log($"[P1] Rebuilt {scene}.");
         }
 
         // ---------- helpers ----------
@@ -349,8 +395,9 @@ namespace SignalState.Editor
             PointLight(cave, new Vector3(0f, 4f, 0f), new Color(1f, 0.7f, 0.4f), 16f, 2f);
             var prologueStart = new GameObject("PrologueStart").transform;
             prologueStart.SetParent(setRoot, false);
-            prologueStart.position = CaveMouth + outDir * 6f;
-            prologueStart.rotation = Quaternion.LookRotation((Buoys[0] - CaveMouth).normalized);
+            // Clear of the cave rocks, bow to open water: a straight run ahead must not meet the cliff (checked in Play Mode).
+            prologueStart.position = CaveMouth + outDir * PrologueStartOut;
+            prologueStart.rotation = Quaternion.LookRotation(PrologueStartHeading.normalized);
 
             // Two channel buoys lead to the bay ("past the second buoy").
             for (int i = 0; i < Buoys.Length; i++)
@@ -432,6 +479,9 @@ namespace SignalState.Editor
                 var pickup = go.GetComponent<SalvagePickup>();
                 Set(pickup, "id", $"fishers_reach_salvage_{i + 1}");
             }
+            // A wreck marks three of the salvage grounds (GDD §7.6: salvage comes from shipwrecks); the flotsam drifts beside it.
+            for (int i = 0; i < WreckAt.Length; i++)
+                FishersReachArt.Place("Wreck", salvageRoot, salvageAt[WreckAt[i]] + WreckOffset[i], Quaternion.Euler(0f, WreckYaw[i], 0f)).name = $"Wreck_{i + 1}";
             var reefRoot = new GameObject("Reefs").transform;
             reefRoot.SetParent(setRoot, false);
             Vector3[] reefAt = { new Vector3(-140f, 0f, -10f), new Vector3(150f, 0f, 10f), new Vector3(60f, 0f, -150f) };
@@ -472,11 +522,12 @@ namespace SignalState.Editor
 
         private static InteriorSet.Spot Spot(string id, CinemachineCamera cam) => new InteriorSet.Spot { id = id, camera = cam };
 
-        private static void BuildInteriors()
+        private static void BuildInteriors(HashSet<string> build)
         {
             // Each interior sits far from the district so the two never overlap on screen. Art: InteriorArt (modelled, vertex-coloured).
             InteriorArt.Materials(out var kit, out var shellMat, out var glass, out var glow);
             var steelShade = ArtKit.Steel; var warmShade = new Color(0.36f, 0.5f, 0.33f, 0f);
+            if (build.Contains("Int_Lighthouse"))
             {
                 // The round room at the foot of the lighthouse: the station's war room.
                 var s = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -511,6 +562,7 @@ namespace SignalState.Editor
                 room.gameObject.AddComponent<InteriorSet>().Configure(new[] { Spot("lighthouse", cam) });
                 EditorSceneManager.SaveScene(s, $"{Scenes}/Int_Lighthouse.unity");
             }
+            if (build.Contains("Int_InterrogationRoom"))
             {
                 var s = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                 var root = new GameObject("Int_InterrogationRoom").transform;
@@ -543,6 +595,7 @@ namespace SignalState.Editor
                 root.gameObject.AddComponent<InteriorSet>().Configure(new[] { Spot("interrogation", interrogation), Spot("cell", cellCam) });
                 EditorSceneManager.SaveScene(s, $"{Scenes}/Int_InterrogationRoom.unity");
             }
+            if (build.Contains("Int_Archive"))
             {
                 var s = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                 var room = InteriorArt.Shell("Int_Archive", new Vector3(3200f, 0f, 0f), InteriorArt.BoxRoom("Archive", 8f, 3.2f, 6f, InteriorArt.Style.Archive), shellMat);
@@ -564,7 +617,7 @@ namespace SignalState.Editor
                 room.gameObject.AddComponent<InteriorSet>().Configure(new[] { Spot("archive", cam) });
                 EditorSceneManager.SaveScene(s, $"{Scenes}/Int_Archive.unity");
             }
-            LandmarkInteriorScene();
+            if (build.Contains("Int_Landmarks")) LandmarkInteriorScene();
         }
 
         /// <summary>Purpose: build and save Int_Landmarks: the inside of the Gull Haven meeting hall ("hall"), the Kettle Isle windmill ("mill") and the Netmakers' Row net loft ("loft").</summary>

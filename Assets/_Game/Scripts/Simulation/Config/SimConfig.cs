@@ -68,7 +68,7 @@ namespace SignalState.Simulation
             switch (c.difficulty)
             {
                 case Difficulty.Story:
-                    c.broadcast.factDeskBase *= 0.5f; c.broadcast.factDeskPerDay *= 0.5f; c.broadcast.factDeskNoLena *= 0.5f;
+                    c.broadcast.factDeskChanceFactor *= 0.5f;
                     c.election.pollMargin = 0f; c.election.fraudRate = 0f;
                     c.regime.custodyMinDays = 1; c.regime.custodyMaxDays = 1;
                     for (int i = 0; i < c.broadcast.voiceCost.Length; i++) c.broadcast.voiceCost[i] *= 0.5f;
@@ -76,7 +76,7 @@ namespace SignalState.Simulation
                     break;
                 case Difficulty.Hardline:
                 case Difficulty.Ironman:
-                    c.broadcast.factDeskStopAfterDays = -1;
+                    c.broadcast.factDeskColdAfterNights = -1;
                     c.election.pollMargin = 7f; c.election.fraudRate = 0.12f;
                     c.regime.custodyMinDays = 3; c.regime.custodyMaxDays = 7;
                     c.warRoom.startFuel *= 0.75f;

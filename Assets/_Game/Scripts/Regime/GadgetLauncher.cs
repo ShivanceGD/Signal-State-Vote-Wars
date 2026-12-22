@@ -8,19 +8,15 @@ namespace SignalState.Regime
 {
     /// <summary>Purpose: fires the Lantern's deck gadgets: the Decoy Buoy and the Jammer (GDD §7.7). Uses per day come from the campaign.</summary>
     /// <remarks>Usage: on the player boat. Gadget1 / Gadget2 actions fire the unlocked gadgets in mount order. The buoy is a pooled pop-up from a prefab (AGENTS.md §6 rule 10).
-    /// Notes: patrols are found through the scene's <see cref="PatrolAI"/> list cached on enable, never per frame.</remarks>
+    /// Notes: patrols are found through the scene's <see cref="PatrolAI"/> list cached on enable (inactive ones included), never per frame.</remarks>
     public class GadgetLauncher : MonoBehaviour
     {
         [SerializeField] private GameSession session;
         [SerializeField] private InputActionAsset actions;
         [SerializeField] private GameObject decoyBuoyPrefab;
-        [Header("Decoy Buoy (GDD §7.7)")]
-        [SerializeField] private float decoyRadius = 15f;
-        [SerializeField] private float decoySeconds = 5f;
-        [SerializeField] private float decoyLifetime = 20f;
-        [Header("Jammer (GDD §7.7)")]
-        [SerializeField] private float jamRange = 40f;
-        [SerializeField] private float jamSeconds = 3f;
+
+        private GameplayTuning.GadgetTuning T => _tuning ??= (session != null ? session.Tuning : ScriptableObject.CreateInstance<GameplayTuning>()).gadgets;
+        private GameplayTuning.GadgetTuning _tuning;
 
         private InputAction _g1, _g2;
         private PatrolAI[] _patrols = Array.Empty<PatrolAI>();
@@ -32,7 +28,8 @@ namespace SignalState.Regime
 
         private void OnEnable()
         {
-            _patrols = FindObjectsByType<PatrolAI>(FindObjectsSortMode.None);
+            // Inactive ones too: set-piece boats (Varro's cutter in the fog chase) are switched on later.
+            _patrols = FindObjectsByType<PatrolAI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             if (actions == null) return;
             var map = actions.FindActionMap("Lantern", true);
             _g1 = map.FindAction("Gadget1", true);
@@ -88,14 +85,14 @@ namespace SignalState.Regime
                 if (_buoy == null) _buoy = Instantiate(decoyBuoyPrefab);
                 _buoy.transform.SetPositionAndRotation(at, Quaternion.identity);
                 _buoy.SetActive(true);
-                _buoyUntil = Time.time + decoyLifetime;
+                _buoyUntil = Time.time + T.decoyLifetime;
             }
             int drawn = 0;
             foreach (var p in _patrols)
             {
-                if (p == null) continue;
+                if (p == null || !p.isActiveAndEnabled) continue;
                 float d = Vector3.Distance(p.transform.position, at);
-                if (d <= decoyRadius) { p.Distract(at, decoySeconds); drawn++; }
+                if (d <= T.decoyRadius) { p.Distract(at, T.decoySeconds); drawn++; }
             }
             Fired?.Invoke(drawn > 0 ? $"Decoy Buoy dropped: {drawn} patrol(s) turn toward the static." : "Decoy Buoy dropped. Nobody is close enough to hear it.");
         }
@@ -103,15 +100,15 @@ namespace SignalState.Regime
         private void Jam()
         {
             PatrolAI nearest = null;
-            float best = jamRange;
+            float best = T.jamRange;
             foreach (var p in _patrols)
             {
-                if (p == null) continue;
+                if (p == null || !p.isActiveAndEnabled) continue;
                 float d = Vector3.Distance(p.transform.position, transform.position);
                 if (d < best) { best = d; nearest = p; }
             }
             if (nearest == null) { Fired?.Invoke("Jammer: no patrol in range. The charge is spent."); return; }
-            nearest.Jam(jamSeconds);
+            nearest.Jam(T.jamSeconds);
             Fired?.Invoke("Jammer: the nearest patrol's searchlight goes dark.");
         }
     }

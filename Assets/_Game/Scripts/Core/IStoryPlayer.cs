@@ -12,5 +12,7 @@ namespace SignalState.Core
         void RaiseEvent(string name);
         /// <summary>Frame on which the last scene ended (so the key that closed it does not also start something else).</summary>
         int EndedFrame { get; }
+        /// <summary>Write where the story is (scene, line, what it waits for) into the campaign state, before a mid-day save.</summary>
+        void WriteSave();
     }
 }

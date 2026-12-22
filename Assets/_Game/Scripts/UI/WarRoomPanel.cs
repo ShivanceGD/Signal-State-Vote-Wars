@@ -177,19 +177,22 @@ namespace SignalState.UI
             var c = Camp;
             var s = c.State;
             var sb = new StringBuilder();
-            sb.AppendLine("Act I is over. This is where the P0 grey-box slice ends.");
+            sb.AppendLine("Act I is over. This is where this build ends.");
             sb.AppendLine();
-            int seats = 0;
+            // The district the act was played in, taken from the campaign (not fixed to the first district).
+            int district = Mathf.Clamp(CampaignClock.ActDistrict(c.Config, session.Runner.LastPlayableDay), 0, s.districts.Count - 1); // the act that just ended, not the one the calendar has moved on to
+            int seats = 0, total = 0;
             foreach (var con in s.constituencies)
             {
-                if (con.district != 0) continue;
+                if (con.district != district) continue;
+                total++;
                 float share = ElectionSystem.ExpectedShare(s, c.Config, con.id);
                 if (share > 50f) seats++;
                 var inf = s.influencers[con.id];
                 sb.AppendLine($"{con.name,-18} expected Lantern share {share:0}% · avg Support {c.AverageSupport(con.id):+0;-0} · influencer {(inf.won ? (inf.arrested ? "won, arrested" : "won") : "not won")}");
             }
             sb.AppendLine();
-            sb.AppendLine($"Fisher's Reach seats leaning Lantern: {seats} of 4.");
+            sb.AppendLine($"{s.districts[district].name} seats leaning Lantern: {seats} of {total}.");
             sb.AppendLine($"Integrity {s.integrity:0} · Awareness {s.awareness:0} ({c.Stance}) · captures {s.captures} · Fuel {s.resources.fuel:0}");
             sb.AppendLine();
             sb.AppendLine("Playtest questions: was the broadcast and War Room loop fun? Can you explain why a seat moved?");

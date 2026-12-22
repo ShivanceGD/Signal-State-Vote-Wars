@@ -48,6 +48,9 @@
 .talk-prompt { position: absolute; left: 0; right: 0; bottom: 300px; -unity-text-align: middle-center; font-size: 18px; -unity-font-style: bold; color: rgb(240, 180, 70); text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9); }
 .seat-label { position: absolute; font-size: 15px; -unity-font-style: bold; color: rgb(245, 240, 228); background-color: rgba(20, 22, 28, 0.6); padding: 2px 6px; border-radius: 3px; -unity-text-align: middle-center; }
 .seat-sub { font-size: 12px; -unity-font-style: normal; }
+.house-card { position: absolute; width: 300px; padding: 8px 10px; background-color: rgba(236, 228, 210, 0.96); border-color: rgb(25, 24, 28); border-width: 2px; border-radius: 3px; }
+.house-card-title { font-size: 15px; -unity-font-style: bold; color: rgb(25, 24, 28); white-space: normal; margin-bottom: 4px; }
+.house-card-body { font-size: 13px; color: rgb(40, 38, 44); white-space: normal; }
 .floater { position: absolute; font-size: 16px; -unity-font-style: bold; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9); }
 .floater-up { color: rgb(255, 200, 90); }
 .floater-down { color: rgb(235, 90, 80); }

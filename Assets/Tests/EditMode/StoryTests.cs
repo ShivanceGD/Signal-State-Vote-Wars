@@ -118,5 +118,32 @@ namespace SignalState.Tests
             var night12 = ActOneBeats.Pick(StoryTrigger.Night, 12, k => k == "gambit_clues" ? 1 : 0);
             CollectionAssert.AreEqual(new[] { "refit_one" }, night12);
         }
+
+        [Test]
+        public void LaterTalks_OpenTheIslandsLandmarkRoom_AndCloseItAgain()
+        {
+            var rooms = new Dictionary<string, string> { { "Gull Haven", "hall" }, { "Netmakers' Row", "loft" }, { "Kettle Isle", "mill" }, { "Lighthouse Point", "none" } };
+            foreach (var kv in rooms)
+            {
+                var s = Load();
+                s.variablesState["current_influencer"] = kv.Key;
+                s.ChoosePathString("talk_influencer");
+                var sceneTags = new List<string>();
+                int guard = 0;
+                while (guard++ < 200)
+                {
+                    while (s.canContinue)
+                    {
+                        s.Continue();
+                        foreach (var t in s.currentTags) if (t.StartsWith("scene:")) sceneTags.Add(t.Substring(6).Trim());
+                    }
+                    if (s.currentChoices.Count == 0) break;
+                    s.ChooseChoiceIndex(s.currentChoices.Count - 1); // "Leave."
+                }
+                Assert.AreEqual(2, sceneTags.Count, kv.Key);
+                Assert.AreEqual(kv.Value, sceneTags[0], kv.Key);
+                Assert.AreEqual("none", sceneTags[1], kv.Key + ": the talk must end back outside");
+            }
+        }
     }
 }

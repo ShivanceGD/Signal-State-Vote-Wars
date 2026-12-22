@@ -47,6 +47,14 @@ namespace SignalState.Simulation
         public BoatState boat = new BoatState();
         /// <summary>Ink story state (JSON), saved with the campaign.</summary>
         public string storyState = "";
+        /// <summary>The story scene (Ink knot) that was open when the game was saved, or "" when none was.</summary>
+        public string storyKnot = "";
+        /// <summary>The event that scene was waiting for (a sailing objective), or "" if it was showing dialogue.</summary>
+        public string storyWaitFor = "";
+        /// <summary>Scenes queued behind the open one at the save.</summary>
+        public List<string> storyQueue = new List<string>();
+        /// <summary>Presentation tags still in force in the open scene ("key:value": fog, sail, scene, duel), replayed on load.</summary>
+        public List<string> storyTags = new List<string>();
         /// <summary>HUD objective line set by the story.</summary>
         public string objective = "";
         /// <summary>Extra War Room actions tonight (e.g. a note smuggled out of custody, GDD §10.6).</summary>

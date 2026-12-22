@@ -15,11 +15,7 @@ namespace SignalState.Broadcast
         [SerializeField] private GameSession session;
         [SerializeField] private HouseRegistry registry;
         [SerializeField] private DistrictInfo district;
-        [Tooltip("Broadcast range in metres (grey-box value).")]
-        [SerializeField] private float range = 90f;
         [SerializeField] private ParticleSystem waveRings;
-        [Tooltip("Real seconds on air for Short / Standard / Long (pacing, not a GDD rule).")]
-        [SerializeField] private float[] airSeconds = { 4f, 7f, 11f };
         [Header("Range ring")]
         [SerializeField] private LineRenderer rangeRing;
         [SerializeField] private Color ringColour = new Color(1f, 0.72f, 0.3f, 1f);
@@ -49,6 +45,7 @@ namespace SignalState.Broadcast
             {
                 var runner = session != null ? session.Runner : null;
                 bool relay = runner != null && district != null && runner.Campaign.State.districts[district.DistrictIndex].relays > 0;
+                float range = session != null ? session.Tuning.air.range : 0f;
                 float r = relay ? range * 1.5f : range;
                 // Transmitter module: +range per level (GDD §7.6).
                 return runner != null ? r * runner.Campaign.RangeMultiplier : r;
@@ -109,6 +106,7 @@ namespace SignalState.Broadcast
             CurrentPlan = plan;
             OnAir = true;
             _airTimer = 0f;
+            var airSeconds = session.Tuning.air.airSeconds;
             _airDuration = airSeconds[Mathf.Clamp((int)plan.length, 0, airSeconds.Length - 1)];
             if (waveRings != null) { var main = waveRings.main; main.loop = true; waveRings.Play(); }
             AirStarted?.Invoke(plan);

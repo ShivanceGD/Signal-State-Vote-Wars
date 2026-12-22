@@ -88,5 +88,28 @@ namespace SignalState.Tests
             var r = BalanceBot.Run(new BalancedStrategy(), 77, new BotOptions { daysLostToGambits = 15 });
             Assert.GreaterOrEqual(r.seats, 11, "GDD §10.4: stays winnable after losing 15 days");
         }
+
+        [Test]
+        public void ConfigAssets_MatchTheCodeDefaults()
+        {
+            // The game reads the assets; tests and the balance bot read the code. They must describe the same rules.
+            foreach (Difficulty d in System.Enum.GetValues(typeof(Difficulty)))
+            {
+                var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<SignalState.Core.SimConfigAsset>($"Assets/_Game/Data/Config/SimConfig_{d}.asset");
+                Assert.IsNotNull(asset, $"SimConfig_{d}.asset is missing (Tools > Signal State > Create Sim Config Assets)");
+                Assert.AreEqual(UnityEngine.JsonUtility.ToJson(SimConfig.CreateDefault(d), true), UnityEngine.JsonUtility.ToJson(asset.Config, true),
+                    $"SimConfig_{d}.asset differs from SimConfig.CreateDefault (Tools > Signal State > Reset Sim Config Assets to GDD Defaults, or update the code)");
+            }
+        }
+
+        [Test]
+        public void TuningAsset_MatchesTheCodeDefaults()
+        {
+            var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<SignalState.Core.GameplayTuning>("Assets/_Game/Data/Config/GameplayTuning.asset");
+            Assert.IsNotNull(asset, "GameplayTuning.asset is missing");
+            var defaults = UnityEngine.ScriptableObject.CreateInstance<SignalState.Core.GameplayTuning>();
+            Assert.AreEqual(UnityEngine.JsonUtility.ToJson(defaults, true), UnityEngine.JsonUtility.ToJson(asset, true), "GameplayTuning.asset differs from the defaults in GameplayTuning.cs");
+            UnityEngine.Object.DestroyImmediate(defaults);
+        }
     }
 }

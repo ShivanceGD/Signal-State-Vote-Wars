@@ -16,11 +16,16 @@
             </ui:VisualElement>
             <ui:Label name="hud-objective" text="" class="hud-objective" />
             <ui:Label name="hud-boat" text="Drift · sail down" class="hud-value" />
-            <ui:Label name="hud-hint" text="Hold W ahead · hold S brake/reverse · A/D steer · R/F speed · Space sail · B radio desk · Q repeat last broadcast · E talk · N end the day · Tab opinion lens · F1 debug" class="hud-hint" />
+            <ui:Label name="hud-hint" text="Hold W ahead · hold S brake/reverse · A/D steer · R/F speed · Space sail · B radio desk · Q repeat last broadcast · E talk · N end the day · Tab opinion lens · point at a house to inspect it · F1 debug" class="hud-hint" />
             <ui:Label name="hud-message" text="" class="hud-message" />
         </ui:VisualElement>
 
         <ui:VisualElement name="world-layer" class="world-layer" picking-mode="Ignore" />
+
+        <ui:VisualElement name="house-card" class="house-card hidden" picking-mode="Ignore">
+            <ui:Label name="house-card-title" text="" class="house-card-title" picking-mode="Ignore" />
+            <ui:Label name="house-card-body" text="" class="house-card-body" picking-mode="Ignore" />
+        </ui:VisualElement>
 
         <ui:VisualElement name="comic" class="comic hidden" picking-mode="Ignore">
             <ui:VisualElement name="comic-frame" class="comic-frame" picking-mode="Ignore">
@@ -60,6 +65,7 @@
                     <ui:Toggle name="set-dyslexia" label="Dyslexia-friendly font" />
                     <ui:Toggle name="set-contrast" label="High-contrast UI" />
                     <ui:Label text="Visuals" class="set-section" />
+                    <ui:DropdownField name="set-quality" label="Graphics quality" />
                     <ui:DropdownField name="set-colourblind" label="Colour-blind palette" />
                     <ui:Slider name="set-outline" label="Ink outline width" low-value="0" high-value="2" show-input-field="true" />
                     <ui:Toggle name="set-motion" label="Reduced motion" />

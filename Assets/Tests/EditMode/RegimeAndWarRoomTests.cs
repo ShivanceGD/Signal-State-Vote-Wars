@@ -27,29 +27,140 @@ namespace SignalState.Tests
         }
 
         [Test]
-        public void FactDesk_ChanceGrowsWithAge_AndHalvesForRumours()
+        public void FactDesk_Chances_ByKindLenaAndDifficulty()
         {
             var camp = SimTestUtil.NewCampaign();
             var s = camp.State;
-            s.day = 3;
             var fab = new AiredClaim { kind = EvidenceKind.Fabrication, dayAired = 1 };
-            var rum = new AiredClaim { kind = EvidenceKind.Rumour, dayAired = 1 };
-            Assert.AreEqual(0.20f + 0.10f + 0.15f, FactDesk.ExposureChance(s, camp.Config, fab), 0.0001f);
-            Assert.AreEqual(0.225f, FactDesk.ExposureChance(s, camp.Config, rum), 0.0001f);
-            s.day = 30;
-            Assert.AreEqual(0f, FactDesk.ExposureChance(s, camp.Config, fab), "Campaign stops checking after 14 days");
+            var falseRumour = new AiredClaim { kind = EvidenceKind.Rumour, dayAired = 1 };
+            var trueRumour = new AiredClaim { kind = EvidenceKind.Rumour, dayAired = 1, isTrue = true };
+            Assert.AreEqual(0.60f, FactDesk.ExposureChance(s, camp.Config, fab), 0.0001f);
+            Assert.AreEqual(0.40f, FactDesk.ExposureChance(s, camp.Config, falseRumour), 0.0001f);
+            Assert.AreEqual(0f, FactDesk.ExposureChance(s, camp.Config, trueRumour), "a true Rumour cannot be exposed");
+            s.lenaInCrew = true;
+            Assert.AreEqual(0.45f, FactDesk.ExposureChance(s, camp.Config, fab), 0.0001f);
+            var story = SimTestUtil.NewCampaign(7, Difficulty.Story);
+            Assert.AreEqual(0.30f, FactDesk.ExposureChance(story.State, story.Config, fab), 0.0001f);
+            story.State.lenaInCrew = true; falseRumour.lenaRecorded = true;
+            Assert.AreEqual(0.10f, FactDesk.ExposureChance(story.State, story.Config, falseRumour), 0.0001f, "never below the floor");
         }
 
         [Test]
-        public void Exposure_ReversesAtOneHundredFiftyPercent()
+        public void FactDesk_IsShutBeforeItsOpeningNight()
         {
             var camp = SimTestUtil.NewCampaign();
             var s = camp.State;
-            s.households[0].support = 20;
+            s.claims.Add(new AiredClaim { id = 0, kind = EvidenceKind.Fabrication, dayAired = 1, households = new[] { 0 }, supportGiven = new[] { 5f } });
+            camp.Config.broadcast.factDeskFabricationChance = 1f;
+            s.day = 13;
+            Assert.AreEqual(0, FactDesk.RunChecks(s, camp.Config, new SimRandom(1)));
+            Assert.IsTrue(FactDesk.InFile(s.claims[0]), "claims aired in Act I wait in the file");
+            s.day = 14;
+            Assert.AreEqual(1, FactDesk.RunChecks(s, camp.Config, new SimRandom(1)));
+        }
+
+        [Test]
+        public void FactDesk_ChecksOneClaimANight_TheMostHeardFirst()
+        {
+            var camp = SimTestUtil.NewCampaign();
+            var s = camp.State;
+            s.day = 20;
+            camp.Config.broadcast.factDeskFabricationChance = 1f;
+            s.claims.Add(new AiredClaim { id = 0, kind = EvidenceKind.Fabrication, dayAired = 19, households = new[] { 0 }, supportGiven = new[] { 5f } });
+            s.claims.Add(new AiredClaim { id = 1, kind = EvidenceKind.Fabrication, dayAired = 19, households = new[] { 1, 2, 3 }, supportGiven = new[] { 5f, 5f, 5f } });
+            s.claims.Add(new AiredClaim { id = 2, kind = EvidenceKind.Fabrication, dayAired = 19, households = new[] { 4 }, supportGiven = new[] { 5f } });
+            Assert.AreEqual(1, FactDesk.RunChecks(s, camp.Config, new SimRandom(1)));
+            Assert.IsTrue(s.claims[1].exposed);
+            Assert.IsFalse(s.claims[0].exposed || s.claims[2].exposed);
+            Assert.AreEqual(2, FactDesk.RunChecks(s, camp.Config, new SimRandom(1), 2), "pressing the Fact Desk adds checks");
+        }
+
+        [Test]
+        public void FactDesk_ASurvivorGoesCold_AndSoDoesAClaimNobodyReached()
+        {
+            var camp = SimTestUtil.NewCampaign();
+            var s = camp.State;
+            s.day = 20;
+            camp.Config.broadcast.factDeskMinChance = 0f;
+            camp.Config.broadcast.factDeskFabricationChance = 0f;
+            s.claims.Add(new AiredClaim { id = 0, kind = EvidenceKind.Fabrication, dayAired = 20, households = new[] { 0, 1 }, supportGiven = new[] { 5f, 5f } });
+            s.claims.Add(new AiredClaim { id = 1, kind = EvidenceKind.Fabrication, dayAired = 20, households = new[] { 2 }, supportGiven = new[] { 5f } });
+            camp.Config.broadcast.factDeskChecksPerNight = 1;
+            FactDesk.RunChecks(s, camp.Config, new SimRandom(1));
+            Assert.IsTrue(s.claims[0].cold, "it survived its one roll");
+            Assert.IsFalse(s.claims[1].cold);
+            camp.Config.broadcast.factDeskChecksPerNight = 0;
+            s.day = 28; FactDesk.RunChecks(s, camp.Config, new SimRandom(1));
+            Assert.IsFalse(s.claims[1].cold);
+            s.day = 29; FactDesk.RunChecks(s, camp.Config, new SimRandom(1));
+            Assert.IsTrue(s.claims[1].cold, "ten nights in the file without a check");
+        }
+
+        [Test]
+        public void Exposure_TakesBackTheSupport_AndCostsTrustAndIntegrity()
+        {
+            var camp = SimTestUtil.NewCampaign();
+            var s = camp.State;
+            s.households[0].support = 20; s.households[0].trust = 50;
             var claim = new AiredClaim { kind = EvidenceKind.Fabrication, households = new[] { 0 }, supportGiven = new[] { 10f } };
             FactDesk.Expose(s, camp.Config, claim);
-            Assert.AreEqual(5f, s.households[0].support, 0.01f);
+            Assert.AreEqual(10f, s.households[0].support, 0.01f);
+            Assert.AreEqual(40f, s.households[0].trust, 0.01f);
             Assert.AreEqual(60f, s.integrity, 0.01f);
+        }
+
+        [Test]
+        public void Awareness_FromABroadcast_IsTheHeatOverTwentyFive()
+        {
+            var camp = Campaign.New(SimTestUtil.GddConfig(), 7);
+            var s = camp.State;
+            var reach = ReachModel.ForConstituency(s, 0);
+            camp.Broadcast(new BroadcastPlan { length = BroadcastLength.Short }, reach, 0);
+            Assert.AreEqual(0f, s.awareness, 0.001f, "a Short broadcast into a cool area adds nothing");
+            s.districts[0].heat = 60f; s.voice = 100f;
+            camp.Broadcast(new BroadcastPlan { length = BroadcastLength.Long }, reach, 0);
+            Assert.AreEqual(100f, s.districts[0].heat, 0.001f, "Heat stops at its maximum");
+            Assert.AreEqual(4f + 5f, s.awareness, 0.001f, "Heat 100 adds 4, and the Lockdown adds 5");
+        }
+
+        [Test]
+        public void Awareness_FallsEachNight_TwiceAsFastAfterAQuietDay()
+        {
+            var camp = SimTestUtil.NewCampaign();
+            var s = camp.State;
+            s.awareness = 60f;
+            RegimeAI.NightlyDecay(s, camp.Config, false);
+            Assert.AreEqual(54f, s.awareness, 0.001f);
+            s.awareness = 60f;
+            RegimeAI.NightlyDecay(s, camp.Config, true);
+            Assert.AreEqual(48f, s.awareness, 0.001f);
+            s.awareness = 10f;
+            RegimeAI.NightlyDecay(s, camp.Config, false);
+            Assert.AreEqual(8f, s.awareness, 0.001f, "at least the floor");
+        }
+
+        [Test]
+        public void LieLow_DropsToTheStanceBelow()
+        {
+            var camp = SimTestUtil.NewCampaign();
+            var s = camp.State;
+            foreach (var pair in new[] { new[] { 62f, 49f }, new[] { 40f, 24f }, new[] { 26f, 18f }, new[] { 20f, 12f } })
+            {
+                s.awareness = pair[0];
+                RegimeAI.LieLow(s, camp.Config);
+                Assert.AreEqual(pair[1], s.awareness, 0.001f, "from " + pair[0]);
+            }
+        }
+
+        [Test]
+        public void Heat_CoolsInRealTime_FasterOnceWrenHasLeft()
+        {
+            var camp = SimTestUtil.NewCampaign();
+            var s = camp.State;
+            s.districts[0].heat = 50f; s.districts[1].heat = 50f;
+            camp.CoolHeat(60f, 0);
+            Assert.AreEqual(42f, s.districts[0].heat, 0.001f);
+            Assert.AreEqual(34f, s.districts[1].heat, 0.001f);
         }
 
         [Test]

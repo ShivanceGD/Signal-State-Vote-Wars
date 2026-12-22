@@ -14,7 +14,8 @@ namespace SignalState.Tests
             var c = SimConfig.CreateDefault();
             c.opinion.persuasionHeadroomExponent = 0f;
             c.opinion.stateRadioPull = 0f;
-            c.regime.nightlyAwarenessDecay = 0f;
+            c.regime.nightlyAwarenessDecayShare = 0f;
+            c.regime.nightlyAwarenessDecayMin = 0f;
             return c;
         }
 

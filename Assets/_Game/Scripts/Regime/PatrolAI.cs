@@ -16,19 +16,10 @@ namespace SignalState.Regime
         [SerializeField] private MonoBehaviour targetBehaviour;
         [SerializeField] private HouseRegistry houses;
         [SerializeField] private Transform searchlight;
-        [Header("Senses (GDD §7.3)")]
-        [SerializeField] private float coneDegrees = 60f;
-        [SerializeField] private float dayRange = 18f;
-        [SerializeField] private float nightRange = 24f;
-        [SerializeField] private float duskHour = 19f;
         [SerializeField] private LayerMask sightBlockers = ~0;
-        [Header("Behaviour")]
-        [SerializeField] private float patrolSpeed = 4f;
-        [SerializeField] private float chaseSpeed = 8.5f;
-        [SerializeField] private float suspicionSeconds = 1.2f;
-        [SerializeField] private float loseAfterSeconds = 4f;
-        [SerializeField] private float seizeDistance = 2.5f;
-        [SerializeField] private float seizeSeconds = 2f;
+
+        private GameplayTuning.PatrolTuning T => _tuning ??= (session != null ? session.Tuning : ScriptableObject.CreateInstance<GameplayTuning>()).patrol;
+        private GameplayTuning.PatrolTuning _tuning;
 
         private NavMeshAgent _agent;
         private Collider _ownHull, _targetHull;
@@ -73,7 +64,7 @@ namespace SignalState.Regime
             _lastKnown = position;
             State = PatrolState.Lost;
             _lostTimer = searchSeconds;
-            if (_agent.isOnNavMesh) { _agent.speed = chaseSpeed * 0.8f; _agent.SetDestination(position); }
+            if (_agent.isOnNavMesh) { _agent.speed = T.chaseSpeed * 0.8f; _agent.SetDestination(position); }
         }
 
         /// <summary>True while a Jammer has this patrol's searchlight and radio dark (GDD §7.7).</summary>
@@ -99,11 +90,13 @@ namespace SignalState.Regime
             get
             {
                 var runner = session != null ? session.Runner : null;
-                bool night = runner != null && runner.DisplayHour >= duskHour;
-                float range = (night ? nightRange : dayRange) * (_target != null ? _target.Visibility : 1f);
+                bool night = runner != null && runner.DisplayHour >= T.duskHour;
+                float range = (night ? T.nightRange : T.dayRange) * (_target != null ? _target.Visibility : 1f);
                 if (runner != null && night) range *= runner.Campaign.NightVisibilityMultiplier;
-                // Wanted after an escape: patrols look harder (proposed ×1.25, GDD §10.6).
-                if (runner != null && runner.Campaign.State.wantedDays > 0) range *= 1.25f;
+                // Wanted after an escape: patrols look harder (proposed, GDD §10.6).
+                if (runner != null && runner.Campaign.State.wantedDays > 0) range *= T.wantedSightFactor;
+                // Fog cuts everyone's sight (GDD §7.2).
+                if (runner != null && runner.FogOverride >= 0f) range *= T.fogSightFactor;
                 return range;
             }
         }
@@ -115,7 +108,7 @@ namespace SignalState.Regime
             to.y = 0f;
             float dist = to.magnitude;
             if (dist > SightRange) return false;
-            if (Vector3.Angle(transform.forward, to) > coneDegrees * 0.5f && dist > seizeDistance * 2f) return false;
+            if (Vector3.Angle(transform.forward, to) > T.coneDegrees * 0.5f && dist > T.seizeDistance * 2f) return false;
             Vector3 eye = transform.position + Vector3.up * 2f;
             Vector3 aim = _target.Position + Vector3.up * 1f;
             if (Physics.Linecast(eye, aim, out var hit, sightBlockers, QueryTriggerInteraction.Ignore))
@@ -128,7 +121,8 @@ namespace SignalState.Regime
         private void Update()
         {
             var runner = session != null ? session.Runner : null;
-            bool frozen = runner == null || runner.Paused || runner.IsNight || runner.SliceFinished;
+            // On a custody day the Lantern is impounded and Wren is in the cell: the sea game stands still (GDD §10.6).
+            bool frozen = runner == null || runner.Paused || runner.IsNight || runner.SliceFinished || runner.CustodyDay;
             if (_agent.isOnNavMesh) _agent.isStopped = frozen;
             if (frozen) return;
 
@@ -142,7 +136,7 @@ namespace SignalState.Regime
             switch (State)
             {
                 case PatrolState.Patrol:
-                    _agent.speed = patrolSpeed;
+                    _agent.speed = T.patrolSpeed;
                     if (waypoints != null && waypoints.Length > 0 && _agent.isOnNavMesh && !_agent.pathPending && _agent.remainingDistance < 2f)
                     {
                         _waypoint = (_waypoint + 1) % waypoints.Length;
@@ -152,16 +146,16 @@ namespace SignalState.Regime
                     _suspicion = Mathf.Max(0f, _suspicion - dt * 0.3f);
                     break;
                 case PatrolState.Suspicious:
-                    _agent.speed = patrolSpeed * 0.5f;
+                    _agent.speed = T.patrolSpeed * 0.5f;
                     if (_agent.isOnNavMesh) _agent.SetDestination(_lastKnown);
-                    _suspicion += dt / suspicionSeconds * (see ? 1f : hear ? 0.4f : -0.5f);
+                    _suspicion += dt / T.suspicionSeconds * (see ? 1f : hear ? 0.4f : -0.5f);
                     if (_suspicion >= 1f) { _suspicion = 1f; State = PatrolState.Chase; }
                     else if (_suspicion <= 0f) { _suspicion = 0f; State = PatrolState.Patrol; }
                     break;
                 case PatrolState.Chase:
-                    _agent.speed = chaseSpeed;
+                    _agent.speed = T.chaseSpeed;
                     if (_agent.isOnNavMesh) _agent.SetDestination(_lastKnown);
-                    if (_sinceSeen > loseAfterSeconds && !hear) { State = PatrolState.Lost; _lostTimer = 6f; }
+                    if (_sinceSeen > T.loseAfterSeconds && !hear) { State = PatrolState.Lost; _lostTimer = 6f; }
                     break;
                 case PatrolState.Lost:
                     // Search only once at the last known position; travelling there doesn't use up the search time.
@@ -171,9 +165,9 @@ namespace SignalState.Regime
                     break;
             }
 
-            // Seize meter: a patrol within 2.5 m for 2 s takes Wren into custody (GDD §7.3).
-            bool close = _target != null && State != PatrolState.Patrol && HullDistance() < seizeDistance;
-            _seize = Mathf.Clamp01(_seize + (close ? dt / seizeSeconds : -dt / seizeSeconds));
+            // Seize meter: a patrol that stays alongside long enough takes Wren into custody (GDD §7.3).
+            bool close = _target != null && State != PatrolState.Patrol && HullDistance() < T.seizeDistance;
+            _seize = Mathf.Clamp01(_seize + (close ? dt / T.seizeSeconds : -dt / T.seizeSeconds));
             if (_seize >= 1f)
             {
                 _seize = 0f; _suspicion = 0f; State = PatrolState.Patrol;
@@ -187,7 +181,7 @@ namespace SignalState.Regime
         {
             if (searchlight == null) return;
             Quaternion want = State == PatrolState.Patrol
-                ? transform.rotation * Quaternion.Euler(10f, Mathf.Sin(Time.time * 0.8f) * coneDegrees * 0.5f, 0f)
+                ? transform.rotation * Quaternion.Euler(10f, Mathf.Sin(Time.time * 0.8f) * T.coneDegrees * 0.5f, 0f)
                 : Quaternion.LookRotation((_lastKnown - searchlight.position).normalized);
             searchlight.rotation = Quaternion.Slerp(searchlight.rotation, want, dt * 3f);
 
@@ -199,16 +193,16 @@ namespace SignalState.Regime
             {
                 if (house == null) continue;
                 Vector3 to = house.transform.position - searchlight.position;
-                if (to.sqrMagnitude < range * range && Vector3.Angle(searchlight.forward, to) < coneDegrees * 0.25f) house.DrainColour();
+                if (to.sqrMagnitude < range * range && Vector3.Angle(searchlight.forward, to) < T.coneDegrees * 0.25f) house.DrainColour();
             }
         }
 
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(transform.position, dayRange);
+            Gizmos.DrawWireSphere(transform.position, T.dayRange);
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, seizeDistance);
+            Gizmos.DrawWireSphere(transform.position, T.seizeDistance);
         }
     }
 }
