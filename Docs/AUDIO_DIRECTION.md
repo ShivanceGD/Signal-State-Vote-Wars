@@ -1,8 +1,8 @@
 # SIGNAL STATE — Audio Direction
 
-**Version 0.1 (Phase P0) · 2026-12-17**
+**Version 0.2 · 2026-12-21 · aligned with GDD v2.0**
 
-> - **What this is:** the sound direction for the whole game: pillars, music, the radio chain, voice-over, ambience, stealth audio, UI sounds, the mix, accessibility, and the temporary-voice rules.
+> - **What this is:** the sound direction for the whole game: pillars, music, the radio chain, voice-over, ambience, stealth audio, UI sounds, the mix, accessibility, and the AI voice plan. All final voices are AI-designed voices and the music is AI-made; both ship (decisions 2026-12-18).
 > - **Sources:** [GDD](SIGNAL_STATE_GDD.md) §6 (broadcasting, Voice), §7.1–7.4 (boat, sea, threats), §15 (accessibility), §17.5 (audio); [Art Bible](SIGNAL_STATE_ART_BIBLE.md) §1–2 (mood).
 > - **Numbers:** gameplay numbers (Voice thresholds, Heat, masking times, ranges) live in the **GDD only**. This document points to the section; it never copies the number. Mix and loudness targets in §9 are audio specs and live here.
 > - **Status:** direction, not final. Anything marked **Decision needed** goes to `Docs/ai/DECISIONS.md` once the user agrees.
@@ -21,7 +21,7 @@
 9. [Mixing and loudness (PC)](#9-mixing-and-loudness-pc)
 10. [Accessibility](#10-accessibility)
 11. [Microphone Mode and privacy](#11-microphone-mode-and-privacy)
-12. [Temporary voice plan (development only)](#12-temporary-voice-plan-development-only)
+12. [AI voice plan (shipping)](#12-ai-voice-plan-shipping)
 13. [Technical plan](#13-technical-plan)
 14. [Audio by phase](#14-audio-by-phase)
 
@@ -74,8 +74,10 @@ The Art Bible draws the Isles as a clear-line comic in which **colour is a vote*
 | **Election Day** | Echo | All districts | Every district palette, layered by how each district leans. The theme in full. |
 | **Count Night** | Echo | All | One sustained chord per declared seat; the chord's colour (major, minor, unresolved) follows who won it. The final cue depends on the headline ending (GDD §13). |
 
-**Rules for the composer**
-- Write cues as **stems** (rhythm, harmony, melody, folk layer, on-air layer) at a fixed tempo and key per cue, with clean loop points and 1-bar transitions.
+**Rules for the music** (the score is AI-made and ships: decision 2026-12-18; prompts in `Tools/audio/audio_jobs.json`)
+- Each cue needs its adaptive layers (GDD §17.5) at one fixed tempo and key, with clean loop points, so layers can change on the bar. Where the generator cannot make matching stems (rhythm, harmony, melody, folk layer, on-air layer), make one matched track per state and crossfade on the bar.
+- The user listens to every cue before it is accepted; weak cues are generated again with a clearer prompt.
+- Prompts never name a real artist, band or song, and never ask for "in the style of" a named work.
 - **No real anthems, real party songs or recognisable folk tunes** from a real country (fictional-world rule). Original melodies only.
 - Instruments may be any real instruments; the **tunes and words** must be original.
 - The theme song's lyrics follow the Bible Part 10 writing rules and use they/them for Wren if Wren is mentioned.
@@ -115,71 +117,79 @@ Each radio in the world reproduces the transmitted signal with:
 - **Voice budget:** only the nearest radios play the full chain; distant ones fall back to a cheap filtered copy or are culled. Set the limit in the audio settings asset (§13).
 - **Frequency hopping** (GDD §6.5): the tuning mini-game is heard as a real dial sweep through static and other stations. In automatic mode the sweep plays without input.
 
-### 4.5 Hale's nightly addresses
-- Played on state radio every night (GDD §17.5), through the same chain but with a **cleaner, more expensive** transmitter: full bass, a big hall reverb. The regime sounds rich; the Lantern sounds homemade.
-- The voice is **the Anthem**, the actor who speaks for Hale (see the Bible's character list). The real Hale is a **whisper**, never processed for broadcast.
+### 4.5 Hale's addresses
+- Played on state radio at dawn after the nights when something changed, not every night; the count and the rule are in GDD §17.5. Each address is built after the regime turn, so it can report that night's events. They go through the same chain but with a **cleaner, more expensive** transmitter: full bass, a big hall reverb. The regime sounds rich; the Lantern sounds homemade.
+- The voice is **the Anthem**: in the story, the actor who speaks for Hale (see the Bible's character list). The fixed parts of each address are voiced; parts filled in at run time follow §12 rule 6. The real Hale is a **whisper**, never processed for broadcast.
 
 ---
 
 ## 5. Voice-over
 
 ### 5.1 Scope (GDD §17.5)
-- About 20 voiced characters and about 12,000 lines (the GDD is the source; update this table if it changes).
-- **AI-designed voices ship** (decision 2026-12-18, §12). Each character has one voice designed from a written description; no cloning or imitation of any real person.
-- English voice; other languages are subtitles only (GDD §2).
+- The number of voiced characters and lines is set in GDD §17.5 and §20.
+- **All final voices are AI-designed voices and they ship** (decision 2026-12-18, §12). Each character has one voice designed from a written description. No cloning or imitation of any real person.
+- **Every scripted line is voiced.** Narration and text built at run time are not voiced; they are shown as text (GDD §2).
+- English voice. Which other languages ship as text is decided at Alpha (GDD §2).
 
 ### 5.2 Wren's three takes
 Wren's Voice is a physical resource (GDD §6.2). The player must *hear* it.
-| Take | When it plays | Performance direction |
+| Take | When it plays | Delivery direction |
 |---|---|---|
-| **Healthy** | Voice above the hoarse threshold (GDD §6.2) | Warm, quick, confident; a natural "radio voice" on air and a looser voice off air |
+| **Normal** | Voice above the hoarse threshold (GDD §6.2) | Warm, quick, confident; a natural "radio voice" on air and a looser voice off air |
 | **Hoarse** | Voice below the hoarse threshold | Rough, breathy, shorter phrases, a swallow before long lines. Same words, same intent: Wren is tired, not defeated |
 | **Shaken** | The day after an interrogation, unless the recovery scene was played (GDD §6.2) | Quieter, clipped, a fraction slower to answer; recovers mid-line when Wren finds their footing |
 
-**Which lines get which takes** (planning estimate; confirm against the script in P1):
-| Line group | Healthy | Hoarse | Shaken |
+**Which lines get which takes** (planning estimate; confirm against the locked Act I script in R3):
+| Line group | Normal | Hoarse | Shaken |
 |---|---|---|---|
 | Broadcast lines (Composer output, rallies) | ✔ | ✔ | ✔ |
 | Main-story dialogue | ✔ | ✔ | Only scenes that can fall on a "shaken" day |
 | Barks (sailing, stealth, reactions) | ✔ | ✔ | ✔ (short) |
-| Cutscenes with a fixed state | One take, performed for that state | — | — |
+| Cutscenes with a fixed state | One take, generated for that state | none | none |
 
-**File naming:** `VO_<Character>_<Act>_<LineID>_<State>`, State = `N` (healthy), `H` (hoarse), `S` (shaken). If a take is missing, the game falls back `S → N` and `H → N` and logs a warning in development builds.
+**How the takes are made:** all three come from **Wren's one designed voice**. Hoarse and shaken are generated as separate takes with a delivery note (§12 rule 5). They are not a second voice.
 
-**Actor safety:** hoarseness is **performed, never real.** Record hoarse and shaken takes in short blocks at the end of a session, with breaks and water. Never ask an actor to damage their voice to sound tired. The voice director stops the session if the actor reports strain.
+**File naming:** `VO_<Character>_<key>` under `Assets/_Game/Audio/VO/<Character>/` (§12 rule 1). **Proposed, not built yet:** Wren's state takes add a suffix, `_H` (hoarse) and `_S` (shaken); the normal take has none. If a take is missing, the game falls back `S → normal` and `H → normal` and logs a warning in development builds.
 
 ### 5.3 Voice design notes
-These briefs now guide the AI voice designs (`Tools/audio/voice_designs.json`); they still apply if any role is later recorded by an actor.
+These briefs guide the AI voice designs (`Tools/audio/voice_designs.json`). One designed voice per character.
 General:
-- Cast for **voice and acting first**. Radio-drama and stage experience is a plus: the game is about speaking to an audience.
-- **Accents:** the Halvern Isles are fictional. Build an **invented accent family** with a dialect coach: one shared island base, small district colourings (Fisher's Reach softer, Foundry Bay clipped, Capital Harbour polished). Do not map villains or heroes onto a recognisable real-world regional accent.
-- **No AI voice cloning** of any actor, for any reason, without a separate written consent and payment. Any voice agreement must say this explicitly.
+- Design for **acting first**. The game is about speaking to an audience, so each voice must carry a long line without sounding flat.
+- **Accents:** the Halvern Isles are fictional. Use an **invented accent family**: one shared island base, small district colourings (Fisher's Reach softer, Foundry Bay clipped, Capital Harbour polished). Do not map villains or heroes onto a recognisable real-world regional accent.
+- **No cloning.** A voice is designed from a written description only. Never clone or imitate a real person, actor or public figure, and never use "sounds like" prompts (§12 rule 2).
 
-| Character | Notes for the casting call |
+| Character | Notes for the voice design |
 |---|---|
-| **Wren** (they/them) | The lead. Mid-range, warm, witty, able to carry a long broadcast monologue and to sound hopeful, angry and frightened. **Open to performers of any gender**; non-binary performers are encouraged to audition. The casting call describes the character, not a gender. The voice must also work hoarse and shaken (§5.2). |
+| **Wren** (they/them) | The lead. Mid-range, warm, witty, able to carry a long broadcast monologue and to sound hopeful, angry and frightened. The design describes the character, not a gender. The voice must also work hoarse and shaken (§5.2). |
 | **Old Amos Brandt** | Elderly, gravelly, with the precise diction of a man who once wrote the nation's speeches. Tender with Wren. |
-| **Pell** | A teenager. **Cast an adult who can sound young** (avoids child-performer rules and long recording schedules). Fast, cocky, hides fear. |
+| **Pell** | A teenager; a young-sounding voice. Fast, cocky, hides fear. |
 | **Lena** | Journalist. Crisp, sceptical, dry humour. |
 | **Mags** | Dock organiser. Big projection for rallies; warm and blunt in private. |
-| **Tobias** | Wren's younger brother; idealistic; the "second voice" on air must sit well beside Wren's. Cast after Wren, and audition them together. |
+| **Tobias** | Wren's younger brother; idealistic; the "second voice" on air must sit well beside Wren's. Design after Wren, and listen to the two together. |
 | **Commander Varro** (she) | Controlled, exact, never raises her voice. Must be able to turn. |
 | **The Whisper** | A gentle, grey-haired interrogator. Kindness is the threat. Soft, slow, never cruel in tone. |
-| **The Anthem** | The actor who voices Hale on state radio. A rich, booming 1940s orator. |
-| **Admiral Corvan Hale** (real voice) | Whisper only. A separate performer from the Anthem is recommended; keep the casting quiet (it is a story secret). |
+| **The Anthem** | In the story, the actor who voices Hale on state radio. A rich, booming 1940s orator. |
+| **Admiral Corvan Hale** (real voice) | Whisper only. A separate designed voice from the Anthem. It is a story secret: keep it out of file names, design names and credits order. |
 | **Senator Iris Calder** | Polished politician whose warmth slowly sounds rehearsed. |
 | **Harbourmaster Quill** | Friendly to everyone, loyal to no one. |
 | **Brother Anselm** | Calm, low, unhurried. |
-| **The Echo** | Imitates Wren's cadence. **A human performance**, never a synthetic copy of Wren's actor. Cast after Wren. |
-| **Marr** | A story secret (Bible): cast under an alias in the casting call. |
-| Others (the Censor, influencers, townsfolk, patrol crews) | A small pool of versatile actors covering several roles each. |
+| **The Echo** | In the story he is an impressionist. He has one designed voice of his own for his own lines. When he imitates another character, the line is generated with **that character's designed voice** (Wren's for the fake Lantern broadcasts), with a delivery note for the imitation. Design after Wren. |
+| **Marr** | A story secret (Bible): keep the secret out of design names, file names and prompts. |
+| Others (the Censor, influencers, townsfolk, patrol crews) | Named characters get their own designed voice. Unnamed townsfolk and patrol crews share a small pool of designed voices. |
 
-**Secrets in casting:** casting calls and contracts must not reveal the "never reveal" story secrets (GDD §22). Use cover descriptions and an NDA.
+**Secrets:** prompts sent to the voice tool, file names, design names and credits must not reveal the "never reveal" story secrets (GDD §22). Use cover descriptions.
 
-### 5.4 Recording specs
-- 48 kHz / 24-bit WAV, mono, dry (no reverb, no radio processing: all of that is done in the game, §4).
-- Consistent microphone and room per character across sessions; record the session setup so pickups match.
-- One take file per line per state; script lock per act before recording (Production Roadmap P3).
+### 5.4 How voices are made (one process for every act)
+1. **Design** one voice per character from its brief (§5.3). The description is saved in `Tools/audio/voice_designs.json`.
+2. **Script lock** for the act. No line is generated for the final game before its act's script is locked. Act I locks in R3; Acts II to IV lock one by one in R4 (GDD §21).
+3. **Generate** every scripted line of the act with its character's voice. The line list comes from the script (`Tools/audio/vo_manifest.py`). Wren's hoarse and shaken takes are generated in the same pass (§5.2). The Echo's imitations use the imitated character's voice (§5.3).
+4. **Review pass:** the user listens to every line in the game. Each weak read is marked and generated again with a delivery note (a re-take), until the user accepts it.
+5. **Link and check:** **Tools > Signal State > Audio > Link Audio** links the files. Missing takes are reported in development builds.
+
+**File specs**
+- Mono and dry: no reverb and no radio processing. All of that is done in the game (§4).
+- Keep the best quality the generator exports as the source file (target: §13 Formats).
+- One file per line per state. Keep the generation records (§12 rule 3).
 
 ---
 
@@ -285,7 +295,7 @@ Sound is a stealth tool both ways: the player hears threats, and threats hear th
 
 Higher groups **duck** lower groups by a small amount (sidechain on the mixer). Dialogue never ducks under music.
 
-### 9.2 Loudness targets (starting values; confirm in P1 by measuring real play)
+### 9.2 Loudness targets (starting values; confirm in R3 by measuring real play)
 | Output | Target | Notes |
 |---|---|---|
 | **Game, "Standard" range** (default) | **−18 LUFS integrated** (±2 LU), measured over a representative 30-minute play capture | Comfortable on PC headphones and desk speakers |
@@ -294,7 +304,7 @@ Higher groups **duck** lower groups by a small amount (sidechain on the mixer). 
 | **True peak, all game modes** | **≤ −1 dBTP** | Master limiter |
 | **Dialogue** | Normalised per line; dialogue loudness held steady across characters and sessions | So the player never rides the volume between speakers |
 | **Trailers and store videos** | **−14 LUFS integrated, ≤ −1 dBTP** | Matches common video-platform normalisation |
-| **Soundtrack release** (Director's Edition) | Mastered separately by the composer's mastering engineer | Not the in-game mix |
+| **Soundtrack release** (Director's Edition) | Mastered separately from the in-game mix | Not the in-game mix |
 
 ### 9.3 Check list for every mix pass
 - Listen on: closed headphones, cheap desk speakers, a TV, and **laptop speakers**.
@@ -305,7 +315,7 @@ Higher groups **duck** lower groups by a small amount (sidechain on the mixer). 
 ---
 
 ## 10. Accessibility
-Built from GDD §15; every item here is required by P4 (Production Roadmap).
+Built from GDD §15; every item here is required by the end of R6 (GDD §21).
 
 | Feature | Detail |
 |---|---|
@@ -336,54 +346,47 @@ Microphone Mode (GDD §6.8) is optional and **off by default**.
 ---
 
 ## 12. AI voice plan (shipping)
-**Decision (2026-12-18):** the user chose to ship AI-generated voices instead of casting actors. This replaces the earlier "development only" rule. The rules now:
+**Decision (2026-12-18):** all final voices are AI-designed voices, and they ship. There are no human actors, casting or recording sessions in this project. The music is also AI-made and ships (§3.3). The rules:
 
-1. **Shipping voices are AI-designed** with the Ludo voice tools (Ludo Pro plan: commercial licence, no attribution). Files: `Assets/_Game/Audio/VO/<Character>/VO_<Character>_<key>`, where `key` is the line key (`VoiceKey`, `Tools/audio/vo_manifest.py`). Re-voice a line by regenerating that file; **Tools > Signal State > Audio > Link Audio** relinks.
+1. **Shipping voices are AI-designed** with the Ludo voice tools (Ludo Pro plan: commercial licence, no attribution; see `ASSET_LICENSES.md`). Files: `Assets/_Game/Audio/VO/<Character>/VO_<Character>_<key>`, where `key` is the line key (`VoiceKey`, `Tools/audio/vo_manifest.py`). Re-voice a line by generating that file again; **Tools > Signal State > Audio > Link Audio** relinks.
 2. **One voice per character, designed from a written description.** Prompts live in `Tools/audio/voice_designs.json`. Never clone or imitate a real person, actor or public figure, and never use "sounds like" prompts.
 3. **Keep the generation records** (prompts, job IDs, plan and date) in `Tools/audio/` as proof of the licence.
-4. **Steam AI disclosure:** the Content Survey must say that voices, music and sound effects are AI-generated (Publishing Bible §6). Credits name the tool if its terms ever require it.
+4. **AI disclosure:** the game ships on the Epic Games Store, which has no AI-content disclosure (checked 2026-12-19). If another store is added, declare AI voices, music and effects wherever that store asks (GDD §22). Credits name the tool if its terms ever require it.
 5. **Wren's hoarse and shaken takes (§5.2)** are generated as separate takes with delivery notes, using the same voice design.
-6. **Quality bar:** every line is listened to before a content lock; bad reads are regenerated with a delivery note. Lines whose text is filled in at runtime are written as fixed variants or left unvoiced (subtitles only).
-7. **The jam's ElevenLabs clips** stay listed in `ASSET_LICENSES.md` as unsafe to ship and are removed.
-
-The earlier development-only rules, kept for the record:
-
-1. **Text-to-speech (TTS) placeholders are allowed in development builds only.** They must **never ship**: not in a release build, not in the demo, not in a trailer, a store page, a press build or a festival build.
-2. **Tag everything temporary.** Every placeholder voice file is named `TEMP_VO_<Character>_<LineID>` and lives under one `TEMP_VO` folder, so it is easy to find and delete.
-3. **Release check (to build in P1):** the release and demo build steps fail if any `TEMP_VO_` asset is referenced by an included scene or bundle. Until that check exists, the build owner checks by hand before every external build.
-4. **Licence first.** The TTS tool's terms must allow use in development. Record each tool and plan in [`ASSET_LICENSES.md`](ASSET_LICENSES.md) as **"Placeholder: never ship"** before importing its output.
-5. **No imitation of real people.** No voice cloning of any real person, actor or public figure, and no "sounds like" prompts. Generic synthetic voices only.
-6. **Scratch VO by the team** (a team member reading lines into a decent microphone) is often better than TTS for timing and is equally fine for development. Same naming and same "never ship" rule unless that person signs a voice release (§5).
-7. **The jam's ElevenLabs clips are being replaced.** They are listed in `ASSET_LICENSES.md` as unsafe to ship (commercial use depends on the plan used when they were made, and the final game uses human actors: GDD §17.5). They may be used as temporary voice in development until the new placeholders exist, then removed.
-8. **Disclosure:** if any AI-generated audio is still in a build shown to the public by mistake, treat it as a release blocker and fix it; the Steam AI disclosure (Publishing Bible §6) describes only what actually ships.
-9. **Done when:** the P1 exit gate says "no placeholder art, audio or voice in the slice" (Production Roadmap P1) and P4 Beta says "no placeholders" anywhere.
+6. **What is voiced:** every scripted line. Narration and text built at run time are not voiced; they are subtitles or on-screen text only (GDD §2, §17.5). A line with a run-time part is either written as fixed variants, which are voiced, or left as text.
+7. **The Echo** imitates other characters by using their designed voices (§5.3). This is the only case where one character's voice is used for another character's lines.
+8. **Quality bar:** the user listens to every line before a content lock (§5.4 step 4). Weak reads are generated again with a delivery note.
+9. **Jam audio:** the jam's ElevenLabs clips and sound files are listed in `ASSET_LICENSES.md` as not shippable. They are removed in R0 with the rest of the jam content (GDD §19.3).
 
 ---
 
-**Status (2026-12-18):** voices for all 214 spoken Act I / Prologue lines were generated with Ludo voice design (one designed voice per character, no cloning of real people) under `Assets/_Game/Audio/VO/`; they are the shipping voices (§12). Prompts and voice descriptions: `Tools/audio/voice_designs.json`; line list: `Tools/audio/vo_manifest.json` (rebuild with `python -I Tools/audio/vo_manifest.py`). The P0–P1 score, effects and ambience were also generated (prompts in `Tools/audio/audio_jobs.json`); they follow §3 (original melodies, no real anthems) and may ship with the Steam AI disclosure.
+**Status (2026-12-21):** voices for all 214 spoken Prologue and Act I lines were generated with Ludo voice design on 2026-12-18 (16 designed voices, no cloning of real people) under `Assets/_Game/Audio/VO/`. Prompts and voice descriptions: `Tools/audio/voice_designs.json`; line list: `Tools/audio/vo_manifest.json` (rebuild with `python -I Tools/audio/vo_manifest.py`). The first score cues, effects and ambience were also generated (prompts in `Tools/audio/audio_jobs.json`); they follow §3 (original melodies, no real anthems). **Still to do** (`Docs/ai/STATUS.md`): the user's listen-through of the 214 lines, re-takes, and Wren's hoarse and shaken takes. The Act I script is not final until R3, so these lines may be generated again.
 
 ---
 
 ## 13. Technical plan
 | Item | Direction |
 |---|---|
-| **Audio engine** | **Decision needed (P0):** Unity's built-in Audio Mixer or a middleware (FMOD or Wwise). Adaptive stems, ~12,000 lines with three Wren states, and the shared on-air bus all favour middleware. Check each tool's current licence terms and fees for the project's budget before deciding, and record the choice in `DECISIONS.md`. |
+| **Audio engine** | **Unity's built-in audio (Audio Sources and the Audio Mixer), no middleware.** This is what the game uses today (`SignalState.Audio`; `Docs/ai/ARCHITECTURE.md`). No decision for FMOD or Wwise is recorded in `DECISIONS.md`; it stays this way unless the user decides otherwise. |
 | **Tunable values** | Mixer levels, ducking amounts, voice limits, radio-chain settings per Clarity level: in a ScriptableObject (`AudioSettings`), not in code (AGENTS.md §4). |
-| **Code** | `SignalState.Broadcast` owns the on-air bus and radio chain; a future `SignalState.Audio` area (or the Core assembly) owns the mixer, music state machine and VO playback. Update `Docs/ai/ARCHITECTURE.md` when it is created. |
-| **Formats** | Source: 48 kHz / 24-bit WAV. In the build: compressed (Vorbis) for music and VO, streamed from disk; short SFX decompressed on load. |
-| **Voice budget** | A fixed real-voice limit with priority by mix group (§9.1); distant world radios use the cheap path (§4.4). Target set and tested in the P0 technical risk tests. |
-| **VO pipeline** | Script (Ink or Yarn line IDs) → recording script export → recorded files named by line ID and state → automatic import and linking. Missing takes reported in development builds. |
-| **Localization** | English voice only; all VO and captions have text keys for subtitles in every language (GDD §2). |
-| **Licensing** | Every SFX library, music track and voice file gets a row in `ASSET_LICENSES.md` before import. |
+| **Code** | `SignalState.Audio` owns music by state, ambience, the engine loop, event sounds and voice playback (`GameplayAudio`, `StoryAudio`, `VoiceLibrary`, `UiSounds`). `SignalState.Broadcast` owns the on-air bus and radio chain. Current types: `Docs/ai/ARCHITECTURE.md`. |
+| **Formats** | Source: 48 kHz / 24-bit WAV where the generator exports it. In the build: compressed (Vorbis) for music and VO, streamed from disk; short SFX decompressed on load. |
+| **Voice budget** | A fixed real-voice limit with priority by mix group (§9.1); distant world radios use the cheap path (§4.4). |
+| **VO pipeline** | Ink script → line list (`Tools/audio/vo_manifest.py`, one `VoiceKey` per speaker and text) → generated files named by character and key (§12 rule 1) → **Link Audio** fills the voice library. Missing takes reported in development builds. |
+| **Localization** | English voice only. All VO and captions have text keys for subtitles; which other text languages ship is decided at Alpha (GDD §2). |
+| **Licensing** | Every SFX, music track and voice set gets a row in `ASSET_LICENSES.md` before import. |
 
 ---
 
 ## 14. Audio by phase
+Phases are R0 to R7 (GDD §21). Earlier work (F, P0, P1) is done; its audio is listed in the status note above.
 | Phase | Audio work | Done when |
 |---|---|---|
-| **P0** | This document · temporary voice rules in force · grey-box sounds for the engine ring, bells, dogs, gulls, patrol states · radio chain prototype (Clarity → static) · audio engine decision | The grey-box loop can be played by ear; Clarity is audible |
-| **P1** | Main theme · Act I score · AI voices for Wren, Amos, Pell, Lena, the Whisper and Act I Hale addresses (§12) · full radio chain · Fisher's Reach audio pass (district pipeline step 7) · subtitles | **Every spoken slice line voiced and listened to** |
-| **P2** | Trailer mixes (§9.2) · theme for the teaser | Trailer passes the loudness target |
-| **P3** | AI voice generation per act after each script lock · remaining score and the vocal theme song · audio pass per district | All content has final audio (placeholders allowed until Beta) |
-| **P4** | Final mix and loudness pass · all accessibility features · listen-through of every voice line | Beta: zero placeholders |
-| **P5–P6** | Soundtrack release (Director's Edition) · fixes | — |
+| **R0 Truth pass** | This document in line with GDD v2.0 · jam audio removed (§12 rule 9) | No line here contradicts the GDD |
+| **R1 Prove the loop** | Grey-box sounds only, for what R1 adds: real-time Heat, DF boats that hear, the engine noise ring, bells, dogs, gulls, patrol states, curfew sailing | The user can play Days 1 to 7 partly by ear |
+| **R2 Skeleton** | Stand-in sounds for every system (gambits, custody, weather, tides, mines, towers, gadgets, Election Day, Count Night). No final voice or music is made here | Every system makes a sound; nothing is silent by accident |
+| **R3 Vertical slice** | **Final audio for the Prologue and Act I:** script lock → voice generation → the user's review pass and re-takes (§5.4) · Wren's hoarse and shaken takes · Act I Hale addresses · main theme and Act I score · full radio chain (§4) · Fisher's Reach audio pass · subtitles · first mix to the §9 targets | **Every scripted slice line is voiced and listened to.** The user signs off the slice |
+| **R4 Acts II–IV** | Per act, after its script lock: voice generation and review (§5.4) · that district's score and folk layers · that district's audio pass · the Echo's imitation lines (Act II) · that act's Hale addresses | Each act has final voice and music at slice quality |
+| **R5 Election Day, Count Night, endings** | Election Day and Count Night music (§3.3) · ending cues · the vocal theme song · epilogue and final-tape voice | Alpha: all content has audio (stand-ins allowed until Beta) |
+| **R6 Alpha → Beta → release candidate** | Final mix and loudness pass (§9) · all accessibility features (§10) · listen-through of every voice line · trailer mixes when marketing needs them | Beta: zero stand-ins |
+| **R7 Launch and support** | Soundtrack release (Director's Edition, GDD §22) · fixes | none |

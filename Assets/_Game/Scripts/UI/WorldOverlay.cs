@@ -92,12 +92,16 @@ namespace SignalState.UI
             Vector3 sp = _camera.WorldToScreenPoint(world);
             if (sp.z <= 0f || sp.z > maxDistance) { element.style.display = DisplayStyle.None; return false; }
             var p = RuntimePanelUtils.ScreenToPanel(_layer.panel, new Vector2(sp.x, Screen.height - sp.y));
+            var size = _layer.layout.size;
+            // Off screen by more than a margin: hide it (clamping every far label to the edge piles them up in the corners).
+            const float margin = 48f;
+            if (float.IsNaN(size.x) || size.x < 1f || p.x < -margin || p.x > size.x + margin || p.y < -margin || p.y > size.y + margin)
+            { element.style.display = DisplayStyle.None; return false; }
             element.style.display = DisplayStyle.Flex;
             float w = element.resolvedStyle.width, h = element.resolvedStyle.height;
             if (float.IsNaN(w)) w = 0f;
             if (float.IsNaN(h)) h = 0f;
-            // Keep labels on screen (a seat far ahead would otherwise sit above the top edge).
-            var size = _layer.layout.size;
+            // Nudge labels that are only just off the edge back on screen.
             element.style.left = Mathf.Clamp(p.x - w * 0.5f, 4f, Mathf.Max(4f, size.x - w - 4f));
             element.style.top = Mathf.Clamp(p.y - h, 4f, Mathf.Max(4f, size.y - h - 4f));
             return true;

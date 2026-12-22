@@ -1,6 +1,6 @@
 # SIGNAL STATE — The Bible
 
-**Version 1.0 · everything explained**
+**Version 1.1 · 2026-12-21 · aligned with GDD v2.0 · everything explained**
 
 > **What this is:** the reference book for everyone working on the game: writers, designers, artists, programmers, voice actors, testers.
 > - The **[GDD](SIGNAL_STATE_GDD.md)** says *what to build* (rules, numbers, systems).
@@ -29,7 +29,7 @@
 **SIGNAL STATE** is a PC game about winning an election with nothing but a voice.
 
 - **Where and when:** the **Halvern Isles**, a made-up island nation, in **1948**.
-- **The situation:** the ruler, **Admiral Corvan Hale**, has called the first free election in twenty years, to be held in **sixty days**. But his party, the **Iron Tide**, owns every radio station, every harbour and every boat.
+- **The situation:** the ruler, **Admiral Corvan Hale**, First Minister for twenty years without a vote, has called the first free election in twenty years, to be held in **sixty days**. But his party, the **Iron Tide**, owns every radio station, every harbour and every boat.
 - **Who you are:** **Wren**, call sign **LANTERN-7**, a former navy radio operator with a stolen transmitter on an old fishing boat, **the Lantern**.
 - **What you do:**
   - By **day**, you sail the islands, talk to people, gather evidence, and **broadcast** messages that change what households believe.
@@ -75,9 +75,9 @@
 ## 2.3 How government and elections work in the Isles
 - **The Assembly of the Isles:** the national parliament, with **21 seats**.
 - **Constituency:** an area of the country that elects **one** member of the Assembly. There are 21 constituencies, one per seat. Each contains a few towns or villages and about 30 households.
-- **First Minister:** the head of government, chosen by the party that holds **at least 11 seats** (a **majority**).
+- **First Minister:** the head of government, chosen by the party that holds **at least 11 seats** (a **majority**). The office is not new: Hale has held it for twenty years without a vote, and state radio calls him "the First Minister". The election decides who holds it next.
 - **Voting rule:** in each constituency, the party with **the most votes** wins the seat. If there's an exact tie, there's a recount; if it's still tied, the **Speaker** (the Assembly's chair, appointed by the regime) decides, which in practice means the Iron Tide.
-- **The register:** the official list of people allowed to vote. Only **registered** households can vote. The register **closes on Day 50**.
+- **The register:** the official list of people allowed to vote. Only **registered** households can vote. The register **closes ten days before Election Day** (Day 50, in Act IV).
 - **Polling station:** the building where people go to vote on Election Day (a school, a church hall, a harbour office). Six small islands have no polling station; their voters need a **ferry**.
 - **Ballot:** the paper a voter marks. Ballots go into a **ballot box**, which is counted after the polls close.
 - **Poll Watcher:** a volunteer allowed by law to watch the voting and the count, to prevent cheating.
@@ -117,7 +117,7 @@
   - state radio
   - curfews and checkpoints
   - the **Fact Desk**
-  - prisons
+  - harbour lock-ups and the prison on Prison Island
   - the **Chorus**
 - **Weaknesses:** feared rather than trusted; built on exhausted conscripts and bribed officials.
 
@@ -137,7 +137,7 @@
 - **Background:** a wartime navy radio operator. Came home to find the radio silenced and their younger brother Tobias imprisoned.
 - **Personality:** shaped by the player's choices (calm or fiery, honest or calculating).
 - **Never fights.** Wren's only weapon is their voice.
-- **Visible changes:** stubble and tired eyes after custody; hands that shake on the dial after interrogations; a hoarse voice when overused.
+- **Visible changes:** tired eyes and a borrowed coat after custody; hands that shake on the dial after interrogations; a hoarse voice when overused.
 
 ## 4.2 The crew (companions)
 A **companion** is a character who joins Wren, travels on the boat, helps in the War Room, and has a personal quest and a **loyalty** score.
@@ -164,7 +164,7 @@ A **companion** is a character who joins Wren, travels on the boat, helps in the
 ## 4.4 The regime
 | Name | Role | Secret |
 |---|---|---|
-| **Admiral Corvan Hale** | Ruler; war hero; believes the Isles will fall apart without him. His **nightly radio addresses** (about 30) answer Wren directly | He lost his voice in 1944 and can only whisper. The voice on the radio is an actor |
+| **Admiral Corvan Hale** | First Minister for twenty years, never elected; war hero; believes the Isles will fall apart without him. His **radio addresses** (about 30, at dawn after a night when something changed) answer Wren directly | He lost his voice in 1944 and can only whisper. The voice on the radio is an actor |
 | **Dr. Ilse Marr** | Head of propaganda and the **Fact Desk**; leader of the Chorus; Wren's rival writer | **She was LANTERN-1**, the first pirate broadcaster. Prison taught her that people want a voice that sounds sure, not the truth |
 | **Harbourmaster Quill** | Hale's man in Foundry Bay; takes bribes from both sides | Keeps a ledger of everyone he's bribed (evidence) |
 
@@ -178,13 +178,13 @@ A **companion** is a character who joins Wren, travels on the boat, helps in the
 | **The Anthem** | The actor whose voice the nation believes is Hale's |
 
 ## 4.5 Influencers (examples of the 40)
-An **influencer** is a named islander whose opinion sways a group of households (their **network**).
+An **influencer** is a named islander whose opinion sways a group of households (their **network**). There are 40. Every constituency has one **lead influencer** (21 in all), whose voice can be recorded for broadcasts; the other 19 live in the larger constituencies.
 - **Rosa Vell:** café owner, Fisher's Reach; hears every rumour first. (Secretly **LANTERN-3**, who gave up.)
 - **Father Ibbot:** priest, Fisher's Reach; preaches obedience; his son is in prison.
 - **Brother Anselm:** head of the Saltmarsh monastery.
 - **Hanne Sorel:** schoolteacher, Capital Harbour; secretly teaches about the old free press.
 - **Captain Doran (retired):** a veteran who served with Hale; other veterans follow him.
-- **The barber of Lighthouse Point:** gossip hub; also the only person who can shave Wren after custody.
+- **The barber of Lighthouse Point:** gossip hub; also the first person to tidy Wren up after custody.
 
 ## 4.6 The earlier Lanterns
 | Call sign | Fate | Where the player finds out |
@@ -215,7 +215,7 @@ Each earlier Lantern shows a choice the player can also make: giving up, lying, 
 | Reach | **Lighthouse Point** | Home of Amos's lighthouse; small, loyal fishing families |
 | Reach | **Gull Haven** | The biggest fishing harbour; Rosa Vell's café |
 | Reach | **Netmakers' Row** | Weavers and net-menders; women-led households; Father Ibbot's church |
-| Reach | **Kettle Isle** | Veterans' island; Captain Doran; **no polling station** (needs a ferry) |
+| Reach | **Kettle Isle** | Veterans' island; Captain Doran; its outer islet has **no polling station** (needs a ferry) |
 | Foundry | **Shipyard Town** | The main shipyard; Mags's home |
 | Foundry | **The Tenements** | Crowded worker housing; angry and afraid |
 | Foundry | **Company Village** | Houses owned by the shipyard company; workers fear eviction |
@@ -223,7 +223,7 @@ Each earlier Lantern shows a choice the player can also make: giving up, lying, 
 | Foundry | **Ferry Landing** | The rail-ferry port; travellers and traders |
 | Foundry | **Smokestack Hill** | Foremen and clerks; lean Iron Tide |
 | Saltmarsh | **Monastery Reach** | Brother Anselm; refugees |
-| Saltmarsh | **Reedcutters' Stilts** | Stilt village in the reeds; **no polling station** |
+| Saltmarsh | **Reedcutters' Stilts** | Stilt village in the reeds; its far stilts have **no polling station** |
 | Saltmarsh | **Barley Hamlets** | Farm villages whose land is being seized |
 | Capital | **Old Town** | Markets, cafés, old families |
 | Capital | **Embassy Row** | Diplomats' staff and servants; foreign newspapers |
@@ -233,13 +233,14 @@ Each earlier Lantern shows a choice the player can also make: giving up, lying, 
 | Capital | **University Hill** | Students; the most Reform-minded |
 | Capital | **Market Ward** | Shopkeepers and porters; swing seat |
 | Capital | **The Heights** | The wealthy; strongly Iron Tide |
-The other four islands without polling stations are small hamlets inside Gull Haven, Barley Hamlets, Old Town and Ferry Landing.
+Six constituencies each include a small island of 10 households with no polling station: Kettle Isle, Quill's Harbour, Ferry Landing, Monastery Reach, Reedcutters' Stilts and Prison Island. Those 60 households reach the polls by ferry (GDD §4.3).
 
 ## 5.3 Special places
 - **The Lighthouse:** Amos's hidden workshop; the hub, War Room and safehouse. A torn-off wall calendar counts down the days.
 - **Hidden coves:** anchoring spots where Wren can sleep aboard (a mobile safehouse).
 - **Shipwrecks (12):** sources of salvage items, letters and story.
-- **The prison:** on Prison Island; where custody happens and where Tobias is held.
+- **Harbour lock-ups:** a small cell block in each district's harbour; where ordinary custody is served (GDD §10.6).
+- **The prison:** on Prison Island in the capital; only long-term prisoners such as Tobias are held there.
 - **The State Radio Tower:** in Capital Harbour; site of the Live Debate and the Silent Tower scene.
 - **The National Sound Archive (2008):** where the archivist plays the tapes; the title screen.
 
@@ -266,25 +267,26 @@ The story is built like music in three parts:
 1. The war ends in 1945; bells ring.
 2. 1948: every radio plays only Hale's voice.
 3. Hale announces the election, sixty days from today.
-4. That night, Tobias is arrested and his radio smashed on the dock.
+4. That night, Tobias is arrested and his radio smashed on the dock. Wren is left holding the carbon copy of the order for his arrest: the first **Fact** card.
 5. Wren reaches the lighthouse. Amos shows them an old fishing boat, the *Marigold*, with a transmitter bolted to the deck. *"They have the guns, the boats and the towers, Captain. You have a voice. It's the only weapon they can't confiscate."*
 6. **Cold open:** the player sails out of the lighthouse cave while the opening credits appear on the water.
 7. The first broadcast. Across the water, a kitchen window lights up. **Title card: SIGNAL STATE** (about 25 minutes in).
-8. Wren paints over the boat's name: it becomes **the Lantern**.
+8. Wren paints over *Marigold* and daubs the new name by hand: the boat becomes **the Lantern**. The old name never fully disappears. (The name is lettered properly at Refit I.)
 
 ## 6.4 Act I: The First Lantern (Days 1–14, Fisher's Reach)
 - Learn to sail, listen, write broadcasts and avoid searchlights.
-- **Recruit Pell** (honestly, or by blackmailing him over his smuggling) and **Lena** (by proving the broadcasts are true).
-- **The Friendly Questioning** (Days 5–9): a papers check turns into tea with **the Whisper**. Released the next morning, Wren learns the regime plays dirty and that every day matters.
-- First contact with **Varro**: a chase in fog that ends with her letting Wren go.
-- **Refit I:** the boat gets its tall mast and radio studio.
-- End of Act I: lanterns begin to glow in the Reach; Hale dismisses "rumours of pirate signals"; Marr opens the Fact Desk.
+- **Recruit Pell** (honestly, or by blackmailing him over his smuggling).
+- **The Friendly Questioning** (a fixed scene on Days 5–9): the first time Wren docks at a guarded port, or at dawn on Day 9 if that has not happened, a papers check turns into tea with **the Whisper**. Released the next morning, Wren learns the regime plays dirty and that every day matters. A seizure at sea before this scene is ordinary custody and does not replace it.
+- **Recruit Lena** (about Day 10: the first morning after the Tea Duel). She asks for a **Fact**; Wren has had one since the Prologue, the order for Tobias's arrest.
+- First contact with **Varro** (Day 11): a chase in fog that ends with her letting Wren go.
+- **Refit I** (the night of Day 12): the boat gets its tall mast and radio studio, its name is lettered properly, and Amos fits the **Jammer**.
+- End of Act I (Day 14): lanterns begin to glow in the Reach; Hale dismisses "rumours of pirate signals"; that night Marr opens the Fact Desk, with every claim Wren has aired so far already in its file.
 
 ## 6.5 Act II: Iron and Smoke (Days 15–30, Foundry Bay)
 - **Mags's test:** *"Words are cheap. Show me you won't run when the grey boats come."*
 - **The strike:** back it (big support, big crackdown) or ask Mags to call it off. **This is Calder's first key moment.**
 - **Quill's double game:** buy his patrol schedules, or expose him.
-- **The Echo** starts a fake Lantern Radio (if the gambit is drawn): the Mirror Broadcast duel.
+- **The Echo** starts a fake Lantern Radio (*The Double*, in every campaign): the Mirror Broadcast duel.
 - A smuggled letter: **Tobias is alive** in the Capital prison.
 - **The Amnesty Offer** may come: silence for Tobias's freedom.
 - **Refit II** at Mags's shipyard, done secretly at night.
@@ -296,21 +298,24 @@ The story is built like music in three parts:
 - **Refit III:** Amos's wartime transmitter is raised from a wreck (his loyalty quest).
 - **Prison break:** free Tobias from the prison pier (on foot, then by boat).
 - **Calder's scandal (Truth or Lie):** *"Broadcast this. It says Hale took bribes from the lenders. It isn't true, but it will win."* **Calder's second key moment.**
-- The register closes on **Day 50**, so registration drives matter now.
+- The **Register Purge** can strike from Day 30, so registration drives matter now. (The register itself closes in Act IV.)
 
 ## 6.7 Act IV: Election Night (Days 46–59, Capital Harbour)
 - Hale declares a **state of emergency**: curfews, checkpoints, mines in the harbour.
+- **The register closes** ten days before Election Day (Day 50). After that no new voters can be registered.
+- The regime works on the Lantern's weakest held seats anywhere in the Isles, so ground left behind must be kept.
 - **Varro's choice:** persuade her (she defects and records a testimony), blackmail her (a cold ally), or ignore her (neutral, or she hunts Wren).
 - **The Live Debate:** hijack the State Radio Tower during Hale's address; debate **the Anthem** live. Wren hears the Anthem cough, a clue that the voice isn't Hale's.
 - **Calder's third key moment:** her victory speech draft.
 - **Postponement** (if drawn): Hale tries to cancel the election; stop it.
+- **Snap Election** (if drawn): Election Day moves seven days earlier, and every dated event moves with it (GDD §3.1).
 - **Election Eve (Day 59), the Last Frequency:** Wren and Marr on air at the same moment, on neighbouring frequencies. Her arguments come from Wren's own past broadcasts. **Marr reveals she was LANTERN-1.**
 
 ## 6.8 Election Day and Count Night (Day 60)
 - **Election Day:** polls open 07:00–19:00. Ferry voters, answer Poll Watchers' calls, stop intimidation and ballot swaps, broadcast to get people out to vote.
 - **Count Night:** results read on the radio seat by seat; lanterns flicker on or go dark across the map.
 - **The Silent Tower:** Wren meets the real Hale, an old man who can only whisper. The player chooses whether to broadcast his whisper, let him speak for himself, or keep his secret.
-- **After a win**, Wren also decides what Lantern Radio does next (see 6.9).
+- **After a win** (or The People's Signal), Wren also decides what Lantern Radio does next (see 6.9).
 
 ## 6.9 Endings
 The game has **many endings**, built in two parts:
@@ -347,11 +352,11 @@ Even two "wins" can end very differently. Exact conditions are in GDD §13.
 **Seized** is not a separate ending but an **overlay**: if Wren is in custody on Election Day, the crew finishes the broadcast, and Wren hears their own words read in Tobias's voice from a cell. It combines with any of the first nine endings.
 
 ### Ending layers
-1. **The Silent Tower:** what Wren does with the real Hale, who can only whisper:
+1. **The Silent Tower:** what Wren does with the real Hale, who can only whisper. It follows Count Night; in the two Postponed endings it happens on the night the count should have been:
    - **Broadcast the Whisper:** the nation hears the truth.
    - **Let Him Speak:** he says what he wants, in his own whisper.
    - **Leave Him Silent:** his secret stays kept.
-2. **What the Lantern does next** (after a win):
+2. **What the Lantern does next** (after a win or The People's Signal):
    - **Open Air:** give the transmitter to the people.
    - **Watchdog:** keep broadcasting to watch the new government.
    - **Minister:** run state radio for Calder.
@@ -388,15 +393,16 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 - **What:** the game lasts from Day 0 to Day 60 (Election Day), then Count Night.
 - **Why:** time is the main pressure. Every day spent on one thing is a day not spent on another.
 - **How:**
-  - Each day has a **day phase** (real time, 06:00–21:00) and a **night phase** (the War Room).
-  - **Curfew** starts at 21:00.
-  - Key dates:
+  - Each day has a **day phase** (real time, 06:00–21:00) and a **night phase** (the War Room). The clock stops in dialogue and menus, but keeps running while the radio desk is open.
+  - **Curfew** runs from 21:00 to 24:00 and is played in real time: Wren must sail to a safehouse (the Lighthouse or a hidden cove), and any patrol that sees a boat is suspicious at once. The night phase starts when Wren gets there. At 24:00 Wren sleeps wherever the boat is, and wakes in the open.
+  - Key dates are counted back from Election Day, so they move if Election Day moves (GDD §3.1). In the standard campaign:
     - **Sundays:** the newspaper and polls (Days 7, 14, 21, 28, 35, 42, 49, 56)
-    - **Day 50:** the register closes
-    - **Day 59:** Election Eve
+    - **Day 50** (ten days before): the register closes
+    - **Day 59** (the day before): Election Eve
     - **Day 60:** Election Day
-  - **Lie Low** skips a day hidden (the regime's attention drops, Wren's voice recovers).
-  - **Travel** between districts takes the rest of the day.
+  - **Lie Low** skips a day hidden: the regime's attention drops a whole stance (see 7.12), Wren's voice recovers fully, and the crew still works that night.
+  - **Travel** between districts takes the rest of the day, and counts as a quiet day for the regime's attention.
+  - Both are buttons on the map at a safehouse. There is no "end the day" key.
 - **Tips:** plan around Sundays (a strong broadcast on Saturday shows in the polls); do registration work before Day 50.
 
 ## 7.2 The election
@@ -405,7 +411,8 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 - **How:**
   - On Election Day, each **registered** household may vote (**turnout**), choosing based on its **Support**.
   - Turnout rises with **Interest**, falls with **Fear**, and gets help from **Poll Watchers**, get-out-the-vote broadcasts and ferries.
-  - In constituencies without Poll Watchers, the regime adds false votes (**fraud**).
+  - In constituencies without Poll Watchers, the regime adds false votes (**fraud**). One Watcher halves the fraud; two stop it.
+  - **The capital decides it.** The first three districts hold more than 11 seats on paper, but seats Wren leaves behind slip back unless they are **held** (see 7.6), so the capital's seats are needed in practice.
 - **Results:** Landslide (15+ seats), Clear win (13–14), Narrow win (11–12), Loss (10 or fewer).
 - **Tips:**
   - Support alone doesn't win. A household that loves you but is too afraid to vote, or isn't registered, is worth nothing on Election Day.
@@ -416,14 +423,16 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 - **Why:** a real-world election factor, and something the regime can attack.
 - **How:**
   - **Register Purge** (a gambit) removes 30% of registrations in up to two constituencies that lean your way.
-  - **Registration Drive** (a War Room action) adds 15% back to one constituency.
-  - After **Day 50** nothing changes.
+  - **Registration Drive** (a War Room action) adds 15% back to one constituency, until the register closes.
+  - After the register closes (**Day 50**, ten days before Election Day) nothing changes.
 - **Tips:** watch the registration numbers on the election board after Day 30.
 
 ## 7.4 Polls and the newspaper
 - **What:** every Sunday, an estimate of each constituency's result, accurate to about ±5 points.
 - **Why:** so the player can measure progress without perfect information.
-- **How:** **Canvass** (War Room) gives an exact reading (±2) for one constituency. On Story difficulty, polls are exact.
+- **How:**
+  - Polls show an **honest count**: the result if every ballot were counted fairly. A constituency that would have fewer than 2 Poll Watchers today is stamped **"count at risk"**, with the seats fraud would flip shown beside it.
+  - **Canvass** (War Room) gives an exact reading (±2) for one constituency. On Story difficulty, polls are exact.
 - **Tips:** a seat within the margin of error is a **swing seat**. Put effort there.
 
 ## 7.5 Poll Watchers and Election Day
@@ -431,7 +440,7 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 - **Why:** to make the player protect the vote, not just win opinions.
 - **How:**
   - Train them in the War Room (+3 per action).
-  - On Election Day morning, assign **2 per constituency**. That stops fraud there and halves the effect of fear on turnout.
+  - On Election Day morning, assign **2 per constituency**. That stops fraud there and halves the effect of fear on turnout. **1** Watcher does half as much: it halves the fraud.
   - Covering all 21 needs 42 Watchers.
 - **Election Day activities:**
   - get-out-the-vote (**GOTV**) broadcasts: +10% turnout in range
@@ -453,26 +462,32 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
   - **Influencers:** a won influencer boosts their network; an arrested one frightens it.
   - **Rumours** spread for 3 nights.
   - **Fear** slowly fades.
+  - **State radio** pulls every household a little toward the Iron Tide. Households that trust Lantern Radio resist it.
+  - **Held ground:** that pull is doubled in a constituency that is not **held**. A constituency is held if a relay tower covers it, or one of its influencers is won and free, or it heard a Lantern broadcast in the last week. Ground Wren wins and then abandons slips back.
+  - **Mood** changes with events (an arrest makes people Afraid, a rally Hopeful, an exposed regime trick Angry, a good poll Proud) and stays until the next event.
 - **Seeing it:**
   - A household with Support above +30 lights its **lantern**.
-  - High fear closes the **shutters**.
+  - High fear closes the **shutters**. A shuttered household hears broadcasts only half as clearly and will not open the door on foot.
   - Hover over any house to read why it changed its mind.
-  - The **opinion lens** shows everything as a map.
+  - The **morning list** shows, each dawn, the five biggest gains and the five biggest losses of the night, each with its reason.
+  - The **opinion lens** shows everything as a map, including each constituency's projected winner and whether it is held.
 
 ## 7.7 Broadcasting and the Broadcast Composer
 - **What:** the core action. The player builds a broadcast from cards and airs it from the boat.
 - **Why:** it turns "persuasion" into real choices: what to say, how, with what proof, in whose voice.
 - **The five slots:**
-  1. **Issue:** what it's about. Peace, Jobs, Tradition, Reform, or a **local issue** discovered by talking to people (stronger, but only where that issue matters).
-  2. **Tone:** how it sounds: Hopeful, Angry, Fearful, Humorous, Solemn. Different voter types respond to different tones. Fearful raises fear; Hopeful lowers it.
+  1. **Issue:** what it's about. Peace, Jobs, Tradition, Reform, or a **local issue** discovered by talking to people. Each constituency has one local issue (21 in all): very strong at home, an ordinary issue elsewhere in its district. Story events can add a temporary issue (for example *Tobias's arrest* in the Prologue).
+  2. **Tone:** how it sounds: Hopeful, Angry, Solemn, Humorous, Fearful. Wren starts with Hopeful, Angry and Solemn; Humorous comes with the first Rhetoric perk and Fearful with the second. Different voter types respond to different tones. Hopeful lowers fear. **Fearful** is the warning: no voter type likes it, but it shakes households that lean Iron Tide, and it raises fear in everyone who hears it, which lowers turnout for both sides.
   3. **Evidence** (up to 2 cards): proof.
      - **Facts:** true and verified.
      - **Testimonies:** true personal stories.
      - **Rumours:** unverified, strong but risky.
      - **Fabrications:** false, the strongest, with serious risks.
-  4. **Voice:** who speaks. Wren, Calder, or a recorded islander (a **local voice**), who is trusted more in their own constituency.
+     - Wren starts with one Fact: the order for Tobias's arrest.
+  4. **Voice:** who speaks. Wren, Calder (from Act II), or a recorded lead influencer (a **local voice**), who is trusted more in their own constituency.
   5. **Length:** Short (30 s), Standard (90 s), Long (3 min). Longer has more impact but costs more Voice and creates more Heat.
-- **Effect:** each household that hears it changes Support based on how well the issue, tone and voice fit it, how clearly it received the signal (**Clarity**), and the evidence used. A preview shows the expected range before airing.
+- **Going on air:** the radio desk is a strip at the bottom of the screen, not a pause menu. The world and the clock keep running, and a broadcast takes only seconds of real time (the 30 s, 90 s and 3 min are its length in the story). Being seized cuts it off with no effect.
+- **Effect:** each household that hears it changes Support based on how well the issue, tone and voice fit it, how clearly it received the signal (**Clarity**), and the evidence used. The last converts are the hardest: the nearer a household is to full Support, the less a broadcast moves it. A preview shows the expected range before airing.
 - **Tips:** local voices and local issues beat national speeches; true evidence builds **Trust**, which makes every later broadcast stronger.
 
 ## 7.8 Voice (Wren's physical voice)
@@ -487,23 +502,30 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 - **Tips:** don't spend your whole voice before an important dialogue.
 
 ## 7.9 Integrity and the Fact Desk
-- **What:** **Integrity** (0–100, starts at 70) measures Lantern Radio's honesty. The **Fact Desk** is Marr's office, which checks your claims every night.
-- **Why:** it makes the theme playable: lies win votes fast, but they can be exposed.
-- **How:**
+- **What:** **Integrity** (0–100, starts at 70) measures Lantern Radio's honesty. The **Fact Desk** is Marr's office, which investigates what you say on air. It cannot check everything.
+- **Why:** it makes the theme playable. A lie must be a real temptation: it works, it can be got away with, and the risk can be managed. The price of lying is the ending, not an automatic loss.
+- **How** (numbers: GDD §6.3–6.4):
   - Rumours cost a little Integrity; Fabrications cost a lot.
-  - Each night, every unexposed lie has a chance to be exposed. The chance grows each day, and is higher without Lena.
-  - When a lie is exposed, the support it gave is **taken back one and a half times over**, Integrity drops again, and the regime mocks you on the radio.
+  - **The file:** every Rumour and Fabrication Wren airs becomes a **claim** in the Fact Desk's file. The Fact Desk **opens on the night of Day 14**. Nothing is checked before then, but every claim aired in Act I is already in the file when it opens.
+  - **A few checks a night:** the Fact Desk investigates one claim a night, the one most households heard. When the regime **presses the Fact Desk** (a regime move), it investigates two more that night.
+  - **One roll each:** an investigated claim gets one chance to be exposed. Fabrications are the easiest to expose; a false Rumour is harder; a true Rumour is never exposed. Lena in the crew lowers the chance, and more so when she sails at the Recorder station.
+  - **Cold claims:** a claim that survives its roll **goes cold** and is never checked again. So does a claim that is not investigated within a set number of nights.
+  - **Exposure:** the Support that broadcast gave is taken back in full from the households that heard it, those households lose Trust (so later broadcasts land weaker there), Integrity drops again, and the regime mocks you on the radio and in the Sunday newspaper.
+  - **Managing a live lie:** while a claim is still in the file you can **retract** it (a Short broadcast with its *Correction* card: you give back the Support it gave and no more, and gain a little Trust and Integrity), **bury** it (air Facts on the same issue to the same constituency, which lowers its chance of exposure), or have Lena **investigate** a Rumour (if it is true it becomes a Fact and leaves the file).
+  - No checks happen on Election Day or Count Night. Rolls are seeded: reloading a save does not change them.
   - Low Integrity also makes influencers refuse to help; Lena leaves below 25; endings depend on it.
-- **Tips:** a lie is a loan with interest. If you lie, lie late, when the Fact Desk has fewer days to catch it, or don't.
+- **Tips:** a lie is a debt that may or may not be called in. Lies aired in Act I are not forgotten: they are waiting in the file on Day 14. If you lie, know how you will retract or bury it.
 
 ## 7.10 Heat, DF boats and relays
-- **What:** **Heat** measures how precisely the regime has located your signal in an area.
-- **Why:** broadcasting should be dangerous; it creates a rhythm of *speak, then move*.
-- **How:**
-  - Each broadcast adds Heat. At 40 a **DF boat** comes; at 70 patrols and searchlights join; at 100 the area is **locked down** for the day.
-  - Heat falls over time and when you move away.
-  - **Relay towers** share Heat; **frequency hopping** (a short tuning mini-game) cuts it; storms hide it.
-- **Tips:** broadcast short near patrols; use the Recording Buoy to leave the Heat behind.
+- **What:** **Heat** measures how precisely the regime has located your signal in an area (the waters of the constituency you broadcast from).
+- **Why:** broadcasting should be dangerous; it creates a rhythm of *broadcast, move, broadcast*.
+- **How** (numbers: GDD §6.5, §7.3):
+  - Each broadcast adds Heat. At 40 a **DF boat** heads to the point of the last broadcast; at 70 two DF boats and a patrol cutter go there and the searchlights turn toward it; at 100 the area is **locked down** for the rest of the day: no broadcast can be started from it, every patrol in it is suspicious on sight, and patrol boats sit on its exits.
+  - **Heat falls in real time**, and twice as fast once Wren has left the area. It does not carry over to the next day.
+  - **DF boats hear and never see.** A DF boat has no searchlight and cannot seize. It goes where Heat sends it and listens: if the Lantern's engine noise ring reaches it, it calls the nearest patrol cutter to that spot. Under sail or at Drift it cannot find Wren at all.
+  - **Relay towers** take a share of the Heat (and can be raided for it); **frequency hopping** (holding a drifting needle centred while a Long broadcast is on air, or set to automatic) cuts it; storms hide it.
+  - Heat also feeds **Awareness** (see 7.12): the hotter the area just after a broadcast, the more the regime notices.
+- **Tips:** broadcast short near patrols; leave quietly, under sail if you can; drop the Recording Buoy and let it go on air after you have gone, so the Heat is at the buoy and not the boat.
 
 ## 7.11 Radio Silence and the Echo effect
 - **Radio Silence:**
@@ -517,12 +539,15 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
   - *Your voice, once it leaves you, isn't yours anymore.*
 
 ## 7.12 The regime: Awareness, the regime turn and gambits
-- **Awareness** (0–100): how focused the regime is on you. It rises with captures, rallies, leaflets and high Heat, and falls on quiet days.
+- **Awareness** (0–100): how focused the regime is on you. It is meant to move: careful play sits between Concerned and Hunting, and Crackdown comes from repeated loud choices (numbers: GDD §10.1).
+  - **It rises** with every broadcast, by an amount that follows the area's Heat just after it (a Short broadcast into a cool area adds nothing); with a lockdown, leaflets, rallies, captures and escapes.
+  - **It falls every night by a share of itself**, so high Awareness falls faster than low. After a quiet day (no broadcasts, no rallies; a Travel day counts) the fall is doubled.
+  - **After a Lie Low day** it drops a whole stance instead: to the top of the stance below.
   | Level | Range | What it means |
   |---|---|---|
   | **Dismissive** | 0–24 | The regime barely notices you |
-  | **Concerned** | 25–49 | DF boats; arrests begin |
-  | **Hunting** | 50–74 | Curfews; checkpoints |
+  | **Concerned** | 25–49 | More DF boats; arrests begin |
+  | **Hunting** | 50–74 | Curfews; checkpoints; the Fact Desk is pressed more often |
   | **Crackdown** | 75–100 | Emergency measures; mines |
 - **The regime turn:** every night after your War Room, the regime makes 2–4 moves:
   - arrests
@@ -531,25 +556,30 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
   - counter-broadcasts
   - food **rations** that buy support
   - extra patrols
-  - exposures
+  - **pressing the Fact Desk** (extra investigations that night; only after Day 14, see 7.9)
   - voter intimidation
+  - in Act IV, a state of emergency
+
+  Influencer arrests go for the won influencer whose network is worth most to you. Now and then the regime picks a random target, so it can't be read perfectly. In Act IV it works on the seats the Lantern holds by the smallest margin, anywhere in the Isles.
 - **Gambits:**
   - **What:** hidden dirty tricks from a deck of 20. Each campaign draws 6–9.
   - **Why:** surprises, stolen time and stories players retell; a new draw keeps replays fresh.
   - **How:**
     - Each gambit has hidden conditions and leaves **1–2 clues** first.
     - Spotting a clue and acting can stop or soften it.
-    - Only one is guaranteed: the Friendly Questioning in Act I.
+    - Two are in every campaign, because each carries a Chorus duel every player should see: the Friendly Questioning (Act I, a fixed scene) and The Double (Act II).
   - **Tips:** read the newspaper, listen in cafés, and pay attention when a companion says something feels wrong.
 
 ## 7.13 Custody, interrogations and duels
 - **Custody:**
-  - **What:** being held in prison for 2–6 days.
+  - **What:** being held for some days in the district's **harbour lock-up**, a small cell block. (Only long-term prisoners such as Tobias are on Prison Island.)
   - **How:**
-    - It is playable: talk to **cellmates** (often arrested influencers, who become powerful allies once freed), smuggle notes to the crew, listen to the prison radio for clues, plan an escape, or wait it out (which keeps your conscience clean and wins sympathy).
-    - Outside, time passes; the crew works at 60% efficiency; districts lose a little support each night.
+    - **Length** depends on the regime's stance when Wren is taken: shortest while it is Dismissive, longest in a Crackdown, and a day longer for a serious charge (GDD §10.6).
+    - It is playable, as a small walkable scene: talk to **cellmates** (often arrested influencers, who become powerful allies once freed), smuggle notes to the crew, listen to the prison radio for clues, plan an escape, or wait it out (which keeps your conscience clean and wins sympathy).
+    - Outside, time passes. The crew runs the War Room **on autopilot**: you give no orders, they have 60% of their AP and spend it by a fixed priority. A smuggled note adds one action of your choice. Districts without broadcasts lose a little support each night.
+    - **The first time** is the Friendly Questioning, a fixed scene on Days 5–9 (the first docking at a guarded port, or dawn of Day 9). A seizure at sea before that is ordinary custody.
   - **Tips:** custody isn't game over. A good stay can even help.
-- **Interrogation:** a spoken duel. The interrogator builds **Pressure**; Wren must keep **Composure**. Answers can be truthful, evasive, defiant or lies. Saying too much leaks secrets the regime will use that night; turning the conversation can reveal regime plans.
+- **Interrogation:** a spoken duel. The interrogator builds **Pressure**; Wren must keep **Composure**, and wins by ending the duel with enough of it (GDD §10.7). Answers can be truthful, evasive, defiant, **prepared** (rehearsed beforehand, and only there if you acted on the gambit's clue) or lies. Saying too much leaks secrets the regime will use that night, and a confession raises Awareness; turning the conversation can reveal regime plans. The timer stops when the game is paused, and the **Relaxed timers** setting stops it while you choose.
 - **Duels:** set-piece encounters with the Chorus, each with its own rules, none violent:
   | Duel | Against | How it plays |
   |---|---|---|
@@ -566,7 +596,7 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 - **Movement:**
   - **Engine** with four **throttle levels:** Drift (barely moving), Slow (quiet), Cruise (normal), Full (fast and loud). The engine uses **Fuel**.
   - **Sail:** silent, free movement, but only when the wind allows. A pennant on the mast shows the wind. The boat can't sail straight into the wind.
-  - **Engine noise ring:** a faint circle showing how far the engine can be heard.
+  - **Engine noise ring:** a faint circle showing how far the engine can be heard. Patrol cutters and DF boats inside it hear the boat.
 - **Condition:**
   - **Hull** (the boat's body): damaged by reefs, mines and storms. Low Hull means leaking and slowing. At zero the boat never sinks: it's towed home, and you lose the day.
   - **Transmitter:** damaged by storms and jamming. Low means unclear broadcasts.
@@ -579,15 +609,15 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
   - Tobias as second microphone
   - Varro at the helm (shows patrol routes)
 - **Refits:** four story stages that change the boat's look and raise the **level cap** (how high its parts can be upgraded):
-  | Stage | Level cap |
-  |---|---|
-  | The *Marigold* | 2 |
-  | Refit I: the Lantern | 3 |
-  | Refit II: the Dockyard Refit | 4 |
-  | Refit III: the Last Transmitter | 5 |
+  | Stage | When | Level cap |
+  |---|---|---|
+  | The old boat (the *Marigold* as found, the new name daubed by hand) | Prologue | 2 |
+  | Refit I: the Lantern (the name lettered properly; Amos fits the Jammer) | Act I, the night of Day 12 | 3 |
+  | Refit II: the Dockyard Refit | End of Act II | 4 |
+  | Refit III: the Last Transmitter | Act III | 5 |
 - **Modules and upgrades:**
   - Nine **modules** (parts of the boat), each with 5 levels bought with **Parts**: Engine, Sail & Rigging, Hull, Fuel Tanks, Transmitter, Antenna, Silent Gear, Cargo, Lights & Signals.
-  - Levels 4–5 also need a **salvage item** from a shipwreck.
+  - Only level 5 also needs a **salvage item** from a shipwreck.
   - Each module has special abilities at levels 3 and 5. For example:
     - **Collapsible Mast:** hide the boat behind rocks.
     - **Directional Array:** aim a broadcast at one constituency.
@@ -598,15 +628,15 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 - **Gadgets:** devices on the deck's **mounts** (2, then 3 after Refit II), recharged daily:
   | Gadget | Effect |
   |---|---|
-  | **Decoy Buoy** | Draws patrols |
-  | **Jammer** | Darkens a searchlight |
+  | **Decoy Buoy** | Draws patrols (from Pell, Act I) |
+  | **Jammer** | Darkens one patrol's searchlight and radio for a moment (from Amos, Act I, with Refit I) |
   | **Flare** | Draws patrols to a point |
   | **Fog Pot** | Makes fog |
   | **Leaflet Cannon** | Throws leaflets ashore |
-  | **Recording Buoy** | Plays a broadcast after you leave |
+  | **Recording Buoy** | Goes on air shortly after you drop it; the effect and the Heat are at the buoy, not the boat |
 - **Cosmetics** (all earned): hull paints, sail patterns, flags, bow lanterns, and 30 **gifts** from islanders that hang in the cabin. Scratches and repairs stay forever.
 - **The Ship's Log:** a daily page in Wren's handwriting recording each voyage.
-- **Mobile safehouse:** anchor in a hidden cove to sleep aboard. That gives a smaller War Room and less voice recovery, but saves the trip home.
+- **Mobile safehouse:** anchor in a hidden cove to sleep aboard. That gives a smaller War Room and less voice recovery, but saves the trip home. Being caught out at 24:00 gives the same small night, with the boat in the open at dawn.
 - **Tips:**
   - **Pick a build:** silent ghost (Sail, Silent Gear, Lights), long-range broadcaster (Transmitter, Antenna), smuggler (Cargo, Fuel), or voter ferry (Cargo, Engine).
   - **Find the wrecks early.**
@@ -636,7 +666,7 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
   - **sea mines** (left from the war; visible only up close or on a chart)
   - **reefs**
   - **storms**
-  - **curfew** (from 21:00, or all day during Curfew Week)
+  - **curfew** (21:00–24:00, or all day during Curfew Week): played in real time; any boat a patrol sees is suspicious at once
   - **checkpoints** on foot
 
 ## 7.16 On foot
@@ -650,7 +680,8 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 - **What:** the night-time strategy board at the Lighthouse (or a smaller one aboard the boat).
 - **Why:** campaigns are organised, not just spoken; it gives a calm, thoughtful counterpart to tense days.
 - **How:**
-  - Each crew member gives 1–2 **Action Points (AP)**; Volunteers add more.
+  - **Action Points (AP):** Wren gives 1. Each companion in the crew gives 1, or 2 once their loyalty is +2 or higher. Volunteers add more. The first night is Wren and Amos: 2 AP.
+  - Three actions need their specialist in the crew and free that night: **Smuggle** (Pell), **Rally** (Mags), **Investigate** (Lena). Anyone can do the others.
   - Spend AP on actions:
     - printing **leaflets**
     - building **relay towers**
@@ -668,14 +699,15 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 - **Tips:** after Day 40, shift effort from persuading to protecting the vote (registration, Watchers).
 
 ## 7.18 Skills, XP and loyalty
-- **XP** (experience points): earned from quests, broadcasts, discoveries and duels. Each level (up to 20) gives one **perk** (a permanent bonus).
+- **XP** (experience points): earned from quests, broadcasts, discoveries and duels. Each level (up to 20) gives one perk point, which buys one **perk** (a permanent bonus). There are 25 perks, so no campaign buys them all.
+- **Skill level:** the number of perks you own in a skill (0–5). A check such as *[Streetwise 3]* means three Streetwise perks.
 - **Five skills:**
   - **Rhetoric:** broadcasting
   - **Engineering:** the boat and relays
   - **Seamanship:** sailing and stealth at sea
   - **Streetwise:** dialogue, disguise and interrogation
   - **Organisation:** War Room and election
-- **Loyalty** (−3 to +3): each companion's feeling about Wren's choices. At −3 they leave, or betray you.
+- **Loyalty** (−3 to +3): each companion's feeling about Wren's choices. At −3 they leave, or betray you. At +2 or higher they give 2 AP in the War Room instead of 1.
 
 ## 7.19 Resources
 | Resource | What it is | Main uses |
@@ -683,7 +715,7 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 | **Fuel** | Diesel for the engine | Sailing under engine |
 | **Paper** | For printing | Leaflets, Leaflet Cannon |
 | **Parts** | Spare mechanical and radio parts | Boat upgrades, repairs, relays |
-| **Salvage items** | Rare parts from shipwrecks | Boat upgrade levels 4–5 |
+| **Salvage items** | Rare parts from shipwrecks | Boat upgrade level 5 |
 | **Funds** | Money donated by supporters | Bribes, registration drives, Watchers, bail |
 | **Volunteers** | Supporters willing to work | Extra AP, rallies, Poll Watchers |
 | **Poll Watchers** | Trained volunteers | Protecting the vote on Election Day |
@@ -700,9 +732,9 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 ## 8.1 The four presets
 | Preset | Who it's for | What changes |
 |---|---|---|
-| **Story** | Players who want the story and politics without stress | Patrols see less; lies are exposed less; polls are exact; custody lasts at most 1 day; fewer gambits with obvious clues; no election fraud; voice drains slower; more fuel |
+| **Story** | Players who want the story and politics without stress | Patrols see less; every chance of a lie being exposed is halved; polls are exact; custody lasts at most 1 day; fewer gambits with obvious clues; no election fraud; voice drains slower; more fuel |
 | **Campaign** (default) | The intended experience | As designed |
-| **Hardline** | Experienced players | Patrols see more; the Fact Desk never stops checking old lies; polls less accurate; longer custody; more gambits; heavier fraud (12%); awareness grows faster; less fuel |
+| **Hardline** | Experienced players | Patrols see more; claims never go cold by age, and a claim that survived its check can be reopened once; polls less accurate; longer custody; more gambits; heavier fraud (12%); awareness grows faster; less fuel |
 | **Ironman** | Players who want every choice to be permanent | Hardline rules + **one save only** (autosave) + **a third capture ends the run** with The Seventh Silence ending |
 
 ## 8.2 Custom settings (what each one means)
@@ -736,14 +768,14 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 | Term | Meaning |
 |---|---|
 | **Act** | One of the four main story sections (I–IV), each set mainly in one district |
-| **Action Points (AP)** | Points spent on War Room actions each night. Each crew member gives 1–2; Volunteers add more |
+| **Action Points (AP)** | Points spent on War Room actions each night. Wren gives 1; each companion gives 1, or 2 at loyalty +2 or higher; Volunteers add more |
 | **Antenna (module)** | Boat part that lowers Heat; unlocks Collapsible Mast and Directional Array |
 | **Anticipation** | Bonus (×1.3) to the next broadcast after 1–2 days of radio silence |
 | **Archive Mode: Plain** | Setting that turns off all fourth-wall touches |
 | **Archive Shelf** | Main-menu shelf of 13 reel boxes, one per headline ending; missing ones show a hint |
 | **Archivist** | The 2008 narrator who plays the Lantern Tapes; identity depends on the ending |
 | **Assembly of the Isles** | The national parliament: 21 seats |
-| **Awareness** | 0–100: how focused the regime is on Lantern Radio. Levels: Dismissive, Concerned, Hunting, Crackdown |
+| **Awareness** | 0–100: how focused the regime is on Lantern Radio. Rises with each broadcast (by the area's Heat), leaflets, rallies and captures; falls every night by a share of itself, twice as much after a quiet day. Stances: Dismissive, Concerned, Hunting, Crackdown |
 | **Ballot / ballot box** | The voting paper / the sealed box it goes into |
 | **Ballot Box Swap** | Election Day gambit: a box of real ballots replaced with fakes |
 | **Bells, The** | Secret ending: the election is postponed, but a peaceful general strike forces it back |
@@ -751,30 +783,35 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 | **Broadcast** | A message aired on Lantern Radio from the boat (or a relay or buoy) |
 | **Broadcast Composer** | The radio-desk screen where broadcasts are built from cards |
 | **Build (boat)** | The player's chosen mix of boat upgrades, e.g. silent ghost or voter ferry |
+| **Bury (a claim)** | Airing Facts on the same issue to the same constituency as a live claim; each such broadcast lowers that claim's chance of exposure |
 | **Canvass** | War Room action: get an exact poll of one constituency |
 | **Cargo (module)** | Boat part that adds slots; unlocks Hidden Compartment and Passenger Benches |
 | **Chapter Select** | After the first ending, restart from the start of any act to try other endings |
 | **Chorus** | The regime's five propaganda specialists led by Marr: the Whisper, the Echo, the Censor, the Static, the Anthem |
-| **Clarity** | How clearly a household receives a broadcast (0–1); lower far away, behind land, in storms |
+| **Claim / the file** | Every Rumour or Fabrication Wren airs becomes a claim in the Fact Desk's file. It stays there until it is exposed, retracted, proved true or goes cold |
+| **Clarity** | How clearly a household receives a broadcast (0–1); lower far away, behind land, in storms; halved for a shuttered household |
 | **Clean count** | The seats Lantern would have won with no fraud and no Register Purge; decides The Recount and The Stolen Vote |
 | **Clue** | A hint that a gambit is coming (an overheard line, a headline, a companion's unease) |
 | **Coast Guard** | The regime's naval force; runs the patrol boats |
+| **Cold claim** | A claim the Fact Desk will never check again: it survived its one roll, or was not investigated in time |
 | **Cold open** | A playable scene at the start of an act, before any title or menu |
 | **Collapsible Mast** | Antenna level-3 ability: lower the mast to hide the boat (range halved) |
 | **Companion** | A crew member with a station on the boat, War Room role, personal quest and loyalty |
 | **Composure** | Wren's meter in interrogations; losing it means saying too much |
 | **Constituency** | One of the 21 voting areas; each elects one seat |
 | **Conviction (dialogue)** | A dialogue option that needs force of voice; costs Voice |
+| **Count at risk** | A stamp on a poll: the constituency would have fewer than 2 Poll Watchers today, so fraud could flip the seat shown beside it |
 | **Count Night** | The night after Election Day when results are announced |
-| **Count Night choice** | After a win, what Lantern Radio does next: Open Air, Watchdog, Minister or Sail Away |
+| **Count Night choice** | After a win or The People's Signal, what Lantern Radio does next: Open Air, Watchdog, Minister or Sail Away |
 | **Crackdown** | Highest Awareness level (75–100) |
 | **Crew station** | The position a companion takes aboard (engine room, lookout, recorder, deck, second microphone, helm) |
-| **Curfew** | Hours (from 21:00, or all day in Curfew Week) when any boat is suspicious on sight |
-| **Custody** | Being held in prison for 2–6 days; playable; the clock keeps running |
-| **DF boat** | Direction-finding boat: can't see Wren but hears broadcasts and moves to where they came from |
+| **Curfew** | 21:00–24:00 (or all day in Curfew Week): played in real time. Wren must reach a safehouse; any boat a patrol sees is suspicious at once |
+| **Custody** | Being held in a district's harbour lock-up; the length depends on the regime's stance (GDD §10.6); playable; the clock keeps running and the crew works on autopilot |
+| **DF boat** | Direction-finding boat. It hears and never sees: it goes where Heat sends it and listens for the engine noise ring, then calls a patrol cutter. It cannot seize, and cannot find a boat under sail or at Drift |
 | **Direction finding (DF)** | Locating a transmitter from its signal |
 | **Directional Array** | Antenna level-5 ability: aim a broadcast at one constituency |
 | **District** | One of four regions: Fisher's Reach, Foundry Bay, the Saltmarsh, Capital Harbour |
+| **Double, The** | Gambit in every campaign (Act II): the Echo runs a fake Lantern Radio; answered by the Mirror Broadcast duel |
 | **Duel** | A unique non-violent set-piece encounter against a Chorus member |
 | **Early ending** | An ending reached before Day 60: The Quiet Life, The New Anthem, Over the Horizon, The Seventh Silence |
 | **Echo effect** | Aired Quotes mutating as they spread as rumours |
@@ -783,78 +820,87 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 | **Election Day** | Day 60: polls open 07:00–19:00 |
 | **Election Eve** | Day 59: the final broadcast (the Last Frequency) |
 | **Ending layer** | A part of the ending that combines with any headline ending (Silent Tower, Count Night choice, boat's fate, archivist, slides, final tape) |
-| **Engine noise ring** | A faint circle around the boat showing how far the engine can be heard |
+| **Engine noise ring** | A faint circle around the boat showing how far the engine can be heard; patrol cutters and DF boats inside it hear the boat |
 | **Episode** | One in-game day, presented as an episode of a radio serial |
 | **Evidence (card)** | Proof added to a broadcast: Fact, Testimony, Rumour or Fabrication |
-| **Exposure** | The Fact Desk revealing one of Wren's lies; the support it gave is reversed at 150% |
+| **Exposure** | The Fact Desk revealing one of Wren's lies: the Support that broadcast gave is taken back in full, the households that heard it lose Trust, and Integrity drops |
 | **Fabrication** | A false claim; the strongest evidence; costs Integrity and can be exposed |
 | **Fact** | A true, verified claim; safe evidence |
-| **Fact Desk** | Marr's office that checks and exposes Lantern Radio's claims every night |
+| **Fact Desk** | Marr's office. Opens on the night of Day 14 with Act I's claims already in its file; investigates one claim a night (more when the regime presses it), with one roll each |
 | **False flag** | Flying the regime's pennant to fool distant patrols |
 | **False Lights** | Lights & Signals level-5 ability: the boat looks like a trawler at night |
 | **Fear** | 0–100: how afraid a household is; lowers turnout; above 60 shutters close |
 | **Ferry** | Boat carrying voters from islands with no polling station; Wren can do this on Election Day |
-| **First Minister** | Head of government; leader of the party with 11+ seats |
-| **Fraud** | False ballots the regime adds where there are no Poll Watchers (8% of turnout on Campaign) |
+| **First Minister** | Head of government; leader of the party with 11+ seats. Hale has held the office for twenty years without a vote |
+| **Fraud** | False ballots the regime adds where there are no Poll Watchers (8% of turnout on Campaign); one Watcher halves it, two stop it |
 | **Fraud Evidence** | 0–5 pieces of proof of election fraud (Quill's ledger, purge documents, a caught box swap, Watcher reports, Varro's testimony) |
-| **Frequency hopping** | A tuning mini-game during Long broadcasts that lowers Heat |
+| **Frequency hopping** | Holding a drifting tuning needle centred while a Long broadcast is on air, to lower its Heat; can be set to automatic |
+| **Friendly Questioning, The** | The fixed Act I gambit (Days 5–9: the first docking at a guarded port, or dawn of Day 9): a papers check that becomes the Tea Duel |
 | **Funds** | Donated money; spent on bribes, registration, Watchers, bail |
 | **Gadget** | A deck device (Decoy Buoy, Jammer, Flare, Fog Pot, Leaflet Cannon, Recording Buoy) |
-| **Gambit** | One of the regime's 20 hidden dirty tricks; 6–9 happen per campaign |
+| **Gambit** | One of the regime's 20 hidden dirty tricks; 6–9 happen per campaign. Two are in every campaign: the Friendly Questioning and The Double |
 | **Gifts** | Items islanders give Wren; hang in the boat's cabin permanently |
 | **GOTV (get out the vote)** | Election Day broadcasts that raise turnout |
 | **Grey boats** | Slang for Coast Guard patrol boats |
+| **Harbour lock-up** | The small cell block in each district's harbour where ordinary custody is served. Long-term prisoners such as Tobias are on Prison Island instead |
 | **Headline ending** | One of the 13 main endings: what happened to the election and to Wren |
-| **Heat** | How precisely the regime has located the signal in an area; 40 / 70 / 100 thresholds |
+| **Heat** | 0–100, per area: how precisely the regime has located the signal; 40 / 70 / 100 thresholds. Falls in real time, faster once Wren has left the area; does not carry over to the next day |
+| **Held (constituency)** | A constituency that keeps its ground: a relay tower covers it, or one of its influencers is won and free, or it heard a Lantern broadcast in the last week. One that is not held loses Support to state radio twice as fast |
 | **Hoarse** | Voice below 40: broadcasts weaker, voice sounds strained |
 | **Household** | A home in the simulation with 1–5 voters who all vote the same way |
 | **Hull** | The boat's body; its condition meter (0–100) |
-| **Influencer** | A named islander who sways a network of households |
+| **Influencer** | One of 40 named islanders who each sway a network of households. See *Lead influencer* |
 | **Integrity** | 0–100 (starts 70): Lantern Radio's honesty; affects allies and endings |
 | **Interest** | 0–100: how much a household pays attention; raises broadcast effect and turnout |
 | **Interrogation** | A spoken duel: Pressure vs Composure |
 | **Iron Tide** | The ruling party; Hale's regime |
 | **Ironman** | Difficulty with one save; a third capture ends the run |
 | **Issue (card)** | What a broadcast is about: Peace, Jobs, Tradition, Reform, or a local issue |
+| **Jammer** | Gadget fitted by Amos at Refit I (Act I): one patrol's searchlight and radio go dark for a moment |
 | **Lantern (light)** | The porch light a household lights when its Support is above +30 |
 | **Lantern Party** | The opposition party; the player's side |
 | **Lantern Radio** | The pirate broadcast |
 | **Lantern Tapes** | The frame story: recordings found in 2008 |
-| **Lantern, the** | Wren's boat (formerly the *Marigold*) |
+| **Lantern, the** | Wren's boat (formerly the *Marigold*); renamed by hand in the Prologue, lettered properly at Refit I |
 | **LANTERN-1…7** | Call signs of the pirate broadcasters; Wren is the seventh |
+| **Lead influencer** | The one influencer in each constituency (21 of the 40) whose voice can be recorded for broadcasts as a local voice |
 | **Level cap** | The highest upgrade level the boat's modules can reach at its current refit stage |
-| **Lie Low** | Skip a day hidden: Awareness −8, Voice fully restored |
+| **Lie Low** | Skip a day hidden: Awareness drops one full stance, Voice is fully restored, the crew still works that night |
 | **Links** | Connections between households (neighbours, workmates, family) for word of mouth |
-| **Local issue** | A district-specific issue found through conversation; very strong where it applies |
-| **Local voice** | A recorded influencer speaking in a broadcast; trusted more at home |
-| **Lockdown** | Heat 100: the area is sealed for the rest of the day |
+| **Local issue** | An issue that belongs to one constituency (21 in all, one each), found through conversation; very strong there, an ordinary issue elsewhere in the district. Story events can add a temporary one (for example Tobias's arrest) |
+| **Local voice** | A recorded lead influencer speaking in a broadcast; trusted more at home |
+| **Lockdown** | Heat 100: for the rest of the day no broadcast can be started from that area, every patrol in it is suspicious on sight, and patrol boats sit on its exits |
 | **Loyalty** | −3 to +3: a companion's feeling about Wren's choices |
 | **Majority** | 11 or more of 21 seats |
 | **Maritime Security Act** | The law giving Hale control of harbours, boats and radio |
 | **Microphone Mode** | Optional: the player's real voice loudness affects play (processed locally) |
 | **Module** | One of the boat's nine upgradeable parts |
-| **Mood** | A household's emotional state (Hopeful, Angry, Afraid, Proud); affects how tones land |
+| **Mood** | A household's emotional state (Hopeful, Angry, Afraid, Proud); affects how tones land; changed by events |
+| **Morning list** | Shown each dawn: the five biggest gains and the five biggest losses of the night, each with its reason |
 | **Morse** | The lighthouse cat |
 | **Movement** | One of the three story parts: Voice, Silence, Echo |
 | **Mutation** | A Quote changed as it spreads (exaggerated, cut short, mixed up) |
 | **National vote share** | Percentage of all valid votes won nationally |
 | **New Anthem, The** | Early ending: Wren accepts Marr's offer and becomes the voice of the state |
 | **New Campaign+** | Replay keeping boat cosmetics, gifts and the Ship's Log |
-| **Opinion lens** | Map view of Support, Fear, registration and links |
+| **Opinion lens** | Map view of Support, Fear, Interest, registration and links, with each constituency's projected winner and whether it is held |
 | **Opinion simulation** | The system that models all 640 households |
 | **Over the Horizon** | Early ending: Wren sails for the mainland; also a boat fate |
 | **Parts** | Spare parts; spent on boat upgrades, repairs and relays |
 | **Patrol states** | Patrol, Suspicious (?), Chase (!), Lost (…) |
-| **Poll** | An estimate of how people will vote, printed every Sunday (±5) |
-| **Poll Watcher** | A trained volunteer guarding a polling station; 2 per constituency stop fraud |
+| **Poll** | An estimate of how people will vote, printed every Sunday (±5). It shows an honest count, with a "count at risk" stamp where fraud could change the seat |
+| **Poll Watcher** | A trained volunteer guarding a polling station; 2 per constituency stop fraud, 1 halves it |
 | **Polling station** | Where people vote; six small islands have none |
 | **Postponement** | Gambit where Hale tries to cancel the election |
+| **Prepared (answer)** | A duel answer rehearsed beforehand with a companion; it exists only if the player acted on the gambit's clue |
+| **Press the Fact Desk** | Regime move (after Day 14): the Fact Desk investigates extra claims that night |
 | **Pressure** | The interrogator's meter in a duel |
+| **Quiet day** | A day with no broadcasts and no rallies (a Travel day counts): Awareness falls twice as much that night |
 | **Quiet Life, The** | Early ending: Wren accepts permanent silence in exchange for Tobias |
 | **Quote** | A stored line from a broadcast that can spread and mutate |
 | **Radio Silence** | Deliberately not broadcasting; builds Anticipation, or Rumours of Capture |
 | **Rally** | A public gathering (War Room action or Mags's deck ability) |
-| **Recording Buoy** | Gadget that plays a broadcast after Wren leaves, taking the Heat |
+| **Recording Buoy** | Gadget: a buoy loaded with a composed broadcast that goes on air shortly after it is dropped; the effect and the Heat are at the buoy, not the boat |
 | **Recount, The** | Ending: a loss caused by fraud, overturned with proof and a witness |
 | **Reel** | A save file |
 | **Refit** | One of four story stages that rebuild the boat and raise the level cap |
@@ -862,20 +908,23 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 | **Regime turn** | The regime's 2–4 moves each night |
 | **Register / registered** | The official voter list / being on it |
 | **Register Purge** | Gambit removing households from the register |
-| **Registration Drive** | War Room action restoring registration (until Day 50) |
-| **Relay tower** | A second transmitter built at night; extends range and shares Heat |
+| **Registration Drive** | War Room action restoring registration (until the register closes, ten days before Election Day) |
+| **Relaxed timers** | Accessibility setting that stops every timed scene (the tea timer, duel clocks) while the player is choosing |
+| **Relay tower** | A second transmitter built at night; extends range, shares Heat and keeps its constituency held |
+| **Retract** | Airing a Short broadcast with the *Correction* card for a live claim: the claim leaves the file, the Support it gave is given back (no more), and Trust and Integrity rise a little |
 | **Rumour** | An unverified claim; can be investigated into a Fact or proven false |
 | **Rumours of Capture** | Fear spreading after 3+ days of radio silence |
 | **Sail** | Silent, fuel-free movement when the wind allows |
-| **Salvage item** | A rare part from a shipwreck; needed for upgrade levels 4–5 |
+| **Salvage item** | A rare part from a shipwreck; needed for level 5 of a module |
 | **Seat** | One place in the Assembly; won by winning a constituency |
 | **Seize meter** | A ring filling when a chasing patrol is very close; full means capture |
 | **Seized** | Being caught; also the ending overlay when Wren is in custody on Election Day |
 | **Seventh Silence, The** | Ironman-only early ending after a third capture |
 | **Shaken** | After an interrogation: −10% VoiceTrust for a day unless Wren recovers |
 | **Ship's Log** | A daily page of Wren's voyages |
-| **Shutters** | Closed on households with Fear above 60 |
-| **Silent Tower** | The Count Night scene with the real Hale; the player chooses Broadcast the Whisper, Let Him Speak or Leave Him Silent |
+| **Shutters** | Closed on households with Fear above 60: they hear broadcasts at half Clarity and will not open the door on foot |
+| **Silent Tower** | The scene with the real Hale after Count Night (in the Postponed endings, on the night the count should have been); the player chooses Broadcast the Whisper, Let Him Speak or Leave Him Silent |
+| **Skill level** | The number of perks owned in a skill (0–5); what a check such as *[Streetwise 3]* refers to |
 | **Speaker** | The Assembly's regime-appointed chair; breaks ties after a recount |
 | **Static, the** | Blind Chorus member who hunts signals by sound |
 | **Stolen Vote, The** | Ending: a loss caused by fraud that couldn't be proved |
@@ -885,10 +934,10 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 | **Testimony** | A true personal account recorded from an islander |
 | **Throttle levels** | Drift, Slow, Cruise, Full |
 | **Tide** | Rising and falling sea every 6 in-game hours; opens and closes shallow channels |
-| **Tone (card)** | How a broadcast sounds: Hopeful, Angry, Fearful, Humorous, Solemn |
+| **Tone (card)** | How a broadcast sounds: Hopeful, Angry, Solemn (from the start), Humorous (Rhetoric 1), Fearful (Rhetoric 2) |
 | **Transmitter** | The radio sender; also a boat module and condition meter |
-| **Travel** | Crossing between districts; takes the rest of the day |
-| **Trust** | 0–100: how much a household trusts Lantern Radio; grows with honest broadcasts |
+| **Travel** | Crossing between districts; takes the rest of the day; counts as a quiet day for Awareness |
+| **Trust** | 0–100: how much a household trusts Lantern Radio; grows with honest broadcasts, falls when a lie is exposed |
 | **Turnout** | Share of registered voters who actually vote |
 | **Voice (card)** | Who speaks in a broadcast: Wren, Calder, or a local voice |
 | **Voice (resource)** | Wren's 0–100 speaking strength |
@@ -899,7 +948,7 @@ Each mechanic is described as **What it is · Why it exists · How it works · T
 | **Weapons** | None. There are no weapons in this game; Wren's only weapon is their voice |
 | **Whisper, the** | Chorus interrogator who pours tea |
 | **Word of mouth** | Households drifting toward their neighbours' views each night |
-| **XP** | Experience points; raise Wren's level (max 20) |
+| **XP** | Experience points; raise Wren's level (max 20). Each level gives one perk point |
 
 ---
 

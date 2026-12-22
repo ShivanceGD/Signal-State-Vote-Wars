@@ -1,8 +1,8 @@
 # Dialogue tool decision: Ink vs Yarn Spinner
 
-> **Status:** P0 recommendation, waiting for the user's sign-off. When it's agreed, add one line to `Docs/ai/DECISIONS.md`.
-> **Install:** not now. The package is installed at the start of **P1** (roadmap P0 says only "choose").
-> **Context:** GDD §19.1 lists both tools ("Ink (inkle, MIT) or Yarn Spinner (MIT), with a custom presentation layer"). The plan leans Ink.
+> **Status:** **Decided: Ink is the dialogue tool** (GDD v2.0 §19.1 and §25 decision 36; this note aligned 2026-12-21). The text below is the P0 comparison that led to the decision, kept as a record.
+> **Install:** done in P1. The story files are in `Assets/_Game/Narrative/Ink/`; the working agreement is `INK_CONTRACT.md`.
+> **Context:** before v2.0, GDD §19.1 listed both tools. It now names Ink only, and adds that story files hold no tuning numbers.
 
 ## 1. Recommendation
 **Use Ink** (inkle), with a small in-house tool that stamps a stable **line ID** on every line, and a bridge to Unity Localization.
@@ -13,7 +13,7 @@ Why, in short:
 3. **Save state is one JSON string** (`story.state.ToJson()`), which drops straight into our versioned JSON saves (GDD §19.1).
 4. **Inky** (the free Ink editor) lets a writer play a scene instantly with no Unity open.
 
-The cost: Ink has **no built-in line IDs and no built-in localization**. Yarn Spinner has both. We accept that cost and close the gap with tooling (§5). If that tooling turns out too costly in P1, Yarn Spinner is the fallback; nothing in this decision blocks a switch before P1 writing starts in earnest.
+The cost: Ink has **no built-in line IDs and no built-in localization**. Yarn Spinner has both. We accept that cost and close the gap with tooling (§5). Yarn Spinner was the fallback while this was a recommendation; the choice of Ink is now final.
 
 ## 2. Comparison
 | Topic | Ink | Yarn Spinner | Edge |
@@ -60,7 +60,7 @@ SignalState.Editor
 3. Presenter: shows the String Table entry for the line's ID; falls back to Ink's text if missing (dev builds only, with a warning).
 4. Variable slots inside a line (`{days_left}`): written as Smart String placeholders in the table so translators can reorder them.
 5. Voice-over: the same ID is the Addressables key of the voice clip (`VO/<id>`); the shipping AI voices currently use a key built from speaker + text (`VoiceKey`), see AUDIO_DIRECTION §12.
-6. Estimated effort: about one programmer-week in P1. If it overruns badly, re-run this decision with Yarn Spinner before more than one act is written.
+6. Estimated effort: about one programmer-week.
 
 ## 6. Risks
 | Risk | Mitigation |

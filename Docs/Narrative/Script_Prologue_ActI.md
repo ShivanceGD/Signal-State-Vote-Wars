@@ -1,6 +1,6 @@
 # Script draft: Prologue and Act I
 
-> **Status:** P0 first draft. Readable, not final. Lines will be trimmed for voice and moved into Ink in P1 (see `DIALOGUE_TOOL_DECISION.md`).
+> **Status:** P0 first draft, aligned with GDD v2.0 (2026-12-21). Readable, not final. This draft (Prologue + all of Act I, ending Day 14) is also the demo (GDD §22). Lines will be trimmed for voice and moved into Ink in P1 (see `DIALOGUE_TOOL_DECISION.md`).
 > **Outline:** `STORY_OUTLINE.md` §2–3. **Numbers:** none here; mechanics are cited by GDD section.
 > **Wren** is they/them and "Captain". Wren's lines are written neutral so the player's tone choices can colour them.
 
@@ -57,10 +57,12 @@ OFFICER: Then it's listened enough.
 *WREN arrives, out of breath.*
 
 WREN: He's nineteen. Whatever he did, I'll answer for it.
-OFFICER: Nobody answers for anybody, Captain. That's the point of papers. *(to the others)* Routine questioning.
+OFFICER: Nobody answers for anybody, Captain. That's the point of papers. *(He tears the carbon copy from his order book and puts it in Wren's hand.)* Next of kin gets the copy. *(to the others)* Routine questioning.
 TOBIAS *(as they lead him to the grey boat)*: Wren, the frequency's still on the dial. Somebody should use it.
 
-*The grey boat leaves. Wren picks up a broken valve from the boards.*
+*The grey boat leaves. Wren is left holding the order: a name, a stamp, a date, one typed line. Then Wren picks up a broken valve from the boards.*
+
+→ Wren gains the Fact card *The order for Tobias's arrest* (the one Fact Wren starts with, GDD §6.1). It is true and checkable. Lena will ask for it (1.7).
 
 ▸ **CHOICE** (no effect on numbers; shapes Wren's first-broadcast line options)
 - *Pocket the valve.* → `a0_keepsake = valve`
@@ -105,11 +107,13 @@ AMOS *(radio, from the lighthouse)*: Easy. Keep the light on your stern. Lightho
 
 | Slot | Options this time |
 |---|---|
-| **Issue** | *Tobias's arrest* (local issue, unlocked by P.4) · Peace |
+| **Issue** | *Tobias's arrest* (a temporary story issue, added by P.4; GDD §5.2) · Peace |
 | **Tone** | Hopeful · Angry · Solemn |
 | **Evidence** | *Testimony: "I saw it."* (Wren's own) |
 | **Voice** | Wren |
 | **Length** | Short |
+
+*(Starting tones are Hopeful, Angry and Solemn; Humorous and Fearful come later with Rhetoric perks, GDD §6.1. The Fact card from P.4 stays in the journal for now; this first broadcast uses the ready-made Testimony.)*
 
 AMOS: Short. People are frightened. A frightened man will listen to thirty seconds. He'll switch off a sermon.
 AMOS: The preview shows you who might hear you. It isn't a promise. People are people.
@@ -137,7 +141,7 @@ AMOS *(radio, very quietly)*: …There. You see that?
 **TITLE CARD: SIGNAL STATE**
 
 ## P.8 · THE CAVE · before dawn
-*Wren paints over MARIGOLD with a brush and a tin of amber. The letters show faintly through the first coat.*
+*Wren paints over MARIGOLD with a brush and a tin of amber, then daubs the new name over it by hand, uneven. The old letters show faintly through the first coat. (The name is lettered properly at Refit I, 1.10.)*
 
 AMOS: Every boat that's been in trouble wants a new name.
 WREN: The Lantern.
@@ -179,7 +183,7 @@ ROSA *(not turning around)*: Some fires you leave in the grate, Captain. Order s
 → `lore_l3_seen = true`
 
 ## 1.3 · NETMAKERS' ROW · FATHER IBBOT · Day 2–4
-FATHER IBBOT: Render unto Caesar, Captain. The Admiral kept us fed when the sea was full of mines.
+FATHER IBBOT: Give the Admiral what is the Admiral's, Captain. He kept us fed when the sea was full of mines.
 WREN: And your son?
 *(Pause.)*
 FATHER IBBOT: …My son was impatient. Good day.
@@ -220,7 +224,7 @@ NOTICE: *BY ORDER: Routine papers checks at all licensed harbours. Masters of ve
 PELL *(if aboard, reading over Wren's shoulder)*: "Refreshments." That's never good.
 
 ## 1.6 · THE FRIENDLY QUESTIONING · Days 5–9 · first guarded port · Episode {n}: "Tea With a Stranger"
-*Scripted gambit, GDD §10.5 #1. Triggers at the first guarded port Wren docks at between Days 5 and 9.*
+*Scripted gambit and a fixed scene, GDD §10.5 #1. Triggers the first time Wren docks at a guarded port between Days 5 and 9, or at dawn on Day 9 if that has not happened (the harbour office sends for Wren). A seizure at sea before this scene is ordinary custody in the harbour lock-up and does not replace it (GDD §10.6).*
 
 ### 1.6a · The papers check
 *A young OFFICER at the harbour office desk. Nervous.*
@@ -252,11 +256,11 @@ THE WHISPER *(after a lie)*: Ah. Well. The lighthouse keeper's cat says otherwis
 THE WHISPER: Somebody spoke on the air that night. "Lantern Radio." A nice phrase. *(sips)* You'd have the skills.
 
 ▸ **ANSWER**
-- **Truthful** (dangerous): "I did." → Pressure drops (he's surprised), but `a1_tea_leak` gains `confession`; Awareness rises that night (GDD §10.6–10.7).
+- **Truthful** (dangerous): "I did." → Pressure drops (he's surprised), but `a1_tea_leak` gains `confession`; a confession raises Awareness (GDD §10.7).
 - **Evasive:** "Lots of navy operators came home."
 - **Defiant:** "If I had, would it have been wrong?"
 - **Lie:** "I don't own a transmitter." *(He doesn't know about the Lantern's transmitter: the lie holds.)*
-- **Prepared** (only with a clue flag): "Your notice said refreshments. It didn't say questions." → Composure up; THE WHISPER laughs genuinely.
+- **Prepared** (the fifth answer type, GDD §10.7; only with a clue flag): "Your notice said refreshments. It didn't say questions." → Composure up; THE WHISPER laughs genuinely.
 
 **Round 3: The name** *(the risk round)*
 THE WHISPER: You've made friends quickly. A café. A boy with fuel cans. *(sets down cup)* What's the boy's name?
@@ -265,10 +269,10 @@ THE WHISPER: You've made friends quickly. A café. A boy with fuel cans. *(sets 
 - **Truthful:** "Pell." → `a1_tea_leak = name` (the regime watches Pell's fuel dump that night; Pell loyalty falls if he learns how)
 - **Evasive:** "Boys sell fuel all over the Reach."
 - **Defiant:** "Ask him yourself."
-- **Turn the conversation** (needs Composure above the duel's threshold, GDD §10.7): "You know his name already. You want to see if I'll give it. Why does that matter to you?"
+- **Turn the conversation** (needs Composure at or above the duel's threshold, GDD §10.7): "You know his name already. You want to see if I'll give it. Why does that matter to you?"
 
-THE WHISPER *(if turned)*: …You're good at this. *(quieter)* It matters because the people above me think fear works best when you do the work for them. I think tea works better. *(beat)* There's a man at the Fact Desk who'll read everything you say on air from now on. A woman, actually. Be careful with numbers. She loves numbers.
-→ reveals the Fact Desk early: `a1_knows_fact_desk = true`
+THE WHISPER *(if turned)*: …You're good at this. *(quieter)* It matters because the people above me think fear works best when you do the work for them. I think tea works better. *(beat)* There's a woman in the capital who has asked for an office and a great many filing cabinets. She hasn't got them yet. When she has, she'll read everything you've said on air, from the first night. Be careful with numbers. She loves numbers.
+→ a hint that something is coming, not yet open (the Fact Desk opens on the night of Day 14, with Act I's claims already in its file; GDD §6.4): `a1_knows_fact_desk = true`
 
 **Ending the duel**
 *The tea goes cold.*
@@ -276,12 +280,12 @@ THE WHISPER *(if turned)*: …You're good at this. *(quieter)* It matters becaus
 THE WHISPER: More tea? Take your time. We have all the days in the world. You don't.
 
 → `a1_tea_outcome`:
-- **won** (Composure held, conversation turned): THE WHISPER leaves. The young OFFICER from 1.6a brings Wren a blanket in the cell and whispers: "Day after tomorrow, the patrol goes round Kettle Isle the long way." (He becomes the Act I informant, GDD §10.5 #1 counterplay.) → `a1_informant = true`
-- **lost** (Composure broken, nothing leaked): held overnight.
+- **won** (Composure at or above the threshold when the duel ends, GDD §10.7): THE WHISPER leaves. The young OFFICER from 1.6a brings Wren a blanket in the cell and whispers: "Day after tomorrow, the patrol goes round Kettle Isle the long way." (He becomes the Act I informant, GDD §10.5 #1 counterplay.) → `a1_informant = true`
+- **lost** (Composure below the threshold, nothing leaked): held overnight.
 - **leaked** (a name, safehouse or relay given): held overnight; the regime acts on it that night.
 
 ### 1.6c · Cell · night
-*A whitewashed room, a cot, a barred window onto the harbour. Far off, through the bars, a lamp burning in a kitchen window.*
+*The harbour lock-up (GDD §10.6). A whitewashed room, a cot, a barred window onto the harbour. Far off, through the bars, a lamp burning in a kitchen window.*
 WREN *(alone, inner)*: One light. Still on.
 
 ### 1.6d · Released at dawn
@@ -294,23 +298,28 @@ AMOS *(radio, as soon as Wren is aboard)*: There you are. Did they give you tea?
 
 ⟨TUTORIAL⟩ The War Room shows what the crew did without Wren (GDD §10.6 crew autopilot).
 
-## 1.7 · RECRUITING LENA · Days 6–11
+## 1.7 · RECRUITING LENA · about Day 10
+*The first morning after the Tea Duel, Day 10 at the latest. It never falls on the morning of the fog chase (1.9, Day 11).*
 *LENA ODUYA (40s), former editor of the* Reach Gazette *(closed under the Act), now mends nets in a back room. Every wall is stacked with banned newspapers.*
 
 LENA: I heard your little broadcast. Very moving. Was any of it true?
 WREN: All of it.
 LENA: That's what Hale says too. *(sets down the net)* Bring me something I can check, Captain. Then we'll talk.
 
-*Investigation: the wartime fishing compensation (proposal). Fishermen lent their boats to the blockade runs and were promised payment after the war. Talking to three Gull Haven families, Doran on Kettle Isle, and finding the 1945 promise in Lena's own archive gives the Fact card* The Unpaid Fleet.
+*Wren already holds one Fact she can check: the order for Tobias's arrest (P.4). That is enough to recruit her.*
+
+*Optional fuller proof: the wartime fishing compensation (proposal). Fishermen lent their boats to the blockade runs and were promised payment after the war. Talking to three Gull Haven families, Doran on Kettle Isle, and finding the 1945 promise in Lena's own archive gives the Fact card* The Unpaid Fleet.
 
 ▸ **CHOICE: how to answer Lena**
-- **Bring the proof** (needs the Fact card) → `a1_lena_recruit = proved`
-LENA *(reading the 1945 page)*: My own paper. I printed that promise. *(beat)* Fine. I'll check everything you say before you say it. Everything. If you lie to them, you lie to me, and I'll go.
+- **Bring the proof** (needs a Fact card; Wren has had one since the Prologue) → `a1_lena_recruit = proved`
+LENA *(if shown the arrest order)*: A stamp, a signature, a date. *(turns it over)* They took a boy for a radio and they wrote it down. That I can check.
+LENA *(if shown* The Unpaid Fleet*, reading the 1945 page)*: My own paper. I printed that promise.
+LENA *(either way, after a beat)*: Fine. I'll check everything you say before you say it. Everything. If you lie to them, you lie to me, and I'll go.
 - **Plead** ("There isn't time to prove everything.") → `a1_lena_recruit = pleaded` (she refuses for now; returns at the next Sunday paper if the proof arrives)
-- **Air it first, prove it after** → `a1_lena_recruit = not_yet`; airing it as a Rumour costs Integrity (Bible §7.9).
+- **Air it first, prove it after** → `a1_lena_recruit = not_yet`; airing it as a Rumour costs Integrity and puts a claim in the Fact Desk's file (Bible §7.9, GDD §6.4).
 
 ## 1.8 · KETTLE ISLE · CAPTAIN DORAN · Days 8–12
-*Veterans' island. A memorial to the blockade runners. CAPTAIN DORAN (70s, retired) feeds gulls.*
+*Veterans' island. Doran lives on its outer islet, the ten households with no polling station (GDD §4.3). A memorial to the blockade runners. CAPTAIN DORAN (70s, retired) feeds gulls.*
 
 DORAN: I sailed with Corvan Hale. He saved this country.
 WREN: I know. My father ran the blockade too.
@@ -322,7 +331,7 @@ DORAN: Then you know what it cost. And you go on the air calling him a tyrant.
 DORAN *(if earned or asked)*: …There's no polling station on this island, you know. Never was. If anybody wants our vote, they'll have to come and fetch us.
 *(Seeds the Election Day ferry run.)*
 
-## 1.9 · FOG CHASE · VARRO · Days 10–13
+## 1.9 · FOG CHASE · VARRO · Day 11
 *Night, fog. A grey boat's searchlight sweeps the water: a bigger, faster boat than the usual patrols. COMMANDER INES VARRO on her bridge.*
 ⟨GAMEPLAY: stealth chase in fog; the player cannot outrun her and isn't meant to.⟩
 
@@ -339,29 +348,31 @@ VARRO *(loudhailer, to her own crew)*: Lost them in the fog. Bring her about.
 PELL *(if aboard)*: She had us. She had us cold.
 WREN: Then why are we still here?
 
-## 1.10 · REFIT I · THE LIGHTHOUSE · Days 12–13
-*Amos and Pell raise a tall mast; a small radio studio is built into the wheelhouse.*
+## 1.10 · REFIT I · THE LIGHTHOUSE · night of Day 12
+*Amos and Pell raise a tall mast; a small radio studio is built into the wheelhouse; a lantern is hung at the bow. The name is lettered properly over Wren's hand-daubed coat. A shadow of MARIGOLD still shows under it.*
 AMOS: Now they'll hear you on Kettle Isle without you having to row there.
-⟨TUTORIAL: refits and range, GDD §7⟩
+⟨TUTORIAL: refits and range, GDD §7.5⟩
+AMOS: And one more thing. Switch this on, and the nearest grey boat's searchlight and wireless go dark for a breath or two. Don't ask me where I learned to build it.
+⟨TUTORIAL: the Jammer, fitted with Refit I, GDD §7.7⟩
 
 ## 1.11 · SUNDAY PAPERS · Day 7 and Day 14
 *Templated (newspaper system, GDD §3.1). Example Day 14 headline slots:*
 - Lead: *"REACH CALM AS COAST GUARD DISMISSES 'PIRATE SIGNALS'"*
-- Poll box: Fisher's Reach Lantern / Iron Tide / undecided: `{poll_reach}`
+- Poll box: Fisher's Reach Lantern / Iron Tide / undecided: `{poll_reach}`. A seat with too few Poll Watchers carries the "count at risk" stamp (GDD §4.7)
 - If `a1_lena_recruit = proved`: a small advert on page 6: *"Nets mended. Truth by appointment."* (Lena's joke)
 
 ## 1.12 · ACT I ENDING · Day 14 · Episode 14: "Rumours of Pirate Signals"
 *Night montage, wide aerial over the Reach. Wherever households have reached the lantern threshold (Art Bible: Returning Colour), a lantern lights in a window and the house regains its colour. The child's window from P.7 is lit, with a drawing of a boat taped to the glass.*
 
-[RADIO] HALE: *(Hale address, Day 14: see `Hale_Address_Template.md`, Example A.)*
+[RADIO] HALE: *(The address that closes Act I, heard at dawn after the night's regime turn, GDD §17.5: see `Hale_Address_Template.md`, Example A.)*
 
 *Aboard the Lantern. Amos, Pell (if recruited), Lena (if recruited), Morse.*
 AMOS: He said "rumours". Four years he's not had to say anything about anyone.
 LENA *(if present)*: When a government denies something nobody asked about, print it on the front page.
 WREN: Then we keep going.
 
-### End-of-week stinger · FACT DESK, CAPITAL HARBOUR · night
-*A large office, empty desks being unpacked. DR. ILSE MARR (40s) pins a typed transcript to the wall: Wren's first broadcast, the free line underlined in red (`a0_first_words`).*
+### End-of-week stinger · FACT DESK, CAPITAL HARBOUR · the night of Day 14
+*The Fact Desk opens tonight (GDD §6.4). A large office, empty desks being unpacked. One filing drawer is already full: every Rumour and Fabrication Lantern Radio has aired since Day 0. DR. ILSE MARR (40s) pins a typed transcript to the wall: Wren's first broadcast, the free line underlined in red (`a0_first_words`).*
 MARR *(to an unseen clerk)*: Every word they say. Every night. Typed, dated, filed.
 CLERK: To check whether it's true, Doctor?
 MARR: To check whether it's *theirs*. *(beat)* I don't need them to confess. I only need them to keep talking.
@@ -385,8 +396,8 @@ MARR: To check whether it's *theirs*. *(beat)* I don't need them to confess. I o
 | `a1_tea_outcome` | won / lost / leaked | Informant, Amos's line, Whisper's later scenes |
 | `a1_tea_leak` | none / confession / name / safehouse / relay | Regime turn that night |
 | `a1_informant` | bool | Patrol tips in Act I–II |
-| `a1_knows_fact_desk` | bool | Early Fact Desk tutorial |
-| `a1_lena_recruit` | proved / pleaded / not_yet | Lena joins, Integrity checks |
+| `a1_knows_fact_desk` | bool | An early hint of the Fact Desk (it opens on Day 14); a line from Amos or Lena before the stinger |
+| `a1_lena_recruit` | proved / pleaded / not_yet | Lena joins (lower exposure chance, GDD §6.4) |
 | `a1_doran_respect` | earned / challenged / asked | Kettle Isle ferry, veterans' network |
 | `a1_varro_hail` | silent / honest / defiant | Varro's Act IV persuasion |
 

@@ -139,9 +139,20 @@ namespace SignalState.UI
             float hour = runner.DisplayHour;
             int h = Mathf.FloorToInt(hour), m = Mathf.FloorToInt((hour - h) * 60f);
             _objective.text = string.IsNullOrEmpty(s.objective) ? "" : "► " + s.objective;
-            _day.text = $"DAY {s.day}";
-            _time.text = runner.IsNight ? "NIGHT" : $"{h:00}:{m:00}";
-            _act.text = $"Act {Roman(runner.Campaign.Act)} · {s.districts[runner.Campaign.ActDistrict].name} · {s.electionDay - s.day} days to the vote";
+            if (runner.SliceFinished)
+            {
+                // The build stops after its last playable day: don't announce a day and an act that can't be played.
+                int last = runner.LastPlayableDay;
+                _day.text = $"DAY {last}";
+                _time.text = "END";
+                _act.text = $"Act {Roman(CampaignClock.ActDistrict(runner.Campaign.Config, last) + 1)} is over · this build ends here";
+            }
+            else
+            {
+                _day.text = $"DAY {s.day}";
+                _time.text = runner.IsNight ? "NIGHT" : $"{h:00}:{m:00}";
+                _act.text = $"Act {Roman(runner.Campaign.Act)} · {s.districts[runner.Campaign.ActDistrict].name} · {s.electionDay - s.day} days to the vote";
+            }
             _voice.text = $"Voice {s.voice:0}" + (runner.Campaign.Hoarse ? " (hoarse)" : "") + (s.shaken ? " (shaken)" : "") + (s.resources.teaWithHoney > 0 ? $" · tea ×{s.resources.teaWithHoney} (H)" : "");
             _integrity.text = $"Integrity {s.integrity:0}";
             int d = _station != null ? _station.DistrictIndex : 0;

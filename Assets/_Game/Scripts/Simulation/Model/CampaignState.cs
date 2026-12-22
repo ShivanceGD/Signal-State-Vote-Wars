@@ -34,6 +34,15 @@ namespace SignalState.Simulation
         public bool loudNight;
         public bool sleepingAboard;
 
+        /// <summary>Hour of the day when the game was saved part-way through a day, or −1 for a dawn save (the day starts at its normal hour).</summary>
+        public float clockHour = -1f;
+        /// <summary>True when <see cref="boatX"/>, <see cref="boatZ"/> and <see cref="boatHeading"/> hold where the Lantern was at a mid-day save.</summary>
+        public bool hasBoatPose;
+        public float boatX;
+        public float boatZ;
+        /// <summary>Compass heading in degrees (rotation about the vertical axis).</summary>
+        public float boatHeading;
+
         public CampaignResources resources = new CampaignResources();
         public BoatState boat = new BoatState();
         /// <summary>Ink story state (JSON), saved with the campaign.</summary>

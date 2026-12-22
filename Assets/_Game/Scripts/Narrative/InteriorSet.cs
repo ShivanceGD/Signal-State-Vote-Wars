@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace SignalState.Narrative
 {
-    /// <summary>Purpose: the camera spots of an interior scene (Int_Lighthouse, Int_InterrogationRoom, Int_Archive), by the names the story uses in <c>#scene:</c> tags.</summary>
+    /// <summary>Purpose: the camera spots of an interior scene (Int_Lighthouse, Int_InterrogationRoom, Int_Archive, Int_Landmarks), by the names the story uses in <c>#scene:</c> tags.</summary>
     /// <remarks>Usage: one per interior scene, placed by the scene builder. <see cref="InteriorDirector"/> raises a spot's camera priority to show it.</remarks>
     public class InteriorSet : MonoBehaviour
     {

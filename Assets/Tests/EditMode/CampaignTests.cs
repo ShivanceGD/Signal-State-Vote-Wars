@@ -26,6 +26,32 @@ namespace SignalState.Tests
         }
 
         [Test]
+        public void Save_KeepsTheHourAndBoatPoseOfAMidDaySave()
+        {
+            var s = SimTestUtil.NewCampaign().State;
+            s.clockHour = 13.5f; s.hasBoatPose = true; s.boatX = 42f; s.boatZ = -17f; s.boatHeading = 270f;
+            var loaded = SaveSystem.FromJson(SaveSystem.ToJson(s));
+            Assert.AreEqual(13.5f, loaded.clockHour, 0.0001f);
+            Assert.IsTrue(loaded.hasBoatPose);
+            Assert.AreEqual(42f, loaded.boatX, 0.0001f);
+            Assert.AreEqual(-17f, loaded.boatZ, 0.0001f);
+            Assert.AreEqual(270f, loaded.boatHeading, 0.0001f);
+        }
+
+        [Test]
+        public void Save_WithoutMidDayFields_LoadsAsADawnSave()
+        {
+            // A save written before the mid-day fields existed has neither of them.
+            string json = SaveSystem.ToJson(SimTestUtil.NewCampaign().State);
+            StringAssert.Contains("\"clockHour\":-1.0,", json);
+            StringAssert.Contains("\"hasBoatPose\":false,", json);
+            json = json.Replace("\"clockHour\":-1.0,", "").Replace("\"hasBoatPose\":false,", "");
+            var loaded = SaveSystem.FromJson(json);
+            Assert.Less(loaded.clockHour, 0f);
+            Assert.IsFalse(loaded.hasBoatPose);
+        }
+
+        [Test]
         public void Save_FromANewerVersion_IsRefused()
         {
             var s = SimTestUtil.NewCampaign().State;

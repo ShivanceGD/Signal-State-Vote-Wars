@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 namespace SignalState.Narrative
 {
-    /// <summary>Purpose: shows interiors behind the story and the War Room: the lighthouse at night, the cell in custody, the interrogation room and the 2008 archive.</summary>
+    /// <summary>Purpose: shows interiors behind the story and the War Room: the lighthouse at night, the cell in custody, the interrogation room, the 2008 archive, and the town landmarks (meeting hall, windmill, net loft).</summary>
     /// <remarks>Usage: one in the Core scene. Interior scenes are authored in the Editor (Assets/_Game/Scenes/Int_*.unity) and loaded additively the first time they are needed; switching is done with Cinemachine camera priorities.
     /// Notes: reacts to <c>#scene:</c> story tags, nightfall (lighthouse War Room) and dawn (back to the boat).</remarks>
     public class InteriorDirector : MonoBehaviour
@@ -21,10 +21,14 @@ namespace SignalState.Narrative
             new Mapping { id = "interrogation", scene = "Int_InterrogationRoom" },
             new Mapping { id = "cell", scene = "Int_InterrogationRoom" },
             new Mapping { id = "archive", scene = "Int_Archive" },
+            new Mapping { id = "hall", scene = "Int_Landmarks" },
+            new Mapping { id = "mill", scene = "Int_Landmarks" },
+            new Mapping { id = "loft", scene = "Int_Landmarks" },
         };
 
         private readonly Dictionary<string, InteriorSet> _loaded = new Dictionary<string, InteriorSet>();
         private readonly HashSet<string> _loading = new HashSet<string>();
+        private static readonly int IndoorId = Shader.PropertyToID("_SS_Indoor");
         private string _wanted = "";
 
         /// <summary>The interior spot on screen, or "" for the world.</summary>
@@ -38,6 +42,7 @@ namespace SignalState.Narrative
 
         private void OnDisable()
         {
+            Shader.SetGlobalFloat(IndoorId, 0f);
             story.TagRaised -= OnTag;
             if (session.Runner == null) return;
             session.Runner.NightStarted -= OnNight;
@@ -58,6 +63,7 @@ namespace SignalState.Narrative
         public void Show(string id)
         {
             _wanted = id;
+            Shader.SetGlobalFloat(IndoorId, id.Length != 0 && SceneFor(id) != null ? 1f : 0f); // the toon shader lights rooms by their own lamps only
             foreach (var set in _loaded.Values) set.Show("");
             if (id.Length == 0) return;
             string scene = SceneFor(id);

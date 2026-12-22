@@ -1,12 +1,13 @@
 # SIGNAL STATE — Art Bible
 
-**Official art direction: Clear-Line Noir with Returning Colour** · Version 1.0 · decided 2026-12-17
+**Official art direction: Clear-Line Noir with Returning Colour** · Version 1.1 · 2026-12-21 · aligned with GDD v2.0 · style decided 2026-12-17
 
-> The visual rules for the whole game. Every artist, technical artist and level designer works from this document.
+> The visual rules for the whole game. Every AI agent that builds art, shaders or scenes works from this document; the user judges the result by eye.
 > - **Reference images:** [ArtRefs/index.html](ArtRefs/index.html) (the two "Recommended" images are the target; they are AI concept images for direction only, never shipped).
 > - **Why this style was chosen:** [ART_STYLE_OPTIONS.md](ART_STYLE_OPTIONS.md).
 > - **Game terms** (Support, Fear, Heat, constituency…) are explained in the [Bible glossary](SIGNAL_STATE_BIBLE.md#part-9--glossary-az).
-> - Engine: **Unity 6, URP**. The game is **fully 3D**.
+> - Engine: **Unity 6, URP**. The game is **fully 3D**. PC only.
+> - **How the art is made:** environment art is **procedural** (decision 2026-12-19): Editor code writes vertex-coloured meshes into assets, and one hand-written toon shader family draws them. No textures, no bought or downloaded models. Details: §5 and §13.
 
 ---
 
@@ -17,7 +18,7 @@ The Halvern Isles are drawn like a mid-century European adventure comic: even in
 
 ## 2. Pillars
 1. **Colour is a vote.** Saturation is gameplay information. A player must be able to read a town's mood in 3 seconds without opening a menu.
-2. **Ink makes it readable.** Every object has a clean outline and a clear silhouette, at 1280×800 on a Steam Deck and at 4K.
+2. **Ink makes it readable.** Every object has a clean outline and a clear silhouette, from 1080p to 4K (PC targets: GDD §19.4).
 3. **Day is hope, night is danger.** Daylight is flat and friendly; night carries the menace (patrols, curfews, interrogations).
 4. **The Lantern is always in colour.** The boat carries the voice, so it is never grey.
 5. **The regime has no colour of its own.** Only steel grey and signal red, and its light takes colour away.
@@ -88,7 +89,7 @@ Each household gets a **Saturation** value from 0 (grey) to 1 (full colour), dri
 |---|---|
 | **Outlines** | Ink `#1E1E24`. Characters and boats: inverted-hull outlines, 2 px at 1080p. Buildings and terrain: screen-space edge detection. Outlines **thin with distance** and **fade into fog**, never disappearing completely within 150 m |
 | **Shading** | Toon ramp with **2 light steps + 1 shadow**; hard edges; a soft rim light on characters and the boat only |
-| **Textures** | No photo textures. Flat colour from one **shared palette texture** plus a few hand-drawn detail decals (planks, bricks, nets) in ink lines |
+| **Colour and detail** | No textures. Flat colour is stored **in the mesh as vertex colour**, using the §3 palette. Detail (planks, bricks, nets, shutters) is modelled as simple geometry and read through the ink outline, not drawn on a texture |
 | **Shapes** | Simple and slightly exaggerated: tall antennas, chunky boats, crooked chimneys, big windows. Silhouettes must read from above |
 | **Water** | Flat toon sea: two tones + ink-line wave crests and foam edges; Gerstner waves for storms; reflections only of lights (windows, lanterns, searchlights) |
 | **Sky** | Flat painted gradients are forbidden: skies use 3 flat bands + ink-outlined clouds |
@@ -114,12 +115,12 @@ Each household gets a **Saturation** value from 0 (grey) to 1 (full colour), dri
 - **Refits change it visibly** (GDD §7.5):
   | Stage | Look |
   |---|---|
-  | The *Marigold* | Faded paint (the only time the boat is muted, saturation 0.6), patched hull, transmitter in a crate, thin whip antenna |
-  | Refit I: the Lantern | Tall antenna mast, wheelhouse studio, amber bow lantern, the new name hand-painted |
+  | The old boat (the *Marigold* as found) | Faded paint (the only time the boat is muted, saturation 0.6), patched hull, transmitter in a crate, thin whip antenna. In the Prologue Wren paints over the old name and daubs **the Lantern** by hand; the outline of *Marigold* never fully disappears (GDD §7.1) |
+  | Refit I: the Lantern | Tall antenna mast, wheelhouse studio, amber bow lantern, the name lettered properly (GDD §7.5) |
   | Refit II: the Dockyard Refit | Reinforced hull, bigger engine housing, cargo hatch, union-red trim |
   | Refit III: the Last Transmitter | Brass fittings, directional antenna array; the brightest object on the sea |
 - **Every module level** adds a visible part (GDD §7.6). Upgrades are drawn in the same ink style, newer wood slightly lighter.
-- **Cosmetics and gifts** are small spots of colour from the towns you won; scratches and patches are ink-line decals that never reset.
+- **Cosmetics and gifts** are small spots of colour from the towns you won; scratches and patches are small ink-line marks that never reset.
 - **Broadcasting:** amber **radio-wave rings** spread from the antenna across the water (flat rings with ink edges); range shown by how far they travel; Clarity shown by ring sharpness.
 
 ---
@@ -128,7 +129,7 @@ Each household gets a **Saturation** value from 0 (grey) to 1 (full colour), dri
 - **Proportions:** slightly stylised (heads about 1/6.5 of height), big readable hands (hands on the radio dial are a recurring close-up).
 - **Faces:** simple features, strong eyebrows, expressive mouths (lip movement matters: this is a game about voice).
 - **Grey and colour apply to people too:** islanders in grey towns wear washed-out clothes; as their home's colour returns, so does theirs.
-- **Wren:** gender-neutral design; navy pea coat, amber scarf, radio headphones around the neck; changes over time (stubble after custody, tired eyes, a hoarse posture).
+- **Wren:** gender-neutral design; navy pea coat, amber scarf, radio headphones around the neck; changes over time (after custody: tired eyes, a borrowed coat; GDD §17.4).
 - **Regime:** Steel uniforms with Signal Red stripes; caps hide eyes; no individual colour.
 - **Companions:** each has one signature colour object (Amos's amber cardigan, Pell's red cap, Lena's green ink-stained fingers, Mags's blue overalls, Tobias's scarf like Wren's, Varro's steel coat with a single amber button after she defects).
 
@@ -140,7 +141,7 @@ Each household gets a **Saturation** value from 0 (grey) to 1 (full colour), dri
 | Patrol boats | Steel hull, Signal Red stripe, searchlight mounted high; state icons (? ! …) drawn as ink speech-balloon symbols |
 | Searchlights | Pure light: Searchlight White volumetric cone with **no outline**; the only un-inked object in the game |
 | DF boats | Steel with a rotating loop antenna; faint grey "listening" rings (the opposite of the Lantern's amber rings) |
-| Mines | Black spheres with ink spikes; visible only within 15 m or when Pell marks them |
+| Mines | Black spheres with ink spikes; visible within 15 m, or from 40 m with Pell on lookout, or on a chart (GDD §7.3) |
 | Prison, towers | Hard straight lines, Steel and Signal Red, flat grey sky behind |
 
 ---
@@ -166,25 +167,36 @@ All effects are flat shapes with ink edges, never soft glows:
 ---
 
 ## 12. Readability and accessibility
-- **The 3-second test:** a new player must be able to point out supportive, undecided and afraid homes in 3 seconds on a Steam Deck screenshot.
+- **The 3-second test:** a new player must be able to point out supportive, undecided and afraid homes in 3 seconds on a 1080p screenshot at 50% size.
 - **Shape backups:** support = lit lantern + open shutters + flowers; undecided = no lantern; afraid = closed shutters. These read in greyscale.
 - **Colour-blind options:** deuteranopia/protanopia/tritanopia palettes swap Lantern Amber and Signal Red for safe pairs; a **pattern mode** adds small ink symbols to doors.
 - **Outline thickness slider** (0.5× to 2×) and a **high-contrast night** option.
-- **Minimum UI text size:** 18 px at 1080p.
+- **Minimum text size:** never below 18 px at 1080p (GDD §15).
 
 ---
 
 ## 13. Technical art (Unity 6 URP)
+What exists today and what it is called is in `Docs/ai/ARCHITECTURE.md` §2; this table gives the approach.
 | System | Implementation |
 |---|---|
-| Toon shader | Shader Graph: 3-step ramp, rim light, palette texture lookup, `_Saturation` property |
-| Outlines | Inverted hull (characters, boats, props) + screen-space edge-detection renderer feature (architecture, terrain) |
-| Returning Colour | `MaterialPropertyBlock` per house with `_Saturation`, written by `OpinionSim` each night and animated by a `ColourFlow` component; area props sample a low-res **saturation map** of the district |
-| Searchlight drain | Searchlight writes into the saturation map at runtime (−50%, 1.5 s recovery) |
-| Night | Volumetric cone meshes + shader; emissive windows; light budget of 16 real lights near the camera |
-| Water | Toon water shader with ink foam edges; Gerstner displacement for storms |
-| Performance targets | 60 fps at 1080p on a GTX 1060-class GPU; 30+ fps on Steam Deck (low tier: outlines on buildings off beyond 80 m, 8 real lights) |
-| Jam assets | Houses, trees and props are re-coloured to the palette, given outlines and a `_Saturation` property; water and sky are replaced |
+| Environment art | **Procedural** (decision 2026-12-19). Editor generators (`ArtKit`, `FishersReachArt`, `InteriorArt`) write vertex-coloured meshes into assets under `Assets/_Game/Data/Meshes/Art/` and prop prefabs under `Prefabs/Art/`. Scenes are built in Edit Mode and saved, and objects keep their prefab links (AGENTS.md §6). Original work: no licences needed |
+| Toon shader | **Hand-written shader** `SignalState/Toon` (not Shader Graph): two light steps and one tinted shadow (§5), rim light, vertex colour, `_Saturation`, night-only emission. One flat-shaded material family, no textures. The vertex colour's alpha sets how much the household colour tints a part. Palette colours are authored in sRGB and converted to linear in the shader and scripts |
+| Outlines | **Screen-space edge detection** for everything (2026-12-22): the full-screen pass `Hidden/SignalState/InkEdges` draws Ink where depth or normals break, at a constant screen width, fading with distance and fog, with the outline thickness setting (§12). The old inverted-hull pass was removed (it broke on hard-edged meshes). Round shapes (tree crowns, trunks, hulls) use smooth normals so they get a silhouette line only |
+| Returning Colour | A `_Saturation` value per house, driven by the opinion simulation and animated as colour flow (§4.1); shared spaces take the average of nearby homes |
+| Searchlight drain | A searchlight lowers the saturation of the homes it passes over (−50%, 1.5 s recovery; §4.3) |
+| Night | Volumetric cone meshes with the `SignalState/LightCone` shader; emissive windows; light budget of 16 real lights near the camera. `TimeOfDayLighting` sets the day, dusk and night globals |
+| Post-processing | Volume profiles `PP_Base` (neutral tonemapping, light bloom, contrast and saturation, soft vignette) and `PP_Night` (stronger bloom for Window Glow, cool filter, deeper vignette), blended by `TimeOfDayLighting`. SMAA on cameras, MSAA 4x. No depth of field, film grain or colour gradients |
+| Interiors | The shader global `_SS_Indoor` switches rooms to their own lamps over a low fixed ambient (§6 Interiors) |
+| Water and sky | Hand-written `SignalState/Water` (two-tone toon sea with ink dashes and foam edges; Gerstner displacement for storms) and `SignalState/Sky` (three flat bands, flat two-tone clouds with an ink edge, sun and moon disc, stars at night) |
+| Island ground | The one place colour is not a vertex colour: island meshes carry masks and `SignalState/Toon` in island mode paints flat, hard-edged areas per pixel (wet sand, sand, three grass tones, trodden earth round houses, rock). No gradients, no textures |
+| Island shape | `ArtKit.IslandCoast`: a round coast plus arms per island (table `IslandArms`). Arms point away from the channel, patrol routes and set pieces. Mesh masks: r = distance inland, g = wear near houses, b = rock shore, a = lanes. `FishersReachArt.BuildIsland` builds terrain, lanes (shortest network joining houses, green, quay, landmark), dressing and landmarks; Tools > Signal State > Art > Reshape Islands applies it to a saved scene and rebakes the sea NavMesh |
+| Colour-return details (§4.2) | Three child objects on the house prefab (`Detail_1`–`Detail_3`), switched on by `HouseView` at the §4.2 saturation steps. They are not desaturated with the house body: they are only visible once colour has returned |
+| Boat foam (§11) | Mesh particles, world space, emitted by distance travelled: flat ragged discs for the wake, small chips for bow spray. They shrink away (no alpha fade). Material `M_FoamFX`: one material colour (a particle system overwrites mesh vertex colour) and no depth passes, so foam gets no ink line |
+| Rock | Drawn by the island shader, not modelled: tilted strata in three greys, a dark line under each ledge, light flat tops, a dark wet foot, turf on level tops. `Rock_*` boulders stand at the foot of each arm |
+| Figures | `ArtKit.Figure`: still, un-rigged stand-ins in the §8 proportions (Wren, four islanders, the cutter guard). To be replaced by rigged characters in R3 |
+| Small thin props | Long grass uses `M_Soft`, which skips the depth and normals passes so the ink pass draws no line round it |
+| Performance targets | **GDD §19.4:** minimum 1080p at 30 fps on a GTX 960-class GPU (Low); recommended 1440p at 60 fps on an RTX 3060-class GPU (High). Low tier: outlines on buildings off beyond 80 m, 8 real lights |
+| Jam assets | None are used. Nothing from the jam ships (GDD §19.3); the jam's models, fonts and images are removed in R0 (`ASSET_LICENSES.md`) |
 
 ---
 
@@ -192,7 +204,7 @@ All effects are flat shapes with ink edges, never soft glows:
 | Do | Don't |
 |---|---|
 | Outline every object in Ink | Leave soft, outline-less objects (except searchlights) |
-| Use flat colour from the palette | Use photo textures or gradients |
+| Use flat vertex colour from the palette | Use textures, photo or painted, or gradients |
 | Make grey towns beautiful in their own way (fog, texture, shape) | Make grey towns ugly or dead: the player must want to visit them |
 | Tie every colour change to a simulation reason | Add colour for decoration where nobody has found their voice |
 | Keep the Lantern always in colour | Ever grey out the boat (except the faded *Marigold*) |
@@ -202,10 +214,10 @@ All effects are flat shapes with ink edges, never soft glows:
 
 ---
 
-## 15. Production checklist (style test, GDD P0)
+## 15. Production checklist (style test, done in P0)
 Build the style test scene from [ART_STYLE_OPTIONS.md §7](ART_STYLE_OPTIONS.md) in this style and approve it before full production:
-- [ ] Toon shader + palette texture + `_Saturation`
-- [ ] Outline pass (inverted hull + edge detection), distance and fog fade
+- [ ] Toon shader + vertex colour + `_Saturation`
+- [ ] Outline pass (§13), distance and fog fade
 - [ ] 3 houses at saturation 0.15 / 0.5 / 1.0 with the §4.2 detail stages
 - [ ] Colour-flow animation on one house
 - [ ] The Lantern at Refit I, with radio-wave rings

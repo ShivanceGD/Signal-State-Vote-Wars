@@ -1,5 +1,17 @@
 # Signal State — Publishing, Monetization & Compliance Bible
 
+> **Superseded for store and platform (decision 2026-12-19):** SIGNAL STATE ships on the **Epic Games Store** only, as a premium PC game. Steam, mobile and web sections below are kept for the record; use [`../store/EPIC_STORE_KIT.md`](../store/EPIC_STORE_KIT.md) and [`../P2_SCOPE_AND_SCHEDULE.md`](../P2_SCOPE_AND_SCHEDULE.md) instead. §6 (legal and asset audit) still applies.
+>
+> **Updated 2026-12-21, aligned with GDD v2.0.** Where this document and the [master GDD](../SIGNAL_STATE_GDD.md) disagree, the GDD is right. In short:
+> - **Store:** Epic Games Store only. No Steam page, no Steam Deck target, no Steam Next Fest, no Steamworks (GDD §2, §22).
+> - **No ads, no in-app purchases, no mobile or web builds** (GDD §2). §2 to §5, §8.1 to §8.3, §9, §12 and §13 below describe the old multi-platform plan and are **not in use**.
+> - **Voices and music:** all final voices are AI-designed voices and the music is AI-made; both ship. No human voice actors (GDD §17.5; decision 2026-12-18).
+> - **No funding, publisher, hiring or company steps** are part of the plan: the game is built by AI agents with one person (GDD §21).
+> - **No telemetry at launch:** the game sends nothing, so §7 (analytics and KPIs) is not in use (GDD §24).
+> - **No launch date** is set or published before the R3 gate; marketing is paused until then (GDD §21, §22).
+> - **Rating target:** PEGI 12 / ESRB T (GDD §2), not the figures in §5.3.
+> - **Languages:** English at launch is certain; others are decided at Alpha (GDD §2), not the waves in §10.
+
 > Shared by every GDD in this folder. It covers ads, in-app purchases, store requirements, privacy and legal, analytics, store assets and the launch checklist for **Google Play (Android), iOS App Store, the Web and PC (Steam / itch.io)**.
 >
 > ⚠️ **Store policies, fees and SDK versions change often.** The values below were current as of the last research for this doc. **Check each point against the official store documentation when you submit.**
@@ -122,21 +134,23 @@ All third-party SDK calls go through a single **`PlatformServices`** interface (
 
 | Item | Status | Action |
 |---|---|---|
-| `Assets/png-clipart-voting-election-united-states-…png` | ⚠️ **Ripped from a clipart site, unknown licence, references the US** | **Remove** and replace with original art |
+| `Assets/png-clipart-voting-election-united-states-…png` | ⚠️ **Ripped from a clipart site, unknown licence, references the US** | **Remove in R0** (`ASSET_LICENSES.md`); nothing from the jam ships (GDD §19.3) |
 | `image (1).png`, `image (2).png`, `images-removebg-preview.png`, `image-removebg-preview (4).png` | ⚠️ Unknown source | Find the source or replace |
 | BrokenVector *Low Poly Tree Pack* | Unity Asset Store (Standard EULA) | OK to ship inside the game; don't redistribute the raw files |
 | `low-poly-houses-pack`, `farm-house` | ⚠️ Probably Sketchfab or another free site; licence unknown | Check the licence. If it's CC-BY, add the author to the credits; if it's "non-commercial" (NC), **replace it** |
 | LowPolyMedievalPropsLite | Asset Store, probably | Check the licence; add credit if required |
 | TextMesh Pro example assets | Unity package | Delete `TextMesh Pro/Examples & Extras` from the build (it adds size) |
 | Fonts in `Assets/Assets/Fonts` | ⚠️ Unknown | Check the licences or replace them with OFL fonts (see the Art Bible) |
-| **AI-made content** (ElevenLabs voices and sound effects, Beatoven music, Layer/Grok/Ideogram images) | ⚠️ **Licence depends on your subscription plan** | Check that each tool's plan **allows commercial use** at the time each asset was made; keep receipts and generation records. **Steam requires an AI content disclosure** in the Content Survey; other stores may ask as well. **The shipping game uses Ludo-generated character voices, music and sound effects** (decision 2026-12-18): the disclosure must say so |
+| **AI-made content** (ElevenLabs voices and sound effects, Beatoven music, Layer/Grok/Ideogram images) | ⚠️ **Licence depends on your subscription plan** | Check that each tool's plan **allows commercial use** at the time each asset was made; keep receipts and generation records. **The shipping game uses Ludo-generated character voices, music and sound effects** (decision 2026-12-18); the jam's AI-made files listed here do not ship and are removed in R0. Disclose AI content wherever a store requires it; the Epic Games Store does not, as of 2026-12-19 (GDD §22) |
 | `HuggingFaceTextToSpeech.cs` | ⚠️ Contains an API-key field | **Delete it** from the project; never ship API keys in a client |
 | Game name "Signal State" | — | Search trademarks and store listings for conflicts before paying for marketing |
-| Credits screen | Missing | Required: team, asset authors (CC-BY), fonts, music, AI tools if their licences require credit, Unity splash (depends on Unity licence tier) |
+| Credits screen | Missing | Required: the maker, third-party licences (Ink: MIT; fonts: OFL), AI tools if their licences require credit, Unity splash (depends on Unity licence tier). Current list of what needs credit: `ASSET_LICENSES.md` |
 
 ---
 
 ## 7. Analytics and KPIs
+
+> **Not in use (GDD §24):** there is no telemetry at launch. The game sends nothing. A build for testers may write a local log file that the tester chooses to share. The SDKs, events and KPI targets below are kept for the record only.
 
 **SDK:** Unity Analytics (Unity Gaming Services) **or** Firebase Analytics, plus **Crashlytics** or Unity Cloud Diagnostics for crash reports. Turn analytics on only **after consent** where consent is required.
 
@@ -195,6 +209,8 @@ All third-party SDK calls go through a single **`PlatformServices`** interface (
 - Rejection risks: references to other platforms, broken IAP, missing privacy policy.
 
 ### 8.4 PC (Steam)
+
+> **Not in use (decision 2026-12-19):** the game ships on the Epic Games Store only. No Steamworks, no Steam Deck target, no Steam Next Fest. The PC targets are in GDD §19.4 and the demo (the Prologue and all of Act I) in GDD §22; the store steps are in `../store/EPIC_STORE_KIT.md`.
 - **Steamworks:** achievements, cloud saves, rich presence (optional), Steam Input (gamepad).
 - **Store page:** published as "Coming Soon" **at least 2 weeks before launch** (start collecting wishlists as early as possible; many months is better).
 - **Required:**
@@ -285,6 +301,8 @@ All third-party SDK calls go through a single **`PlatformServices`** interface (
 - [ ] No debug logs or cheat menus in release builds (`Debug.Log` removed or stripped)
 
 ### Launch sequence
+
+> **Not in use.** There is no web, mobile or Steam launch. No launch date is set before the R3 gate; the launch beats are counted back from that date (GDD §21, §22).
 1. **Web soft launch** (itch.io + one portal): 2–4 weeks; tune difficulty and the tutorial from analytics.
 2. **Google Play closed test** (12+ testers, 14+ days) → **open test** → **production**, rolled out in stages (10% → 50% → 100%).
 3. **Steam:** "Coming Soon" page → demo → Next Fest → launch with a 10–20% launch discount.
@@ -298,6 +316,8 @@ All third-party SDK calls go through a single **`PlatformServices`** interface (
 ---
 
 ## 13. Rough budget (solo or small team, USD)
+
+> **Not in use.** There is no budget, funding or publisher step in the plan (decision 2026-12-17; GDD §21). The only store cost is Epic's per-title fee, paid by the user (`../store/EPIC_STORE_KIT.md` §1).
 
 | Item | Cost |
 |---|---|

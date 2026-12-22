@@ -1,8 +1,14 @@
 # SIGNAL STATE — Game Design Document
 
-**Version 1.0 · master document · PC**
+**Version 2.0 · 2026-12-21 · master document · PC · design lock**
 
-> This is the **single source of truth** for the game. It replaces GDD 06, the Director's Cut (07) and the old Story.md, which are kept only as source material.
+> This is the **single source of truth** for the game and the **fixed goal**: what is written here is what gets built. It replaces GDD 06, the Director's Cut (07) and the old Story.md, which are kept only as source material. Every other document follows this one; where another document disagrees, this one is right.
+>
+> **Version 2.0** removes the contradictions found by the [design audit](reports/DESIGN_AUDIT_AND_REPLAN.md) and writes in the redesigned rules. What changed is listed in [§25](#25-changes-in-version-20).
+>
+> **How this document changes.** A rule changes here first, then in the config assets, then in code. Each change is recorded in `Docs/ai/DECISIONS.md`.
+>
+> **Numbers marked †** are starting values that the balance bot tunes (targets: §14.4). Every other number is fixed unless the bot shows it breaks a target.
 >
 > **Companion document:** [SIGNAL STATE — Bible](SIGNAL_STATE_BIBLE.md). Every term used here (for example *Integrity*, *Heat*, *Gambit*, *Constituency*) is explained in plain language in the Bible's glossary (Bible Part 9). This GDD gives the rules and numbers; the Bible explains what they mean and why they exist.
 
@@ -32,7 +38,8 @@
 21. [Production plan](#21-production-plan)
 22. [Business, release and marketing](#22-business-release-and-marketing)
 23. [Risks](#23-risks)
-24. [Analytics and playtesting](#24-analytics-and-playtesting)
+24. [Playtesting](#24-playtesting)
+25. [Changes in version 2.0](#25-changes-in-version-20)
 
 ---
 
@@ -72,7 +79,7 @@ Every feature must serve at least one pillar, or it is cut.
 |---|---|
 | **Title** | SIGNAL STATE |
 | **Tagline** | *They have the guns. You have a voice.* |
-| **Platform** | PC: Windows (Steam, GOG, itch.io); Steam Deck Verified target |
+| **Platform** | PC: Windows, **Epic Games Store** (decision 2026-12-19; other stores may be added later) |
 | **Engine** | Unity 6 (6000.3), Universal Render Pipeline (URP), fully 3D |
 | **Length** | Main story 20–25 h; completionist 35 h+ |
 | **Price** | $29.99 (−10% at launch). Director's Edition $39.99 (soundtrack, *Lantern Tapes* prequel audio drama, digital art book) |
@@ -80,7 +87,7 @@ Every feature must serve at least one pillar, or it is cut.
 | **Audience** | 16–40-year-old PC players who enjoy story-driven RPGs, systemic strategy and stealth |
 | **Rating target** | PEGI 12 / ESRB T (authoritarian themes, imprisonment, mild peril, no gore). Verify at submission |
 | **Violence** | None. Wren never harms anyone; no boat is ever sunk |
-| **Languages** | English with full voice acting for main characters. Text: FR, DE, ES, PT-BR, RU, ZH-Hans, JA, KO, HI, TR |
+| **Languages** | English, with AI-designed voices for every scripted line (§17.5); narration and text built at run time are not voiced. Text is built for translation from the start; which other languages ship is decided at Alpha (candidates: FR, DE, ES, PT-BR, RU, ZH-Hans, JA, KO, HI, TR) |
 | **Setting** | Fictional. No real country, party, candidate or election is referenced |
 
 ---
@@ -100,30 +107,34 @@ The game runs from **Day 0** (the Prologue, sixty days before the vote) to **Day
 | **Election Day** | 60 | All districts | Echo |
 | **Count Night + Epilogue** | after Day 60 | All | Echo |
 
-**Key calendar dates:**
-| Day | Event |
-|---|---|
-| 7, 14, 21, 28, 35, 42, 49, 56 | **Sunday newspaper:** polls and headlines |
-| 50 | **Register closes:** after this, no new voters can be registered |
-| 59 | **Election Eve:** the final broadcast (the Last Frequency duel) |
-| 60 | **Election Day:** polls open 07:00–19:00 in-game |
-| after 60 | **Count Night:** results announced constituency by constituency |
+**Key calendar dates.** Every date is defined by its distance from **Election Day**, so it moves when Election Day moves. The "Day" column is the standard 60-day campaign.
+| Rule | Day | Event |
+|---|---|---|
+| Every 7th day before Election Day | 7, 14, 21, 28, 35, 42, 49, 56 | **Sunday newspaper:** polls and headlines |
+| 10 days before | 50 | **Register closes:** after this, no new voters can be registered |
+| 1 day before | 59 | **Election Eve:** the final broadcast (the Last Frequency duel) |
+| Election Day | 60 | Polls open 07:00–19:00 in-game |
+| The night after | after 60 | **Count Night:** results announced constituency by constituency |
 
 - Districts stay open after their act. Players can return, but the regime keeps working there too.
-- The countdown can be moved by the regime (the **Snap Election** gambit moves Election Day 7 days earlier; **Postponement** tries to cancel it). See §10.5.
+- **Snap Election** (gambit, §10.5) moves Election Day 7 days earlier, to Day 53. Act IV then runs Days 46–52, the register closes on Day 43, the Last Frequency is on Day 52 and the last newspaper is Day 49. Nothing else changes.
+- **Postponement** (gambit, §10.5) tries to cancel Election Day.
+- **Custom countdown** (§14.2, 50–75 days): Act I is always 14 days; the days added or removed are spread evenly over Acts II–IV, and the dates above move with Election Day.
 
 ### 3.2 A day
 Each in-game day has two phases:
 
 ```
-DAY (real time, 10–15 min)                                         NIGHT (turn-based, 2–4 min)
-Sail ─► Dock ─► Talk / Investigate ─► Compose ─► Broadcast ─► Return ─► War Room ─► Regime turn ─► Dawn
+DAY (real time, about 12 min, plus up to 3 min of curfew)                    NIGHT (turn-based, 2–4 min)
+Sail ─► Dock ─► Talk / Investigate ─► Compose ─► Broadcast ─► Sail home under curfew ─► War Room ─► Regime turn ─► Dawn
 ```
-- **Day phase:** real-time sailing, exploring towns on foot, conversations and broadcasts. The in-game clock runs from 06:00 to 21:00; at 21:00 curfew begins and the night phase starts when Wren reaches a safehouse.
+- **Day phase:** real-time sailing, exploring towns on foot, conversations and broadcasts. The in-game clock runs from 06:00 to 21:00.
+- **The clock:** one in-game hour lasts **50 real seconds**† on a normal day (15 hours in about 12.5 minutes). The clock stops in dialogue, menus and the pause screen; it keeps running while the radio desk is open (§6.1). Election Day uses a slower clock (§4.9).
+- **Curfew (21:00–24:00):** play stays in real time. Wren must get to a safehouse (the Lighthouse or a hidden cove, §7.1); any patrol that sees a boat is Suspicious at once (§7.3). The night phase starts when Wren reaches a safehouse. At 24:00 Wren sleeps wherever the boat is: this counts as sleeping aboard (§7.1), and the boat starts the next day in the open. Night scenes in the story (the Prologue, the fog chase, the Quiet Marsh duel) are scripted and do not use this clock.
 - **Night phase:** the War Room, a turn-based strategy board. The player assigns crew to tasks, then the regime takes its turn.
-- **Quiet days:** to keep 60 days within 20–25 hours, the player can skip a day:
-  - **Lie Low:** stay hidden. Awareness −8, Voice fully restored, the crew still works at night.
-  - **Travel:** a crossing between districts takes the rest of the day (you arrive at dusk).
+- **Quiet days:** to keep 60 days within 20–25 hours, the player can skip a day. Both are buttons on the map at a safehouse; there is no "end the day now" key.
+  - **Lie Low:** stay hidden for the whole day. Awareness drops one full stance (§10.1), Voice is fully restored, the crew still works at night.
+  - **Travel:** a crossing between districts takes the rest of the day (you arrive at dusk). It counts as a quiet day for Awareness (§10.1).
 - About 35–45 of the 60 days are played in full; the others pass as a short montage.
 
 ### 3.3 Episodes (presentation)
@@ -135,7 +146,7 @@ Each in-game day is presented as an **episode** of a 1948 radio serial (see §17
 
 ### 4.1 The goal
 The **Assembly of the Isles** has **21 seats**. Each seat represents one **constituency** (a group of nearby towns and households). Whoever wins **11 or more seats** forms the government, and their leader becomes **First Minister**.
-- The Lantern Party's leader is **Senator Iris Calder**. The Iron Tide's leader is **Admiral Corvan Hale**.
+- The Lantern Party's leader is **Senator Iris Calder**. The Iron Tide's leader is **Admiral Corvan Hale**, who has held the office of First Minister for twenty years without a vote; state radio calls him "the First Minister".
 - **The player wins the election if the Lantern Party wins 11 or more seats.**
 
 ### 4.2 The 21 constituencies
@@ -149,25 +160,28 @@ The **Assembly of the Isles** has **21 seats**. Each seat represents one **const
 
 *Starting lean = average household **Support** at Day 0 (−100 is fully Iron Tide, +100 fully Lantern). At the start the Iron Tide would win every seat.
 
+**The capital decides the election.** The first three districts hold 13 seats, more than the 11 needed, but they must not be enough in practice. The game is tuned so that a good player reaches Act IV projected to win **8–10 seats**, and the capital's 8 seats supply the rest. Two rules do this: seats that Wren has left behind slip back unless they are held (§5.3 step 6), and in Act IV the regime works on the Lantern's weakest held seats (§10.2).
+
 ### 4.3 Who votes
 - Each **household** has **1–5 eligible voters** (about 1,900 eligible voters in total, roughly 90 per constituency).
 - For simplicity, all voters in a household vote the same way.
 - A household can only vote if it is **registered** (on the electoral register). At Day 0, **90%** of households are registered.
 - On Election Day, each registered household decides **whether to vote** (turnout) and **who to vote for** (choice).
+- **Island households:** 60 households (10 in each of six constituencies: Kettle Isle, Quill's Harbour, Ferry Landing, Monastery Reach, Reedcutters' Stilts, Prison Island) live on a small island with no polling station. They reach the polls by ferry (§4.4, §4.9).
 
 ### 4.4 The vote on Election Day
 **1. Turnout:** the chance that a registered household goes to vote:
 ```
 turnout = clamp( 0.55
                + 0.30 × (Interest / 100)
-               − 0.40 × (Fear / 100) × WatcherFactor   // WatcherFactor = 0.5 if Poll Watchers guard the station, else 1.0
+               − 0.40 × (Fear / 100) × WatcherFactor   // WatcherFactor: 1.0 with no Poll Watchers, 0.75 with one, 0.5 with two or more
                + GOTVBonus                               // +0.10 if it heard an Election Day broadcast
                + FerryBonus,                             // island households: −0.50 if no ferry runs, 0 if Wren or a ferry carries them
                0.05, 0.98 )
 ```
 **2. Choice:** a household that votes picks the Lantern Party if `Support + random(−10…+10) > 0`, otherwise the Iron Tide. Households near zero are genuinely undecided.
 
-**3. Fraud:** in each constituency **without Poll Watchers**, the regime adds false ballots equal to **8%** of that constituency's turnout to the Iron Tide (12% on Hardline). Constituencies with **2 or more Poll Watchers** have no fraud.
+**3. Fraud:** in each constituency **without Poll Watchers**, the regime adds false ballots equal to **8%** of that constituency's turnout to the Iron Tide (12% on Hardline). **One** Poll Watcher halves the fraud. **Two or more** stop it.
 
 **4. Seat result:** the party with more valid votes in a constituency wins its seat. A tie triggers a recount; if it is still tied, the regime-appointed Speaker decides, so the seat goes to the Iron Tide.
 
@@ -181,28 +195,29 @@ turnout = clamp( 0.55
 - The **national vote share** (all Lantern votes ÷ all valid votes) is also tracked. It is possible to win the seats and lose the national vote, or the reverse; the epilogue comments on it.
 
 ### 4.6 Registration
-- **The register closes on Day 50.** After that, the number of registered households is fixed.
+- **The register closes 10 days before Election Day** (Day 50). After that, the number of registered households is fixed.
 - The regime can strike households from the register (the **Register Purge** gambit: −30% registration in up to 2 Lantern-leaning constituencies).
-- The player restores registration with the War Room action **Registration Drive** (+15% registration in one constituency, until Day 50).
+- The player restores registration with the War Room action **Registration Drive** (+15% registration in one constituency, until the register closes).
 
 ### 4.7 Polls
 - Every **Sunday** (Days 7, 14, … 56), the **newspaper** prints an estimated seat projection and vote share for every constituency, with a **±5 point** margin of error.
+- **Polls show an honest count:** the result if every ballot were counted fairly. Any constituency that would have fewer than 2 Poll Watchers today is stamped **"count at risk"**, with the seats that fraud would flip shown beside the projection. This is how the game teaches Poll Watchers.
 - The War Room action **Canvass** gives a precise reading (±2) for one constituency and also adds Interest +5 there.
 - On Story difficulty, polls are exact.
 
 ### 4.8 Poll Watchers
 - **Poll Watchers** are trained volunteers who guard polling stations on Election Day.
 - Trained in the War Room (**Train Poll Watchers:** 1 AP + 10 Funds = +3 Watchers).
-- On the morning of Election Day, the player assigns them on the board: **2 per constituency** stops fraud and halves fear's effect on turnout there. Covering all 21 needs 42.
+- On the morning of Election Day, the player assigns them on the board: **2 per constituency** stops fraud and halves fear's effect on turnout there; **1** does half as much (§4.4). Covering all 21 fully needs 42, so most players must choose which seats to guard.
 - Each Watcher comes from your Volunteers pool, so Watchers compete with other uses of people.
 
 ### 4.9 Election Day (Day 60): a special day
-Polls are open 07:00–19:00 in-game (about 25 real minutes). There is no War Room that night; Count Night follows.
+Polls are open 07:00–19:00 in-game. Election Day runs on a slower clock, **2 real minutes per in-game hour**† (about 25 real minutes), because the whole day is played and nothing can be skipped. There is no War Room that night; Count Night follows.
 
 | Election Day activity | What it does |
 |---|---|
 | **Get-out-the-vote broadcasts (GOTV)** | Short broadcasts urging people to vote: +0.10 turnout in range. No Fact Desk check on Election Day, but lies still cost Integrity |
-| **Ferrying voters** | Six small islands have no polling station. If the regime cancels the ferries (**Ferry Cancellation** gambit), Wren's boat can carry voters (up to 8 households per trip) |
+| **Ferrying voters** | The six small islands (§4.3, 10 households each) have no polling station. If the regime cancels the ferries (**Ferry Cancellation** gambit), Wren's boat can carry voters, up to 8 households per trip. There is not time to carry all 60 and do everything else |
 | **Incidents** | Soldiers intimidating a queue, a polling station "moved" without notice, a ballot box being swapped. Wren handles them by dialogue or on-foot stealth |
 | **Watcher alerts** | Poll Watchers radio in problems; the player chooses which to respond to |
 | **Varro and the Chorus** | Final encounters depending on story choices |
@@ -221,14 +236,15 @@ Every one of the 640 households is a real house in the 3D world with these value
 | Field | Range | Meaning |
 |---|---|---|
 | `support` | −100…+100 | −100 fully Iron Tide, +100 fully Lantern |
-| `fear` | 0…100 | How afraid they are; lowers turnout; above 60, shutters close |
-| `interest` | 0…100 | How much they pay attention; raises broadcast effect and turnout |
-| `trust` | 0…100 | How much they trust Lantern Radio |
+| `fear` | 0…100 | How afraid they are; lowers turnout; above 60, shutters close (§5.4) |
+| `interest` | 0…100 | How much they pay attention; raises turnout |
+| `trust` | 0…100 | How much they trust Lantern Radio. Rises with honest broadcasts, falls when a lie is exposed (§6.4) |
 | `voterType` | one of 6 | Sets their values and preferred tones (§5.2) |
 | `values` | weight per issue | How much each issue matters (0.3–1.5) |
-| `mood` | Hopeful / Angry / Afraid / Proud | Changes how tones land |
-| `links` | 3–8 households | Neighbours, workmates and family who talk to each other |
-| `influencer` | id or none | A named islander they listen to |
+| `mood` | Hopeful / Angry / Afraid / Proud | Changes how tones land (§6.1); changed by events (§5.3 step 7) |
+| `links` | 3–8 households | Neighbours, workmates and family who talk to each other. About 1 link in 5 goes to another constituency of the same district |
+| `influencer` | id or none | A named islander they listen to (§8.2) |
+| `island` | yes / no | Lives on a small island with no polling station (§4.3) |
 | `registered` | yes / no | On the electoral register |
 | `voters` | 1–5 | Votes cast if they turn out |
 
@@ -242,22 +258,34 @@ Every one of the 640 households is a real house in the 3D world with these value
 | **Students & young families** | Capital | 1.0 | 0.9 | 0.3 | 1.5 | Hopeful, Humorous | 40 |
 | **Civil servants** | Capital | 0.8 | 1.1 | 1.0 | 0.7 | Solemn | 60 |
 
-Each district also has **3 local issues** (12 in total), discovered through conversation, for example *the Reach's confiscated nets*, *Foundry's unpaid wages*, *the Marsh land seizures*, *the Capital's closed university press*. A local issue has a weight of **1.6** for the households it affects.
+**Fearful** is liked by no voter type. It has its own rule (§6.1): it works on households that lean Iron Tide, and it always adds Fear.
+
+Each constituency has **1 local issue** (21 in total), discovered through conversation and eavesdropping there, for example *confiscated nets*, *unpaid wages*, *land seizures*, *the closed university press*. A local issue has a weight of **1.6** for the households of its own constituency and counts as an ordinary issue of weight 0.6† elsewhere in the district. Story events can add a temporary issue on top (for example *Tobias's arrest* in the Prologue).
 
 ### 5.3 Overnight changes
 Every night, after the regime's turn:
 1. **Word of mouth:** each household moves **10%** of the way toward the average Support of its links, weighted by Trust.
-2. **Influencers:** a newly won influencer gives **+15 Support** to their network once, then **+2** each night. An arrested influencer gives **+10 Fear** to their network.
-3. **Rumours** (true or false) spread along links for **3 nights**. Each step has a **15%** chance to *mutate* (the **Echo effect**, §6.7).
+2. **Influencers:** a newly won influencer gives **+15 Support** to their network (12 households†) once, then **+2** each night. An arrested influencer gives **+10 Fear** to their network.
+3. **Rumours** (true or false) spread along links for **3 nights**, giving +2 Support† to each household they reach. Each step has a **15%** chance to *mutate* (the **Echo effect**, §6.7).
 4. **Regime rations** (a regime move): +10 Support toward the Iron Tide in a town, fading over 3 nights.
 5. **Fear decay:** −2 Fear per night everywhere, unless a regime move added fear there that night.
-6. **State radio:** the regime's everyday propaganda takes **1.5 × (1 − Trust / 200)** Support from every household each night. Households that trust Lantern Radio resist it; gains in a place you never revisit slowly fade.
+6. **State radio:** the regime's everyday propaganda takes **1.5 × (1 − Trust / 200)** Support from every household each night. Households that trust Lantern Radio resist it. **Held ground:** the loss is doubled† in a constituency that is *not held*. A constituency is held if any one of these is true: a relay tower covers it, one of its influencers is won and free, or its households heard a Lantern broadcast in the last 7 days†. So ground Wren wins and then abandons slips back, and relays and influencers are how a district is kept after its act.
+7. **Mood:** events change the mood of the households they touch, and the mood stays until the next event.
+   | Event in the constituency | Mood becomes |
+   |---|---|
+   | An influencer arrested, voters intimidated, a town closed | Afraid |
+   | A rally, a newly won influencer, a prisoner freed | Hopeful |
+   | A regime trick or lie exposed on air, a Register Purge, cancelled ferries | Angry |
+   | A Sunday poll showing the household's own side ahead there | Proud |
+   At Day 0 mood follows the voter type's starting fear (Afraid above 50, otherwise mixed by seed).
 
 ### 5.4 Making the simulation readable
+The player must always be able to answer "why did that household change?" from the screen (Pillar 2).
 - **Lanterns:** any household with Support above +30 lights its porch lantern; brightness follows Support.
-- **Shutters:** households with Fear above 60 close their shutters.
-- **Inspection:** hover over any house to see its family name, voter type, values, registration, last broadcast heard and *why* it last changed ("Heard about the unpaid wages from neighbour Rosa").
-- **Opinion lens:** a map view that shows Support, Fear, Interest, registration and links as a printed chart. Also shows each constituency's projected winner.
+- **Shutters:** households with Fear above 60 close their shutters. A shuttered household hears broadcasts at **half Clarity**† and will not open the door on foot (no conversation, no Testimony) until its Fear falls or an influencer it follows is won.
+- **Inspection:** hover over any house, from the boat or on foot, to see its family name, voter type, values, mood, Trust, registration, last broadcast heard and *why* it last changed ("Heard about the unpaid wages from neighbour Rosa").
+- **Morning list:** each dawn shows the five biggest gains and the five biggest losses of the night, each with its reason.
+- **Opinion lens:** a map view that shows Support, Fear, Interest, registration and links as a printed chart. Also shows each constituency's projected winner and whether it is held (§5.3 step 6).
 
 ---
 
@@ -266,14 +294,14 @@ Every night, after the regime's turn:
 ### 6.1 The Broadcast Composer
 Each broadcast is assembled by the player at the radio desk from cards:
 
-**Live airing.** The radio desk is a strip at the bottom of the screen, not a pause menu: the world and the clock keep running. Houses in range glow while it is open. Going on air takes a few seconds by length; the effect lands when the broadcast ends, on the houses in range at that moment, and shows as floating +/− Support numbers. Being seized or curfew falling cuts the broadcast off with no effect. A repeat key airs the last broadcast again without opening the desk.
+**Live airing.** The radio desk is a strip at the bottom of the screen, not a pause menu: the world and the clock keep running. Houses in range glow while it is open. Going on air takes **4 / 7 / 11 real seconds**† (Short / Standard / Long); the effect lands when the broadcast ends, on the houses in range at that moment, and shows as floating +/− Support numbers. Being seized cuts the broadcast off with no effect. A repeat key airs the last broadcast again without opening the desk. **A broadcast is always seconds of real time.** The 30 s, 90 s and 3 min below are how long it is in the story; no rule depends on them.
 
 | Slot | Options | Where cards come from |
 |---|---|---|
 | **Issue** | Peace, Jobs, Tradition, Reform, plus discovered local issues | Local issues come from conversations and eavesdropping |
-| **Tone** | Hopeful, Angry, Fearful, Humorous, Solemn | Unlocked through the Rhetoric skill (Hopeful and Solemn at start) |
-| **Evidence** (0–2) | **Facts** (true, checkable), **Testimonies** (true, personal), **Rumours** (unverified), **Fabrications** (false) | Investigation, quests, Lena; Fabrications from Calder or leaked regime drafts |
-| **Voice** | Wren, Calder, or a recorded **local voice** (an influencer) | Recruiting influencers |
+| **Tone** | Hopeful, Angry, Solemn, Humorous, Fearful | Hopeful, Angry and Solemn from the start; Humorous at Rhetoric 1, Fearful at Rhetoric 2 (§11.1) |
+| **Evidence** (0–2) | **Facts** (true, checkable), **Testimonies** (true, personal), **Rumours** (unverified: each is secretly true or false), **Fabrications** (false) | Investigation, quests, Lena; Fabrications from Calder or leaked regime drafts. Wren starts with one Fact (the order for Tobias's arrest) |
+| **Voice** | Wren, Calder, or a recorded **local voice** (an influencer) | Local voices: recruiting influencers. Calder: her recorded statements, from Act II |
 | **Length** | Short (30 s), Standard (90 s), Long (3 min) | Always available (Long needs Voice ≥ 15) |
 
 **Effect on each household that hears the broadcast:**
@@ -284,15 +312,28 @@ Each broadcast is assembled by the player at the radio desk from cards:
           × VoiceTrust(trust, voice)           // 0.6 … 1.6 (local voices ×1.3 in their own constituency)
           × Clarity(signal at the house)       // 0 … 1
           × VoiceCondition                     // 1.0, or 0.8 if Wren is hoarse
-          × Anticipation                       // 1.0, or 1.3 after 1–2 days of radio silence
-          + EvidenceBonus                      // per card: Fact +8, Testimony +6, Rumour +10, Fabrication +16
+          × Anticipation                       // 1.0, or 1.3 after 1–2 days of radio silence (§6.6)
+          + EvidenceBonus × Clarity            // per card: Fact +8, Testimony +6, Rumour +10, Fabrication +16
           then, if ΔSupport > 0:
           × Headroom = (100 − Support) / 200   // 1.0 at −100, 0.5 at 0, 0 at +100: the last converts are the hardest
 ΔFear     = Fearful tone: +6 · Hopeful tone: −4 · others: 0
 ΔInterest = +5 per broadcast heard (max 100)
-ΔTrust    = +1 per broadcast heard that contained only true claims
+ΔTrust    = +1 per broadcast heard whose evidence was only Facts and Testimonies (or none)
 ```
-Before going on air, a **preview map** shows the expected effect per constituency as a range (not an exact number).
+**ToneFit** has two parts, multiplied together and kept within 0.5–1.3:
+- **Voter type:** ×1.2† for a tone the type likes (§5.2), ×0.8† for any other.
+- **Mood:** ×1.15† when the tone suits the mood, ×0.85† when it clashes.
+  | Mood | Suits | Clashes |
+  |---|---|---|
+  | Hopeful | Hopeful, Humorous | Fearful |
+  | Angry | Angry | Humorous |
+  | Afraid | Solemn | Angry |
+  | Proud | Solemn, Hopeful | Fearful |
+- **Fearful (the warning)** ignores voter type: ×1.3 on households with Support below 0, ×0.6 on the rest. It is the tool for shaking regime strongholds. Its price is Fear +6 on everyone who hears it, which lowers turnout for both sides (§4.4).
+
+**Clarity** falls with distance from the transmitter (and from any relay tower in range), is halved for shuttered households (§5.4), and drops with a damaged Transmitter (§7.1).
+
+Before going on air, a **preview map** shows the expected effect per constituency as a range (not an exact number), with the Integrity, Heat and Voice the broadcast will cost. The preview uses the same modifiers as the real broadcast (relays, modules, perks).
 
 ### 6.2 Wren's Voice (a physical resource)
 **Voice** goes from 0 to 100.
@@ -321,6 +362,8 @@ Before going on air, a **preview map** shows the expected effect per constituenc
 | Broadcasting a Rumour | −3 |
 | Broadcasting a Fabrication | −10 |
 | A lie is exposed by the Fact Desk | −10 |
+| Retracting a lie on air before it is exposed (§6.4) | +3† |
+| An aired Rumour is later proved true | +3 (the cost is refunded) |
 | A fake distress call (stealth trick) | −5 |
 | Correcting a misquote in a town | +2 |
 | Refusing Calder's fabricated scandal (Act III) | +10 |
@@ -329,31 +372,57 @@ Before going on air, a **preview map** shows the expected effect per constituenc
 **Effects:** influencers refuse to lend their voice below 40; Lena leaves the crew below 25; endings depend on it (§13).
 
 ### 6.4 The Fact Desk (exposure of lies)
-Each night the regime's **Fact Desk** checks every unexposed Fabrication and Rumour that Wren has aired.
-- **Chance to expose a Fabrication:** `20% + 5% per day since it aired + 15% if Lena is not in the crew`, max 95%.
-- **Rumours:** half that chance.
-- On Campaign difficulty, a claim stops being checked 14 days after it aired. On Hardline, checks never stop.
-- **Exposure backlash:** the Support that broadcast gave is reversed at **150%** in the constituencies that heard it, Integrity −10, and the regime airs a mocking rebuttal.
-- Exposure rolls are **seeded**: reloading a save does not change them.
+A lie must be a real temptation (Pillar 3): it works, it can be got away with, and the player can manage the risk. The price of lying is the ending (§13), not an automatic loss.
+
+**The file.** Every Fabrication and Rumour Wren airs becomes a **claim** in the Fact Desk's file. The Fact Desk **opens on the night of Day 14**, when Marr sets it up (§18.2). Nothing is checked before then, but every claim aired in Act I is already in the file when it opens.
+
+**Checking is limited.** The Fact Desk cannot check everything.
+- It investigates **1 claim per night**†. The regime move *Press the Fact Desk* (§10.2) adds **2** more that night.
+- It picks the claim the most households heard; the newest wins a tie.
+- Each investigated claim gets **one roll**:
+  | Claim | Chance to be exposed |
+  |---|---|
+  | Fabrication | 60%† |
+  | Rumour that is false | 40%† |
+  | Rumour that is true | none: the Fact Desk finds nothing and drops it |
+  Lena in the crew: −15 points. Lena at the Recorder station that day: a further −10 for that day's claims (§7.1a).
+- After every reduction (Lena, burying, difficulty) the chance is never below **10%**†.
+- A claim that survives its roll **goes cold** and is never checked again. A claim that is not investigated within **10 nights**† of airing also goes cold.
+- No checks happen on Election Day or Count Night.
+- Rolls are **seeded**: reloading a save does not change them.
+
+**Exposure.** When a claim is exposed:
+- the Support that broadcast gave is taken back in full (100%†) from the households that heard it;
+- those households lose **10 Trust**†, so later broadcasts land weaker there and state radio pulls harder (§5.3);
+- Integrity −10, the regime airs a mocking rebuttal, and the Sunday newspaper prints it.
+
+**Managing a live lie.** While a claim is still in the file the player can:
+| Action | How | Result |
+|---|---|---|
+| **Retract** | Air a Short broadcast with the *Correction* card for that claim | The claim leaves the file. Households in range lose the Support it gave them (no more than that) and gain Trust +1. Integrity +3† |
+| **Bury** | Air Facts on the same issue to the same constituency | Each such broadcast lowers that claim's exposure chance by 10 points† |
+| **Investigate** | War Room action, Lena (§9.2) | Reveals whether a Rumour is true. True: it becomes a Fact, the claim leaves the file, Integrity +3. False: the card is destroyed; if it was already aired the claim stays in the file and can be retracted |
+
+**By difficulty:** Story halves every exposure chance. On Hardline and Ironman a claim never goes cold by age, and a claim that survived its roll can be reopened once.
 
 ### 6.5 Heat and triangulation
-Broadcasting reveals Wren's position to the regime's direction-finding boats (**DF boats**).
+Broadcasting reveals Wren's position to the regime's direction-finding boats (**DF boats**). **Heat** (0–100) belongs to the waters of the constituency Wren broadcast from.
 | Broadcast | Heat added to the area |
 |---|---|
 | Short / Standard / Long | 10 / 25 / 45 |
 
 | Heat | Regime response |
 |---|---|
-| ≥ 40 | A DF boat heads to the area |
-| ≥ 70 | Two DF boats + a patrol cutter; searchlights turn toward Wren |
-| ≥ 100 | **Lockdown:** the area is sealed for the rest of the day |
-- Heat falls by 2 per real minute, faster when Wren moves away.
-- **Relay towers** (built at night) share the heat between them.
-- **Frequency hopping:** a short tuning mini-game during Long broadcasts that cuts heat by up to 30% (can be set to automatic).
-- **Storms** hide the signal but make sailing dangerous.
+| ≥ 40 | A DF boat heads to the point of the last broadcast |
+| ≥ 70 | Two DF boats and the nearest patrol cutter head there; the area's searchlight towers turn toward it |
+| ≥ 100 | **Lockdown** for the rest of the day: no broadcast can be started from that area, every patrol in it is Suspicious on sight, and patrol boats sit on its exits. Awareness +5† |
+- **Heat falls in real time:** 8 per real minute† while Wren stays in the area, 16† once Wren has left it. "Broadcast, move, broadcast" is the intended rhythm. Heat does not carry over to the next day.
+- **Relay towers** (built at night) take a share of the Heat: with a relay covering the area, 60%† of a broadcast's Heat lands on the boat's area and 40% on the relay's, where it draws DF boats to the tower instead (and can get the tower raided, §10.2).
+- **Frequency hopping:** while a Long broadcast is on air a tuning needle drifts, and holding it centred for the whole air time cuts that broadcast's Heat by up to 30%. Set to automatic it gives a flat 15%.
+- **Storms** hide the signal (Heat ×0.5 for broadcasts made in a storm) but make sailing dangerous.
 
 ### 6.6 Radio Silence
-- **1–2 days without broadcasting** after a strong broadcast builds **Anticipation:** the next broadcast in those districts has ×1.3 impact.
+- **Anticipation:** a district that heard a Standard or Long broadcast and then hears nothing from Lantern Radio for **1–2 whole days** gives the next broadcast there ×1.3 impact.
 - **3 or more days of silence** start **Rumours of Capture:** Fear +5 per day in districts that knew Lantern Radio, and state radio announces Wren's "arrest".
 - During custody (§10.6) Wren is forcibly silent. Districts with high Trust (average ≥ 60) may light their lanterns *in protest* instead of losing heart.
 
@@ -382,15 +451,15 @@ The boat is the game's **second main character**: Wren's home, radio studio, cam
 
 | | |
 |---|---|
-| **Name** | Registered as the *Marigold* (1931); renamed **the Lantern** in the Prologue. Wren paints over the old name, and the outline never fully disappears |
+| **Name** | Registered as the *Marigold* (1931); renamed **the Lantern** in the Prologue, when Wren paints over the old name and daubs the new one by hand. The outline of *Marigold* never fully disappears. At Refit I the new name is lettered properly |
 | **Type** | 11 m wooden fishing boat with a diesel engine **and** an auxiliary sail |
 | **Spaces** | Wheelhouse (helm + **radio studio**), deck (gadget mounts, lantern at the bow), cabin (bunk, stove, gifts), engine room, cargo hold |
 | **Roles** | Travel · broadcasting studio · mobile safehouse · cargo and smuggling · **voter ferry on Election Day** |
 
-**Movement** (built on the jam prototype's handling: thrust, drift, speed-dependent turning):
+**Movement** (thrust, drift, speed-dependent turning):
 - **Engine:** throttle levels Drift · Slow (quiet) · Cruise · Full (loud). Uses fuel.
 - **Sail:** raise the sail to move **silently and without fuel**. Speed depends on the wind (a wind pennant on the mast shows direction and strength). The boat can't sail into the wind (less than 60° off it; 45° with the Racing Rig). A raised sail is easier to see by day.
-- **Engine noise** is shown as a faint ring; Seamanship and Silent Gear shrink it.
+- **Engine noise** is shown as a faint ring on the water; Seamanship and Silent Gear shrink it. Patrol cutters and DF boats inside the ring hear the boat (§7.3). The broadcast range is a different, amber ring that shows only while the radio desk is open.
 
 **Condition** (shown on the HUD only when it matters):
 | Meter | Damaged by | Effect when low | Repair |
@@ -399,33 +468,33 @@ The boat is the game's **second main character**: Wren's home, radio studio, cam
 | **Transmitter** (0–100) | Storms, the Censor's jamming, rough seas while broadcasting | Below 50: Clarity −25%. At 0: no broadcasts | Amos at the Lighthouse; field repair with Engineering 3 |
 | **Fuel** | Engine use | Empty: sail only | Ports, Pell, smuggled supplies, the hidden reserve tank |
 
-**Mobile safehouse:** Wren can anchor in a **hidden cove** and sleep aboard instead of returning to the Lighthouse. The night phase still happens, with a smaller War Room (only the crew members aboard, max 2 AP), and sleeping aboard restores +40 Voice instead of +60.
+**Mobile safehouse:** Wren can anchor in a **hidden cove** and sleep aboard instead of returning to the Lighthouse. The night phase still happens, with a smaller War Room (only Wren and the crew aboard act, 2 AP at most), and sleeping aboard restores +40 Voice instead of +60. Being caught out at 24:00 (§3.2) gives the same small night, but the boat is in the open at dawn.
 
 ### 7.1a Crew stations
-Up to **2 companions** can sail with Wren. Each takes a station and gives a bonus:
+Up to **2 companions** can sail with Wren. Each takes a station and gives a bonus. Crew who sail come home with Wren and still give their AP in the War Room that night (§9.1):
 | Companion | Station | Bonus at sea |
 |---|---|---|
 | **Amos** | Engine room | Field repairs without Parts once per day; storm damage −30% |
 | **Pell** | Lookout | Marks mines and reefs within 40 m; spots floating salvage |
-| **Lena** | Recorder | Records Testimonies at docks; −10% exposure risk on today's broadcasts |
+| **Lena** | Recorder | Records Testimonies at docks; −10 points of exposure chance for claims aired that day (§6.4) |
 | **Mags** | Deck | Dockside rallies straight from the boat (no War Room action needed, once per day) |
 | **Tobias** | Second microphone | Broadcasts get a second Voice: Reform issues ×1.2; shares Wren's Voice cost |
 | **Varro** | Helm | Shows current patrol routes in the district |
 
 ### 7.2 The world at sea
 - **Size:** about 2.5 × 2.5 km across 4 districts, each streamed as its own region.
-- **Day and night:** the clock runs 06:00–21:00 during the day phase; curfew from 21:00.
-- **Weather:** calm; fog (vision −50% for everyone); rain (noise −30%); storm (heavy drift, radio interference, signal hidden).
-- **Tides:** high and low tide every 6 in-game hours open and close shallow channels and reveal or hide mines.
+- **Day and night:** the clock runs 06:00–21:00 during the day phase; curfew sailing from 21:00 to 24:00 (§3.2).
+- **Weather:** calm; fog (vision −50% for everyone, patrols included); rain (noise −30%); storm (heavy drift, radio interference, signal hidden).
+- **Tides:** the tide turns every 6 in-game hours (high at 06:00 and 18:00, low at 12:00 and 24:00), which is about every 5 real minutes. Tides open and close shallow channels and reveal or hide mines.
 
 ### 7.3 Threats
 | Threat | Behaviour |
 |---|---|
 | **Patrol cutter** | States: Patrol → Suspicious (?) → Chase (!) → Lost (…). Searchlight cone 60°, 18 m (24 m at night) |
-| **DF boat** | Can't see Wren; hears broadcasts and moves to the triangulated position |
+| **DF boat** | **Hears, never sees.** It has no searchlight and cannot seize. It goes to the point Heat sends it to (§6.5) and listens there: if the Lantern's engine noise ring reaches it, it calls the nearest patrol cutter to that spot. Under sail or at Drift it cannot find Wren at all |
 | **Searchlight towers** | Fixed sweeping cones in harbours; can be sabotaged |
-| **Sea mines** | Saltmarsh and, late game, Capital Harbour. Visible only up close or on a chart. Touching one damages the hull |
-| **Curfew** | From 21:00, or all day during **Curfew Week**: any boat is Suspicious on sight |
+| **Sea mines** | Saltmarsh and, late game, Capital Harbour. Visible within 15 m, or from 40 m with Pell on lookout, or on a chart. Touching one damages the hull |
+| **Curfew** | From 21:00, or all day during **Curfew Week**: patrols keep sailing, and any boat they see is Suspicious at once |
 | **Checkpoints** | On-foot document checks in regime-held towns |
 
 **Being caught:** a patrol within 2.5 m fills the **Seize meter** in 2.0 s. When full, Wren is taken into **custody** (§10.6). The game does not end (except on Ironman, §14).
@@ -451,16 +520,16 @@ Four story **refits** change the Lantern's look and raise how far its parts can 
 
 | Stage | When | Look | Module level cap |
 |---|---|---|---|
-| **The Marigold** | Prologue | Patched hull, army-surplus transmitter in a crate, a thin whip antenna | 2 |
-| **Refit I: the Lantern** | End of Act I (Amos) | Tall antenna mast, the wheelhouse becomes a radio studio, a lantern hung at the bow, the new name painted on | 3 |
+| **The old boat** (the *Marigold* as found) | Prologue | Patched hull, army-surplus transmitter in a crate, a thin whip antenna, the new name daubed by hand | 2 |
+| **Refit I: the Lantern** | Act I, the night of Day 12 (Amos) | Tall antenna mast, the wheelhouse becomes a radio studio, a lantern hung at the bow, the name lettered properly. Amos also fits the Jammer (§7.7) | 3 |
 | **Refit II: the Dockyard Refit** | End of Act II (Mags's shipyard, secretly at night) | Reinforced hull, bigger engine housing, a cargo hold, union-red trim | 4 |
 | **Refit III: the Last Transmitter** | Act III (Amos's loyalty quest; otherwise a weaker version at the start of Act IV) | Amos's wartime transmitter installed; a directional antenna array; brass fittings | 5 |
 
 ### 7.6 Module upgrades
 Bought with **Parts** at Amos's workshop (or a shipyard after Refit II). Every module has **5 levels**:
 - **Costs per level:** 40 / 80 / 140 / 220 / 320 Parts (800 per module).
-- **Levels 4–5** also need a **salvage item** from one of the 12 shipwrecks.
-- A campaign earns about 4,800 Parts. The 9 modules would cost 7,200 to max, so **players choose a build**: a fast smuggler, a silent ghost, a long-range broadcaster or a voter ferry.
+- **Level 5** also needs that module's **salvage item** from a shipwreck (9 items, one per module).
+- A campaign earns about 4,800 Parts†: about 1,600 from salvage and supply caches at sea, 1,400 from quests and refit gifts, 1,000 from Pell's smuggling runs (25 a run) and 800 from won towns. Relay towers (50 each) and repairs come out of the same pool. The 9 modules would cost 7,200 to max, so **players choose a build**: a fast smuggler, a silent ghost, a long-range broadcaster or a voter ferry.
 - **Every level is visible on the boat.**
 
 | Module | Per level | Level 3 special | Level 5 special (salvage item) |
@@ -475,18 +544,18 @@ Bought with **Parts** at Amos's workshop (or a shipyard after Refit II). Every m
 | **Cargo** | +1 cargo slot | *Hidden Compartment:* contraband and planted evidence have a 50% chance to escape inspections | *Passenger Benches:* ferry 16 households per trip on Election Day instead of 8 (Ironwood Planks) |
 | **Lights & Signals** | Night visibility −8% | *Signal Lamp:* Morse-flash allies at sea, so Pell can resupply anywhere once per day | *False Lights:* at night the Lantern looks like an ordinary trawler, even up close (Signal Lamp Lens) |
 
-**Salvage items** (one per shipwreck, 12 wrecks; some items appear twice): Brass Screw ×2, Naval Rigging, Ironwood Planks ×2, Naval Valve Set, Wartime Crystal Set, Signal Lamp Lens ×2, plus 3 story wrecks with unique logbooks and letters.
+**Salvage items** (12 wrecks: 9 hold one item each, and some items come in pairs): Brass Screw ×2, Naval Rigging, Ironwood Planks ×2, Naval Valve Set, Wartime Crystal Set, Signal Lamp Lens ×2. The other 3 are story wrecks with unique logbooks and letters.
 
 ### 7.7 Gadgets (deck mounts)
-The deck has **3 gadget mounts** (2 until Refit II). Gadgets are unlocked by the story and companions, and recharge each day.
+The deck has **3 gadget mounts** (2 until Refit II), on keys 1–3. Gadgets are unlocked by the story and companions, and recharge each day.
 | Gadget | Unlocked by | Effect | Uses per day |
 |---|---|---|---|
 | **Decoy Buoy** | Pell (Act I) | A buoy that plays static; patrols within 15 m investigate it for 5 s | 2 |
-| **Jammer** | Amos (Act II) | One patrol's searchlight and radio go dark for 3 s | 2 |
+| **Jammer** | Amos (Act I, with Refit I) | One patrol's searchlight and radio go dark for 3 s | 2 |
 | **Flare** | Mags (Act II) | Fires a flare at a chosen point; patrols go to look | 1 |
 | **Fog Pot** | Saltmarsh reed-cutters (Act III) | Creates a fog patch 25 m wide for 20 s | 1 |
-| **Leaflet Cannon** | Printing quest (Act II) | Fires leaflets onto a shore: +3 Support to nearby households with no broadcast and no Heat, but Awareness +2 | 2 (uses Paper) |
-| **Recording Buoy** | Lena + Amos (Act III) | Leaves a recorded broadcast playing from a buoy for 2 minutes while Wren sails away; the Heat goes to the buoy | 1 |
+| **Leaflet Cannon** | Printing quest (Act II) | Fires leaflets onto a shore: +3 Support to nearby households at once, with no broadcast and no Heat, but Awareness +2. Weaker than printed leaflets (+5, §9.2) because it costs no AP and lands the same day | 2 (uses 10 Paper†) |
+| **Recording Buoy** | Lena + Amos (Act III) | Drop a buoy loaded with a composed broadcast. It goes on air 30 real seconds† later from where it floats: the effect and the Heat are at the buoy, not the boat | 1 |
 
 ### 7.8 Making the boat your own (cosmetics, all earned)
 There are no purchases. Everything is earned through play.
@@ -506,21 +575,22 @@ There are no purchases. Everything is earned through play.
 - **Social stealth:** in regime-held towns, soldiers check papers. Avoid their view, blend into crowds, or use a disguise (Streetwise skill).
 
 ### 8.2 People
-- **40 influencers** (about 10 per district): named islanders with portraits and voice lines who sway a network of households. Examples: café owner Rosa Vell, Father Ibbot, Brother Anselm, teacher Hanne Sorel, Captain Doran (retired).
-- Winning an influencer usually needs a quest, evidence, or a dialogue check, not just broadcasts.
-- **Influencers can be arrested** by the regime; protecting them is a War Room action.
+- **40 influencers:** named islanders with portraits and voice lines who each sway a network of 12 households†. Every constituency has one **lead influencer** (21), whose voice can be recorded for broadcasts (§6.1); the other 19 are spread over the larger constituencies. Examples: café owner Rosa Vell, Father Ibbot, Brother Anselm, teacher Hanne Sorel, Captain Doran (retired).
+- Winning an influencer usually needs a quest, evidence, or a dialogue check, not just broadcasts. An influencer can only be won once their own household's Support is 0 or higher.
+- **Influencers can be arrested** by the regime (§10.2); protecting them is a War Room action.
 
 ### 8.3 Information
 | Type | Truth | How to get it | Use |
 |---|---|---|---|
 | **Fact** | True, verified | Documents, photographs, Lena's investigation | Strong, safe evidence |
 | **Testimony** | True, personal | Recorded interviews with islanders | Safe evidence, emotional |
-| **Rumour** | Unknown | Eavesdropping in cafés, docks, markets | Strong but risky evidence; can be investigated into a Fact or proven false |
+| **Rumour** | Hidden: each Rumour is true or false, fixed when it is found | Eavesdropping in cafés, docks, markets | Strong but risky evidence; Lena can investigate it into a Fact or prove it false (§6.4) |
 | **Fabrication** | False | Offered by Calder, found in leaked regime drafts | Strongest evidence; costs Integrity and can be exposed |
-| **Local issue** | — | Conversations | Unlocks a powerful Issue card for that district |
+| **Local issue** | — | Conversations | Unlocks a powerful Issue card for that constituency (§5.2) |
+| **Varro's Log** | True | Four pages of Commander Varro's private logbook, one hidden in each act | With all four, Varro can be persuaded to defect (§13.1) |
 
 ### 8.4 Dialogue
-- **Checks are visible and deterministic:** requirements are shown, e.g. *[Streetwise 3]*, *[Evidence: Quill's ledger]*, *[Mags loyal]*. There are no hidden dice in dialogue.
+- **Checks are visible and deterministic:** requirements are shown, e.g. *[Streetwise 3]* (three Streetwise perks, §11.1), *[Evidence: Quill's ledger]*, *[Mags loyal]*. There are no hidden dice in dialogue.
 - **Conviction options** cost Voice.
 - Knowledge (Facts, Rumours, local issues) unlocks dialogue options.
 
@@ -530,8 +600,8 @@ There are no purchases. Everything is earned through play.
 
 ### 9.1 How a night works
 1. The crew gathers at the Lighthouse (or a safehouse) around a 3D table map.
-2. The player has **Action Points (AP):** each crew member gives 1–2 AP; Volunteers give +1 AP per 20 Volunteers (max +3).
-3. The player assigns crew figurines to actions.
+2. The player has **Action Points (AP):** Wren gives 1; each companion in the crew gives 1, or 2 at loyalty +2 or higher (§11.2); Volunteers give +1 AP per 20 Volunteers (max +3). Night 1 is Wren and Amos: 2 AP.
+3. The player assigns crew figurines to actions. Three actions need their specialist in the crew and free that night: **Smuggle** (Pell), **Rally** (Mags), **Investigate** (Lena). Any figurine can do the others.
 4. The **regime turn** follows (§10.2), shown as telegrams and stamps.
 5. The overnight simulation runs (§5.3). Dawn.
 
@@ -539,16 +609,16 @@ There are no purchases. Everything is earned through play.
 | Action | Cost | Effect |
 |---|---|---|
 | **Print leaflets** | 1 AP + 20 Paper | Next day: +5 Support in one town, no Heat; Awareness +2 |
-| **Build relay tower** | 2 AP + 50 Parts | Extends broadcast range; shares Heat; can be found and destroyed |
+| **Build relay tower** | 2 AP + 50 Parts | A tower in one constituency: broadcasts made in the district reach it at ×1.5 range†, it takes a share of Heat (§6.5) and it keeps the constituency held (§5.3). Can be found and raided |
 | **Scout patrols** | 1 AP | Reveals a district's patrol routes and searchlight timings for tomorrow |
-| **Smuggle supplies** | 1 AP (Pell) | +Fuel, Paper or Parts |
+| **Smuggle supplies** | 1 AP (Pell) | One of: +30 Fuel, +20 Paper or +25 Parts† |
 | **Protect an influencer** | 1 AP | Blocks tonight's arrest attempt on them |
 | **Organise a rally** | 2 AP (Mags) | Next day: rally event (+12 Support, +10 Interest in a town); Awareness +6 |
-| **Investigate** | 1 AP (Lena) | Turns a Rumour into a Fact, or proves it false |
+| **Investigate** | 1 AP (Lena) | Reveals whether a Rumour is true: it becomes a Fact, or is proved false (§6.4) |
 | **Canvass** | 1 AP | Exact poll (±2) of one constituency; Interest +5 there |
-| **Registration Drive** | 1 AP + 10 Funds | +15% registration in one constituency (until Day 50) |
+| **Registration Drive** | 1 AP + 10 Funds | +15% registration in one constituency (until the register closes) |
 | **Train Poll Watchers** | 1 AP + 10 Funds | +3 Poll Watchers |
-| **Free a prisoner** | 2 AP + bribe or plan | Free a detained crew member or influencer; or shorten Wren's custody |
+| **Free a prisoner** | 2 AP + 20 Funds (a bribe) or a plan from a quest | Free a detained crew member or influencer; or shorten Wren's custody by 1 day |
 | **Sabotage** | 2 AP | Disable a searchlight tower or DF station for 2 days |
 
 ### 9.3 The Sunday newspaper
@@ -559,25 +629,45 @@ Every 7 days: projected seats and vote share per constituency (±5), headlines r
 ## 10. The regime: Awareness, the Chorus, gambits, custody
 
 ### 10.1 Awareness
-**Awareness** (0–100) is how much the regime is focused on Lantern Radio. It rises with captures, rallies, leaflets and high-Heat broadcasts. It falls by **2 every night**, and by a further **3** after a quiet day (no broadcasts, no rallies), so the regime's stance can cool down.
+**Awareness** (0–100) is how much the regime is focused on Lantern Radio. It must move: careful play sits between Concerned and Hunting, and Crackdown is the result of specific loud choices (§14.4).
+
+**It rises with:**
+| Cause | Awareness |
+|---|---|
+| A broadcast | The area's Heat just after it, divided by 25, rounded down†. A Short broadcast into a cool area adds 0; a broadcast that takes the area to 100 adds 4 |
+| Lockdown (Heat 100) | +5† |
+| Printed leaflets · Leaflet Cannon shot | +2 each |
+| A rally | +6 |
+| Wren captured | +10 |
+| Escaping custody | +15 |
+
+**It falls:**
+- **Every night:** by 10% of its current value, at least 2†.
+- **After a quiet day** (no broadcasts, no rallies; a Travel day counts): the nightly fall is doubled.
+- **After a Lie Low day:** instead, it drops by 8, or to the top of the stance below if that is lower (from 62 to 49, from 40 to 24, from 26 to 18, from 20 to 12).
+
 | Awareness | Regime stance |
 |---|---|
-| 0–24 | **Dismissive:** few patrols, no DF boats |
-| 25–49 | **Concerned:** DF boats, influencer arrests begin |
-| 50–74 | **Hunting:** curfews, town checkpoints, more Fact Desk activity |
+| 0–24 | **Dismissive:** few patrols; one slow DF boat per district |
+| 25–49 | **Concerned:** two DF boats per district; influencer arrests begin |
+| 50–74 | **Hunting:** town closures, town checkpoints, the Fact Desk is pressed more often |
 | 75–100 | **Crackdown:** state-of-emergency events, mines laid, rallies broken up |
 
 ### 10.2 The regime turn
-Every night the regime makes **2 moves** (Dismissive), **3** (Concerned/Hunting) or **4** (Crackdown), chosen by a utility AI that looks at polls, Awareness and the act:
-- arrest an influencer
-- curfew a town
-- raid a relay tower
-- counter-broadcast on state radio (−Support where Lantern is strong)
-- hand out rations (+10 Support toward Iron Tide, fades in 3 nights)
-- add patrols
-- expose a claim (Fact Desk, §6.4)
-- intimidate voters (+Fear in a constituency)
-- state of emergency (Act IV only)
+Every night the regime makes **2 moves** (Dismissive), **3** (Concerned/Hunting) or **4** (Crackdown), chosen by a utility AI that looks at polls, Awareness and the act. About 1 move in 7† goes to a random target instead of the best one, so the regime cannot be read perfectly.
+| Move | Effect | Target |
+|---|---|---|
+| Arrest an influencer | Their nightly bonus stops; +10 Fear in their network (§5.3) | The won influencer whose network holds the most Lantern Support. Not available while Dismissive |
+| Close a town | +5 Fear†; the town cannot be entered on foot next day | Where Lantern Support rose most |
+| Raid a relay tower | The tower is destroyed | The tower that took the most Heat |
+| Counter-broadcast on state radio | −6 Support† in a constituency | Where the Lantern leads narrowly |
+| Hand out rations | +10 Support toward the Iron Tide in a town, fading over 3 nights | Where the seat is closest |
+| Add patrols | One more cutter in a district next day | Where Wren broadcast most |
+| Press the Fact Desk | +2 investigations tonight (§6.4) | Only after Day 14, and only if the file is not empty |
+| Intimidate voters | +10 Fear in a constituency | Where Lantern turnout matters most |
+| State of emergency (Act IV only) | +5 Fear† across a district; all-day checkpoints | The capital first |
+
+**Act IV:** counter-broadcasts, rations and intimidation go first to the constituencies the Lantern holds by the smallest margin anywhere in the Isles, not only in the capital (§4.2).
 
 ### 10.3 The Chorus
 The regime's propaganda chief **Dr. Ilse Marr** leads five specialists, each an attack on free speech. Each runs certain gambits and has one **duel**: a unique, non-violent set-piece encounter.
@@ -593,8 +683,8 @@ The regime's propaganda chief **Dr. Ilse Marr** leads five specialists, each an 
 
 ### 10.4 Gambits
 **Gambits** are the regime's hidden dirty tricks. They are never shown in tutorials or the journal.
-- **The deck:** 20 gambits. Each campaign draws **6–9** of them (plus the Election Day ones if their conditions are met).
-- **Only one is scripted:** *The Friendly Questioning* (Act I).
+- **The deck:** 20 gambits. Each campaign plays **6–9** of them (plus the Election Day ones, 19 and 20, if their conditions are met).
+- **Two are in every campaign:** *The Friendly Questioning* (Act I, a fixed scene) and *The Double* (Act II, when its trigger is met), because each carries a Chorus duel every player must see. The rest are drawn.
 - **Pacing:** at most one every 4 days; never two in a row in the same district.
 - **Fairness:** each gambit leaves **1–2 clues** beforehand (an overheard line, a headline, a companion's unease, a changed patrol route). Noticing and acting on the clue avoids or softens it.
 - **Time budget:** on Campaign difficulty, gambits cost about **6–12 days** on average. The game is tested to stay winnable after losing 15.
@@ -602,13 +692,13 @@ The regime's propaganda chief **Dr. Ilse Marr** leads five specialists, each an 
 ### 10.5 The gambit deck
 | # | Gambit | Owner | Trigger (hidden) | Effect | Time / vote cost | Counterplay |
 |---|---|---|---|---|---|---|
-| 1 | **The Friendly Questioning** *(scripted)* | Whisper | Days 5–9, first guarded port | Papers check turns into a tea interrogation; released next morning | 1 day | Win the duel: the officer later becomes an informant |
+| 1 | **The Friendly Questioning** *(scripted)* | Whisper | Days 5–9: the first time Wren docks at a guarded port, or at dawn on Day 9 if that has not happened | Papers check turns into a tea interrogation; released next morning | 1 day | Win the duel: the officer later becomes an informant |
 | 2 | **The Fake Interrogation** | Whisper | Awareness ≥ 30 | Interrogation staged in front of a planted "fellow prisoner" | 1 day + later leak | Lena checks the cellmate's story; Streetwise 3 spots the act |
 | 3 | **False Arrest** | Static | Lantern leads a district poll by 5+ | Arrest on made-up smuggling charges | 2–6 days custody | Clean cargo; Pell spots the setup; a lawyer cuts custody to 2 days |
 | 4 | **Planted Evidence** | Static | Docked overnight in a regime port | Contraband hidden aboard; found at next checkpoint → custody | 0 or 3–5 days | Search the boat; Amos's routine check |
 | 5 | **The Tail** | Static | After a release from custody | A dark boat follows Wren to the safehouse | 0, or a raid (lose a relay, 1 day) | Shake it in fog or reeds; Lie Low |
-| 6 | **The Double** | Echo | Integrity ≥ 60 and rising Support | A fake Lantern Radio airs hateful messages in Wren's style | −Support daily until exposed | The Mirror Broadcast duel (+8 Integrity) |
-| 7 | **Snap Election** | Anthem | Lantern leads nationally on Days 35–45 | Election Day moved 7 days earlier | −7 days | Side quest *The Court of the Isles* blocks it |
+| 6 | **The Double** *(always played)* | Echo | Act II, once the Lantern leads any Foundry Bay seat; Day 24 at the latest | A fake Lantern Radio airs hateful messages in Wren's style | −Support daily until exposed | The Mirror Broadcast duel (+8 Integrity) |
+| 7 | **Snap Election** | Anthem | Lantern leads nationally on Days 35–45 | Election Day moved 7 days earlier; every dated event moves with it (§3.1) | −7 days | Side quest *The Court of the Isles* blocks it |
 | 8 | **Curfew Week** | Censor | Awareness ≥ 60 | 3 days of all-day curfew | Daytime lost for 3 days | Night sailing, Silent Gear, leaflets |
 | 9 | **The Quarantine** | Censor | A district swings fast | A fake fever outbreak closes an island | Island unreachable 4 days | Lena exposes it; backfires on the regime |
 | 10 | **Mole in the Crew** | Marr | Night 20+, a new volunteer joined | War Room plans leak; the regime pre-empts them | Actions wasted until found | Investigation; confront or feed false plans |
@@ -617,30 +707,32 @@ The regime's propaganda chief **Dr. Ilse Marr** leads five specialists, each an 
 | 13 | **Show Trial** | Marr | A companion is captured | Their trial is broadcast live | 3 days to respond | Rescue, or a counter-broadcast with Facts |
 | 14 | **The Amnesty Offer** | Marr | Tobias imprisoned, Acts II–III | Tobias freed if Lantern Radio is silent for 5 days; then Marr asks for silence until the election (accepting ends the campaign: *The Quiet Life*, §13.2) | 5 days if accepted | Accept, refuse, or fake silence via relays |
 | 15 | **Sting Operation** | Static | Wren seeks a better transmitter | A "resistance contact" is a trap | 0 or 2–6 days custody | Send Pell to scout; Varro warns Wren (if defected) |
-| 16 | **Postponement** | Anthem | Lantern projected to win, Day 52+ | Hale tries to cancel the election | Race against time | Broadcast the order before it's signed (needs influencers) |
+| 16 | **Postponement** | Anthem | Lantern projected to win, in the last 8 days before Election Day | Hale tries to cancel the election | Race against time | Broadcast the order before it's signed (needs influencers) |
 | 17 | **The Missing Day** *(rare)* | Whisper | Hardline/Ironman, late game | Wren wakes with no memory of a day | 1 day + unknown leaks | Investigate what leaked |
-| 18 | **Register Purge** | Censor | Days 30–49, a constituency leans Lantern | −30% registration in up to 2 constituencies | Lost voters | Registration Drives before Day 50 |
-| 19 | **Ferry Cancellation** | Marr | Election Day | Ferries to 6 small islands cancelled | Island turnout −50% | Wren's boat ferries voters |
+| 18 | **Register Purge** | Censor | From Day 30 until the register closes, a constituency leans Lantern | −30% registration in up to 2 constituencies | Lost voters | Registration Drives before the register closes |
+| 19 | **Ferry Cancellation** | Marr | Election Day | Ferries to the 6 small islands cancelled (§4.3) | Island households: turnout −0.50 | Wren's boat ferries voters |
 | 20 | **Ballot Box Swap** | Anthem | Election Day, a constituency without Watchers | A box of real ballots replaced with fake ones | That station's votes lost | On-foot stealth to catch it; Poll Watchers prevent it |
 
 ### 10.6 Custody
-**Custody** happens when Wren is caught or a gambit says so.
-- **Length:** 2–6 days (based on Awareness, the charges and difficulty).
-- **Playable:** each custody day is 3–5 minutes of play in the prison:
+**Custody** happens when Wren is caught or a gambit says so. A careful player may never be seized at sea, so the Friendly Questioning (gambit 1) is everyone's first taste of it. A seizure before that scene is ordinary custody and does not replace it.
+- **Length** on Campaign: 2 days while the regime is Dismissive, 3 Concerned, 4 Hunting, 5 Crackdown; +1 day for a serious charge (contraband aboard, or an earlier escape). Other difficulties: §14.1.
+- **Where:** each district's **harbour lock-up**, a small cell block (one interior layout, dressed per district). Only long-term prisoners such as Tobias are held on Prison Island in the capital.
+- **Playable:** each custody day is 3–5 minutes of play in the lock-up, as a small walkable scene, not a menu:
   - talk to **cellmates** (often arrested influencers; winning one gives a big influence boost after release)
   - **smuggle a note** to the crew through a persuaded guard (+1 War Room action)
   - listen to the **prison radio** (Hale's address hints at the next gambit)
   - plan an **escape** (ends custody early; Awareness +15; "wanted" for 3 days)
-  - **wait it out** (keeps Integrity clean; a "Prisoner of Conscience" story beat: +Trust in towns that hear about it)
-- **Meanwhile:** the clock runs; the crew runs the War Room on **autopilot at 60% efficiency** (or follows smuggled orders); each district without broadcasts loses 1 Support per night.
-- After custody, Wren's appearance shows it (stubble, tired eyes, a borrowed coat).
+  - **wait it out** (keeps Integrity clean; a "Prisoner of Conscience" story beat: Trust +5† in districts that know Lantern Radio)
+- **Meanwhile:** the clock runs. The crew runs the War Room **on autopilot**: the player gives no orders; the crew has 60% of its AP (rounded down) and spends it by a fixed priority (protect influencers, then leaflets, then registration and Watchers). A smuggled note adds one action of the player's choice. Each district without broadcasts loses 1 Support per night.
+- After custody, Wren's appearance shows it (tired eyes, a borrowed coat, hands that shake on the dial).
 
 ### 10.7 Interrogations
 A voiced **dialogue duel**, used by the Whisper and the custody system.
-- The interrogator has **Pressure**; Wren has **Composure**.
-- In the Tea Duel, the tea's temperature is the visible timer; as it cools, Pressure rises.
-- Answers can be **truthful, evasive, defiant or a lie**, checked against what the interrogator actually knows (revealed piece by piece through Streetwise).
-- **Risk:** reveal a safehouse, a name or a relay, and the regime acts on it that night.
+- The interrogator has **Pressure**; Wren has **Composure** (both 0–10). Composure starts at 10†. Wren wins if Composure is **6 or more**† when the duel ends and no name, safehouse or relay was given away.
+- In the Tea Duel, the tea's temperature is the visible timer; as it cools, Pressure rises. The timer stops whenever the game is paused, and the *Relaxed timers* setting (§15) stops it while the player is choosing an answer.
+- Answers can be **truthful, evasive, defiant, prepared or a lie**, checked against what the interrogator actually knows (revealed piece by piece through Streetwise). A **prepared** answer is one rehearsed beforehand with a companion; it exists only if the player acted on the gambit's clue.
+- Each answer costs Voice (§6.2).
+- **Risk:** reveal a safehouse, a name or a relay, and the regime acts on it that night. A confession adds Awareness +5†.
 - **Reward:** turn the conversation and learn regime plans, or recruit the interrogator.
 
 ---
@@ -648,12 +740,12 @@ A voiced **dialogue duel**, used by the Whisper and the custody system.
 ## 11. Progression: skills, crew, resources, boat
 
 ### 11.1 Wren's skills
-Wren gains **XP** from quests, broadcasts, discoveries and duels. **Level cap 20**, one perk per level. Five skills, five perk tiers each:
+Wren gains **XP** from quests, broadcasts, discoveries and duels. Wren starts at level 0 and the **level cap is 20**: each level gives one perk point. There are five skills with five perks each, bought in order (25 perks), so no campaign can buy everything. A **skill level** is the number of perks owned in that skill (0–5); this is the number that checks such as *[Streetwise 3]* and "Engineering 2" refer to.
 | Skill | Improves | Example perks |
 |---|---|---|
-| **Rhetoric** | Broadcast impact, new tones, conviction | *Plain Speech* (Facts +25%), *Disarm Fear* (Hopeful tone removes double fear) |
-| **Engineering** | Relays, upgrades, frequency hopping | *Field Splice* (relays −30% cost), *Clean Carrier* (Heat −20%) |
-| **Seamanship** | Handling, quiet sailing, weather | *Ghost Throttle* (Slow is silent), *Storm Runner* |
+| **Rhetoric** | Broadcast impact, new tones, conviction | *Light Touch* (level 1: the Humorous tone), *The Warning* (level 2: the Fearful tone), *Plain Speech* (Facts +25%), *Disarm Fear* (Hopeful tone removes double fear) |
+| **Engineering** | Relays, upgrades, frequency hopping | *Field Splice* (relays −30% cost), *Tight Band* (Heat −20%) |
+| **Seamanship** | Handling, quiet sailing, weather | *Quiet Hands* (engine noise ring −20% at Slow and Cruise), *Storm Runner* |
 | **Streetwise** | Dialogue, disguises, informants, interrogations | *Forged Papers*, *Read the Room* (see values in dialogue) |
 | **Organisation** | War Room, volunteers, rallies, the election | *Night Shift* (+1 AP), *Poll School* (Watchers cost −50%) |
 
@@ -666,7 +758,7 @@ Wren gains **XP** from quests, broadcasts, discoveries and duels. **Level cap 20
 | **Mags** | Rallies dockworkers | Rallies, volunteers | *The Strike* |
 | **Tobias** (after rescue) | Strong Reform voice | Recruits the young | *Second Voice* |
 | **Varro** (if she defects) | Knows every patrol route | Sabotage | *Testimony* |
-- **Loyalty** runs from −3 to +3. At −3 a companion leaves (Pell and Varro may betray Wren instead).
+- **Loyalty** runs from −3 to +3. At −3 a companion leaves (Pell and Varro may betray Wren instead). At +2 or higher a companion gives 2 AP in the War Room instead of 1 (§9.1).
 
 ### 11.3 Resources
 | Resource | From | For |
@@ -674,11 +766,13 @@ Wren gains **XP** from quests, broadcasts, discoveries and duels. **Level cap 20
 | **Fuel** | Ports, Pell, smuggling | Sailing |
 | **Paper** | Printers, smuggling | Leaflets |
 | **Parts** | Salvage, quests, Amos | Boat module upgrades, repairs, relays |
-| **Salvage items** | The 12 shipwrecks | Level 4–5 boat upgrades |
+| **Salvage items** | The shipwrecks | Level 5 boat upgrades |
 | **Funds** | Donations from won towns, Calder | Bribes, repairs, registration, Watchers, bail |
 | **Volunteers** | Grow with Support in won towns | War Room AP, rallies, Poll Watchers |
 | **Poll Watchers** | Trained from Volunteers | Election Day protection |
 | **Tea with honey** | Bought or gifted | Voice recovery |
+- **Starting stock**†: Fuel 100, Paper 40, Parts 50, Funds 30, Volunteers 10, one Fact.
+- **Nightly income**†: each constituency the Lantern leads gives +3 Funds and +2 Volunteers.
 
 ---
 
@@ -686,10 +780,10 @@ Wren gains **XP** from quests, broadcasts, discoveries and duels. **Level cap 20
 The full story, characters and world are in the **[Bible](SIGNAL_STATE_BIBLE.md) Parts 2–6**. Summary:
 
 - **Prologue (Day 0):** Hale announces the election in sixty days. That night Wren's brother **Tobias** is arrested for owning a radio. **Old Amos** reveals the boat and the transmitter. First broadcast. The title appears about 25 minutes in, when the first window lights up.
-- **Act I (Days 1–14, Fisher's Reach):** recruit **Pell** and **Lena**; the first Tea Duel with **the Whisper**; first contact with **Commander Varro**.
+- **Act I (Days 1–14, Fisher's Reach):** recruit **Pell**; the first Tea Duel with **the Whisper** (Days 5–9); **Lena** joins on the first free morning after the Tea Duel (Day 10 at the latest); first contact with **Commander Varro**; the fog chase (Day 11); **Refit I** on the night of Day 12; on Day 14 **Marr opens the Fact Desk**.
 - **Act II (Days 15–30, Foundry Bay):** **Mags** and the dock strike; **Quill's** double game; **the Echo** and the fake Lantern; Tobias found alive in the Capital prison.
 - **Act III (Days 31–45, the Saltmarsh):** mines, **Brother Anselm**, **the Censor** and **the Static**; the prison break; **Calder** asks Wren to broadcast a fabricated scandal (**Truth or Lie**).
-- **Act IV (Days 46–59, Capital Harbour):** state of emergency; Varro's choice; **the Live Debate** against **the Anthem**; on Election Eve, **the Last Frequency** against **Marr**.
+- **Act IV (Days 46–59, Capital Harbour):** the register closes on Day 50; state of emergency; Varro's choice; **the Live Debate** against **the Anthem**; on Election Eve, **the Last Frequency** against **Marr**.
 - **Election Day (Day 60), Count Night:** the vote, the count, and **the Silent Tower**: the real Hale, who can only whisper.
 - **Secrets:** Wren is the seventh pirate broadcaster (LANTERN-1 to -6 were all silenced); **Marr was LANTERN-1**; **Amos wrote Hale's wartime speeches**; **Hale lost his voice** in the war and the voice on the radio is an actor.
 - **Frame:** the whole game is presented as **The Lantern Tapes**, reels recovered in 2008 and played by an archivist whose identity depends on the ending.
@@ -708,10 +802,10 @@ The game has **13 headline endings** (4 of them early endings that can happen be
 | **Fraud Evidence** | 0–5 | +1 each: Quill's ledger (Act II), Register Purge documents, a Ballot Box Swap caught on Election Day, Poll Watcher reports from 5+ constituencies, Varro's testimony |
 | **Integrity** | High (≥ 60) / Mixed (30–59) / Low (< 30) | §6.3 |
 | **Calder** | Restrained / Unchecked | Restrained if the player pushed back in at least 2 of her 3 key moments (Act II strike, the Act III scandal, the Act IV victory speech) |
-| **Varro** | Defected / Cold ally / Neutral / Hunter | Varro's Log + persuasion + Integrity ≥ 50 → Defected; blackmail → Cold ally; ignored → Neutral or Hunter |
+| **Varro** | Defected / Cold ally / Neutral / Hunter | All four pages of Varro's Log (§8.3) + persuasion + Integrity ≥ 50 → Defected; blackmail → Cold ally; ignored → Neutral or Hunter |
 | **Wren** | Free / Seized | In custody on Election Day → Seized |
 | **Companions** | Loyalty −3…+3 each; present or gone | Epilogue slides, secret endings, the archivist, the boat's fate |
-| **Count Night choice** | Open Air / Watchdog / Minister / Sail Away | Wren's choice after a win (§13.4) |
+| **Count Night choice** | Open Air / Watchdog / Minister / Sail Away | Wren's choice after a win or The People's Signal (§13.4) |
 | **Silent Tower choice** | Broadcast the Whisper / Let Him Speak / Leave Him Silent | Wren's choice with the real Hale (§13.4) |
 
 ### 13.2 The 13 headline endings
@@ -752,14 +846,14 @@ The game has **13 headline endings** (4 of them early endings that can happen be
 7. Assemble the **ending layers** (§13.4) and the **epilogue** (§13.5).
 
 ### 13.4 Ending layers (combine with every headline ending)
-**Layer 1: The Silent Tower** (endings 1–9). Wren meets the real Hale, who can only whisper:
+**Layer 1: The Silent Tower** (endings 1–9). It follows Count Night; in the two Postponed endings (8 and 9) there is no count, and it happens on the night the count should have been. Wren meets the real Hale, who can only whisper:
 | Choice | Result |
 |---|---|
 | **Broadcast the Whisper** | The nation hears the real Hale. The myth breaks; he is pitied rather than feared. Integrity unaffected; Hale's epilogue slide: a quiet old man on a pier |
 | **Let Him Speak** | Wren gives Hale the microphone to say what he wants, in his own whisper. He apologises (Integrity High) or defends himself (otherwise). The most divisive choice |
 | **Leave Him Silent** | Wren keeps his secret. The Anthem keeps the voice; in some endings the actor confesses years later |
 
-**Layer 2: What the Lantern does next** (Count Night choice, win endings only):
+**Layer 2: What the Lantern does next** (Count Night choice: the win endings 1–4, and The People's Signal whichever way the seats fall; if that one ends in a loss, *Minister* is not offered):
 | Choice | Result |
 |---|---|
 | **Open Air** | Wren gives the transmitter to the people: every island gets a community station. Lantern Radio ends; many radios begin |
@@ -782,7 +876,7 @@ The boat as the player built it (refit stage, upgrades, paint, flags, gifts, scr
 **Layer 4: The archivist** (who plays the tapes in 2008):
 | Archivist | When |
 |---|---|
-| **Tobias** | Tobias freed + loyalty ≥ +1 + Wren Seized, Exiled, or chose Sail Away |
+| **Tobias** | Tobias freed + loyalty ≥ +1 + one of: Wren Seized, the *Over the Horizon* ending, or Wren chose Sail Away |
 | **Wren** | Wren Free and chose Watchdog or Open Air, or The People's Signal |
 | **Lena** | Lena still in the crew + Integrity High, and neither of the above |
 | **A listener** | Any other case: the child whose window lit up in the Prologue, now grown up |
@@ -808,7 +902,7 @@ The boat as the player built it (refit stage, upgrades, paint, flags, gifts, scr
 - **The Archive Shelf:** the main menu shows 13 reel boxes, one per headline ending. Found ones are labelled; missing ones show a one-line hint ("Some lanterns are lit by bells").
 - **Chapter Select** (after the first ending): restart from the start of any act with that act's saved state, to try a different ending without replaying 30 hours.
 - **New Campaign+:** keep cosmetics, gifts and the Ship's Log; the gambit deck is reshuffled; Marr remembers you in the Last Frequency.
-- **Steam achievements:** one per headline ending, plus one for each boat fate.
+- **Achievements** (Epic Games Store achievements via the EOS SDK; optional on an Epic-only release): one per headline ending, plus one for each boat fate.
 - **Expected playthrough:** a first campaign sees 1 headline ending; most players who replay will see 3–4.
 
 ---
@@ -819,9 +913,9 @@ The boat as the player built it (refit stage, upgrades, paint, flags, gifts, scr
 | Setting | **Story** | **Campaign** (default) | **Hardline** | **Ironman** |
 |---|---|---|---|---|
 | Patrol detection | −40% | normal | +20% | +20% |
-| Fact Desk exposure | −50% | normal | normal, never stops checking | as Hardline |
+| Fact Desk exposure (§6.4) | every chance halved | normal | claims never go cold by age; a survived claim can be reopened once | as Hardline |
 | Poll accuracy | exact | ±5 | ±7 | ±7 |
-| Custody length | max 1 day | 2–6 days | 3–7 days | 3–7 days |
+| Custody length (§10.6) | max 1 day | 2–6 days | 3–7 days (one day longer at every stance) | 3–7 days |
 | Gambits per campaign | 4–5, obvious clues | 6–9 | 8–10 | 8–10 |
 | Election fraud (no Watchers) | off | 8% | 12% | 12% |
 | Awareness growth | −30% | normal | +50% | +50% |
@@ -831,19 +925,32 @@ The boat as the player built it (refit stage, upgrades, paint, flags, gifts, scr
 | Captures | — | — | — | **a third capture ends the run** (The Seventh Silence ending) |
 
 ### 14.2 Custom settings
-Each part can be set separately: detection, regime aggression, exposure risk, **countdown length (50–75 days)**, gambit frequency (off / fewer / standard / more), fraud (off / 4% / 8% / 12%), Voice drain, fuel, poll accuracy, frequency hopping (manual / auto).
+Each part can be set separately: detection, regime aggression, exposure risk, **countdown length (50–75 days;** how the calendar stretches is in §3.1**)**, gambit frequency (off / fewer / standard / more), fraud (off / 4% / 8% / 12%), Voice drain, fuel, poll accuracy, frequency hopping (manual / auto).
 
 ### 14.3 Dynamic help
 - After 3 failures of the same set-piece, offer a hint from Amos.
 - After 5, offer to lower that set-piece's difficulty only.
 - Story mode shows clue highlights for gambits.
 
+### 14.4 Balance targets
+The balance bot plays whole campaigns. The † numbers in this document are tuned until all of these hold on **Campaign** difficulty:
+| Target | Value |
+|---|---|
+| A careful player's win rate | 60–75%, with 11–14 seats |
+| Different ways to play | Broadcast-led, organiser-led (War Room first) and quiet-and-slow each win at least 40%; no strategy wins 0% or 100% |
+| Lying | A player who lies when behind wins about as often as an honest one, but finishes with Mixed or Low Integrity |
+| The capital | A winning player is projected on 8–10 seats at the start of Act IV |
+| Awareness | Averages 40–70 in active play; reaching Crackdown takes repeated loud play |
+| Gambits | Still winnable after losing 15 days |
+| Other presets | Hardline: about 20 points lower on each win rate. Story: close to 100% |
+
 ---
 
 ## 15. Accessibility
-- Subtitles with speaker names; text size; dyslexia-friendly font.
+- Subtitles with speaker names; text size (never below 18 px at 1080p); dyslexia-friendly font.
 - Colour-blind palettes. Lanterns also change shape (lit / ✔ / ✖), never colour alone.
 - Hold-to-press alternatives; no forced quick-time events; frequency hopping can be automatic.
+- **Relaxed timers:** one setting that stops every timed scene (the tea timer, duel clocks) while the player is choosing.
 - Reduced motion; camera shake toggle; high-contrast UI.
 - Full controller support and mouse-only menus; full rebinding.
 - Microphone Mode is always optional, with button equivalents.
@@ -862,11 +969,14 @@ Each part can be set separately: detection, regime aggression, exposure risk, **
 | Interact, talk | E | A / ✕ |
 | Radio desk; press again to go on air | B (when the transmitter is ready) | Y / △ |
 | Repeat last broadcast | Q | D-pad up |
-| Map / opinion lens | M / Tab | View / Touchpad |
-| Gadgets | 1–3 | D-pad |
-| Photograph evidence | Right mouse | Left trigger |
-| Journal / pause | J / Esc | Select / Start |
-Steam Deck: text ≥ 9 px at 1280×800; 30 and 40 fps presets.
+| Opinion lens (hold or toggle) | L | Click the right stick |
+| Map and journal (two tabs of one screen) | M / J | View / Touchpad |
+| Gadgets 1 / 2 / 3 | 1 / 2 / 3 | D-pad left / right / down |
+| Inspect a house | Hover the mouse | Aim with the right stick |
+| Photograph evidence (on foot) | Right mouse | Left trigger |
+| Drink tea with honey | H | Hold Y / △ |
+| Pause | Esc | Start / Options |
+Lie Low and Travel are chosen on the map at a safehouse (§3.2). Every action can be rebound.
 
 ---
 
@@ -889,21 +999,21 @@ Steam Deck: text ≥ 9 px at 1280×800; 30 and 40 fps presets.
 - The Fact Desk comments if the player reloads around a lie (no penalty: rolls are seeded).
 - The title screen changes with the story (an empty desk during custody; the Echo's broadcast if he wins a district).
 - The final tape is addressed to the player.
-- Credits optionally include the player's Steam display name (opt-in, local only).
+- Credits optionally include the player's Epic display name (opt-in, local only).
 
 ### 17.4 Art direction (summary)
 - **Style: Clear-Line Noir with Returning Colour** (decided 2026-12-17): *"a clear-line comic album in which colour is a vote."* Ink outlines, flat colour and toon shading; film-noir nights; the world starts almost colourless and each home regains colour as its Support rises (afraid homes stay muted). Full rules: the [Art Bible](SIGNAL_STATE_ART_BIBLE.md). Reference images: [ArtRefs](ArtRefs/index.html).
 - **Light and colour are the score:** every household with Support above +30 lights a lantern and is in full colour; by Count Night won islands are vivid and lost ones grey.
 - **PC-only quality:** real-time day/night, many small lights (about 600 lanterns), volumetric searchlights, fog, rain, storms, buoyancy, Gerstner storm waves, photo mode.
 - **Readability:** amber = Lantern; steel grey and red = regime; lantern shapes and icons back up every colour.
-- **Wren and the boat change over time:** stubble after custody, gifts from islanders hanging in the cabin, scratches and patches that never reset.
+- **Wren and the boat change over time:** tired eyes and a borrowed coat after custody, gifts from islanders hanging in the cabin, scratches and patches that never reset.
 
 ### 17.5 Audio
 - **Score:** about 90 minutes; 1940s radio jazz, swing and noir, with folk instruments per district. Adaptive layers: explore → suspicious → chase → on air.
 - **Original vocal theme song** over the late title card.
 - **Diegetic radio:** every radio in the world plays what is on air (Lantern Radio, Hale's address, other stations).
-- **Voice:** about 20 voiced characters, about 12,000 lines; Wren has normal, hoarse and shaken takes. **Final voices are AI-designed voices** (one designed voice per character, no cloning of real people), declared in the Steam AI disclosure; see AUDIO_DIRECTION §5 and §12.
-- **Hale's nightly addresses** (about 30) respond to the player's actions.
+- **Voice:** about 20 voiced characters, about 12,000 lines; Wren has normal, hoarse and shaken takes. **Final voices are AI-designed voices** (one designed voice per character, no cloning of real people), disclosed wherever a store asks for it; see AUDIO_DIRECTION §5 and §12. Every scripted line is voiced; narration and text built at run time are not.
+- **Hale's addresses** (about 30): Hale speaks at dawn after a night on which something changed, about every second day, not every day. There is an address when the regime arrested someone, closed a town, exposed a claim or began a gambit that night, and every Sunday. Each is built after the regime turn, so it can report the night. A few special addresses sit outside this rule (the one the Live Debate interrupts is in the afternoon).
 
 ---
 
@@ -926,9 +1036,9 @@ Steam Deck: text ≥ 9 px at 1280×800; 30 and 40 fps presets.
 ### 18.2 First-time experience
 1. **Cold open:** sailing out of the lighthouse cave with Amos on the radio; opening credits on the water.
 2. **First broadcast** with ready-made cards; a window lights up; **title card**.
-3. **Day 1:** first town on foot, first eavesdrop, first local issue, the player's own broadcast.
+3. **Day 1:** first town on foot, first eavesdrop, first local issue, the player's own broadcast, house inspection ("why did they change?"), Heat and the first DF boat.
 4. **Night 1:** War Room with 2 actions; the election board explained ("21 seats, we need 11").
-5. **Day 2:** opinion lens. **Day 3:** relay towers. **Day 5–9:** the Friendly Questioning (introduces custody and gambits). **Day 7:** first Sunday newspaper (polls). **Day 14 (end of Act I):** Marr opens the Fact Desk and exposure checks begin.
+5. **Day 2:** opinion lens and the morning list. **Day 3:** relay towers. **Day 5–9:** the Friendly Questioning (introduces custody and gambits). **Day 7:** first Sunday newspaper (polls). **The morning after the Tea Duel, Day 10 at the latest:** Lena joins. **Day 11:** the fog chase. (she asks for a Fact; Wren has had one since the Prologue). **Night of Day 12:** Refit I and the Jammer. **Day 14 (end of Act I):** Marr opens the Fact Desk; every claim aired so far is in its file, and checks begin that night (§6.4). Lies have worked for two weeks; now the player learns what they cost.
 6. Every new system arrives with a story reason; none before it is needed.
 
 ---
@@ -939,19 +1049,21 @@ Steam Deck: text ≥ 9 px at 1280×800; 30 and 40 fps presets.
 | Area | Choice |
 |---|---|
 | Engine | Unity 6000.3, URP (Forward+) |
-| Dialogue | Ink (inkle, MIT licence) or Yarn Spinner (MIT), with a custom presentation layer |
+| Dialogue | Ink (inkle, MIT licence), with a custom presentation layer. Story files hold no tuning numbers: they read them from the config assets |
+| UI | UI Toolkit |
 | Camera | Cinemachine 3 |
-| Input | Input System (already in the project) + Steam Input |
+| Input | Input System (already in the project): keyboard, mouse and gamepads |
 | Navigation | AI Navigation (already in the project) for boats and townspeople |
 | Data | ScriptableObjects for content; versioned JSON saves |
 | Localization | Unity Localization |
-| Platform | Steamworks.NET (achievements, cloud saves); GOG Galaxy optional |
+| Platform | Epic Online Services (EOS) SDK: achievements and cloud saves, both optional for an Epic-only release |
 | Tests | Unity Test Framework: simulation unit tests, save round-trips, a balance bot that plays all 60 days |
 
 ### 19.2 Systems
+These are the responsibilities the finished game needs. The names are a guide; what exists today and what it is called is in `Docs/ai/ARCHITECTURE.md`.
 | System | Responsibility |
 |---|---|
-| `CampaignClock` | Days, the countdown, day phase timing, Lie Low / Travel, scheduled dates (Sundays, Day 50, 59, 60) |
+| `CampaignClock` | Days, the countdown, day phase timing, curfew, Lie Low / Travel, dates relative to Election Day (Sundays, register close, Election Eve) |
 | `ElectionSystem` | Constituencies, registration, polls, Poll Watchers, Election Day turnout, choice, fraud, the count, results |
 | `OpinionSim` | Pure C#, deterministic and seeded; 640 households, ~3,000 links; overnight changes |
 | `BroadcastComposer` | Cards → preview → apply to households in range |
@@ -965,8 +1077,8 @@ Steam Deck: text ≥ 9 px at 1280×800; 30 and 40 fps presets.
 | `DuelFramework` | Tea Duel, Mirror Broadcast, Storm Mast, Quiet Marsh, Live Debate, Last Frequency |
 | `CustodyController` / `InterrogationDuel` | Jail days, cellmates, notes, escape, crew autopilot; Pressure / Composure |
 | `WarRoom` | Actions, AP, regime turn presentation, newspaper |
-| `PatrolAI` | Built from the jam's `EnemyMover` (NavMesh kept); alert states, vision cones, hearing |
-| `BoatController` | Built from the jam's handling; engine throttle levels and sail (wind), buoyancy, weather, tides |
+| `PatrolAI` | NavMesh patrols; alert states, vision cones, hearing; DF boats that hear only |
+| `BoatController` | Engine throttle levels and sail (wind), buoyancy, weather, tides |
 | `BoatLoadout` | Refit stage, module levels, salvage items, gadget mounts, cosmetics, crew stations, Hull / Transmitter / Fuel condition, visible upgrade meshes |
 | `ShipsLog` | Daily voyage log page (feeds the frame story) |
 | `TideSystem`, `SoundStealth` | Tides and channels; sound events and masking |
@@ -974,12 +1086,11 @@ Steam Deck: text ≥ 9 px at 1280×800; 30 and 40 fps presets.
 | `QuestSystem`, `DialogueRunner` | Quests and story flags shared with the simulation |
 | `EpisodeFramer`, `MetaTouches` | Episodes, recaps, title-screen variants, reel saves |
 | `MicInputService` | Optional; loudness and silence on the device only |
-| `SaveSystem` | Versioned JSON, autosave at dawn, Steam Cloud |
+| `SaveSystem` | Versioned JSON, autosave at dawn, Epic cloud saves (optional) |
 
 ### 19.3 From the jam prototype
-- **Kept and grown:** `BoatController` handling, `EnemyMover` patrols (→ `PatrolAI`), pickups (→ salvage and supply caches), the three level layouts (→ the cores of Fisher's Reach, Foundry Bay and Capital Harbour).
-- **Replaced:** `HouseManager` (→ the house view of `OpinionSim`; the 50% coin flip is removed), `GameManager` (→ `CampaignClock` + `ElectionSystem`), `CameraFollow` (→ Cinemachine), `MainMenu`.
-- **Deleted:** `HuggingFaceTextToSpeech.cs`, `ClampUIWithinSafeArea.cs`, TextMesh Pro example scenes, unlicensed assets.
+- **Kept as ideas only:** how the boat handles (thrust, drift, speed-dependent turning), patrols on a NavMesh, pickups at sea (now salvage and supply caches).
+- **Nothing else from the jam ships.** Its scenes, scripts and third-party art were removed from the project on 2026-12-22; the districts are new, and environment art is procedural (decision 2026-12-19).
 
 ### 19.4 PC specs (targets)
 | | Minimum (Low, 1080p 30 fps) | Recommended (High, 1440p 60 fps) |
@@ -999,70 +1110,76 @@ Steam Deck: text ≥ 9 px at 1280×800; 30 and 40 fps presets.
 | Boat refit stages | 4 |
 | Boat modules × levels | 9 × 5 (each level visible on the model) |
 | Gadgets | 6 |
-| Shipwrecks / salvage items | 12 |
+| Shipwrecks / salvage items | 12 wrecks (9 with a salvage item, 3 story wrecks) |
 | Boat cosmetics | 8 hull paints, 6 sail patterns, ~20 flags, 5 bow lanterns, 30 islander gifts |
 | Constituencies / seats | 21 |
 | Households | 640 (about 1,900 voters) |
-| Towns on foot | 14 + the Lighthouse + the prison |
-| Influencers | 40 |
+| Towns on foot | 14 + the Lighthouse + the harbour lock-up (one interior, dressed 4 ways) + Prison Island |
+| Influencers | 40 (21 lead influencers, one per constituency, and 19 others) |
 | Companions | 6 |
 | Chorus duels | 6 (including Marr) |
 | Gambits | 20 |
 | Main quests | 1 per act + set pieces |
 | Side quests | 24 (6 per district) |
-| Local issues | 12 |
+| Local issues | 21 (one per constituency) |
 | Endings | 13 headline (4 early, 2 secret) + Seized overlay; 6 ending layers (Silent Tower, Count Night choice, 7 boat fates, 4 archivists, slides, final tape); ~30 epilogue slides from ~110 variants |
 | Written words | about 140,000 |
 | Voice lines | about 12,000 |
 | Music | about 90 minutes + theme song |
 | Hale's addresses | about 30 |
-| Detail touches | 40+ (stubble, gifts, children's games, lantern graffiti…) |
+| Detail touches | 40+ (tired eyes after custody, gifts, children's games, lantern graffiti…) |
 
 ---
 
 ## 21. Production plan
-Assumes **you plus a core team of 3–4**, with contractors. A solo developer should double the timeline or use the cut list.
-The full phase-by-phase plan, with work, deliverables and exit gates for each phase, is in **[PRODUCTION_ROADMAP.md](PRODUCTION_ROADMAP.md)**.
+The game is built by AI agents working with one person (the user), who plays, listens, looks and decides. There is no team to hire and no funding step. The limit on speed is the user's time at each gate, so every phase ends with **the user playing a build**; a run driven by a script never closes a phase.
+The phase-by-phase plan, with work, deliverables and exit gates, is in **[PRODUCTION_ROADMAP.md](PRODUCTION_ROADMAP.md)**.
 
-| Phase | Duration | Done when |
+**Order of work: skeleton first.** Every system exists in grey-box across all 60 days before any act is made beautiful, so no act is built twice.
+
+| Phase | What | Done when |
 |---|---|---|
-| **F Foundation** | 3–5 weeks | The repo is clean and builds a Windows .exe; unlicensed assets removed; AI workflow and code skeleton ready |
-| **P0 Pre-production** | 3–4 months | `OpinionSim` + `ElectionSystem` + Composer + one War Room night are fun for 30 minutes in grey-box; the art style test is approved |
-| **P1 Vertical slice** | 6–7 months | Prologue + Act I at final quality: the frame story, cold open, late title card, the Tea Duel, Voice, Radio Silence, a mock "Act I election" poll, 15 detail touches. This is the pitch, festival and Next Fest demo |
-| **P2 Funding gate** | overlaps | Publisher, fund, grant or crowdfunding secured, or scope cut to the self-funded version |
-| **P3 Production** | 14–17 months | Acts II–IV, Election Day, Count Night, all duels, quests, voice, endings |
-| **P4 Alpha → Beta** | 5–6 months | Polish, localization, performance, QA, Steam Deck Verified |
-| **P5 Launch + support** | 3 months | Launch, fixes, first free update |
-| **Total** | **about 33–40 months** | |
+| **F, P0, P1** *(done)* | Foundation, the grey-box simulation, a first pass at Prologue + Act I | Closed on script-driven runs. Their open gates move into R0, R1 and R3 |
+| **R0 Truth pass** | This document made consistent; the other documents brought in line; known bugs fixed; scene builders stop wiping hand edits; jam content removed | No open contradiction in the design documents; tests pass |
+| **R1 Prove the loop** | Rebalance to §14.4; house inspection, the map lens and the morning list; real-time Heat, DF boats that hear, curfew sailing, Lie Low and Travel. Grey-box only | The user plays Days 1–7 by hand, can say why a seat moved, was tempted to lie, and wants to play Day 8. The bot meets the §14.4 targets that can be judged this early (no strategy at 0% or 100%, Awareness in range) |
+| **R2 The whole campaign as a skeleton** | Every system in grey-box with stand-in text: gambits, skills, loyalty, custody scene, hull and transmitter, weather, tides, mines, towers, all gadgets, relays, registration, election board, Poll Watchers, Election Day, Count Night, all endings as text cards, difficulty, journal, reel saves. Three more districts as blockouts. **One** town on foot and **one** modelled character, to measure their cost | The bot and the user each play Day 0 to an ending; the bot reaches at least 10 of the 13 endings; a save made on any day loads; "why did you win or lose that seat?" can be answered from the screens alone. **Scope review:** the cost of towns on foot and characters is known |
+| **R3 Vertical slice** | Prologue + Act I at final quality: the on-foot town or towns of Fisher's Reach (as confirmed at the R2 review), characters, final UI, comic panels, the 3D War Room table, voice, music, mix. This is the demo | The user signs off, with as many outside players as can be found (target 5). **A launch date is set here**, and marketing restarts |
+| **R4 Acts II–IV** | Three milestones, one per district: final art, quests, influencers, duels, refits, script, voice. Content only, because the systems exist | Each act playable from start to end at slice quality; §14.4 still holds |
+| **R5 Election Day, Count Night, endings, replay** | The final presentation of what R2 proved; the Archive Shelf, Chapter Select, New Campaign+ | **Alpha:** feature lock; the bot reaches every ending and a person reaches at least 4 |
+| **R6 Alpha → Beta → release candidate** | Polish, translation, accessibility, performance, QA | A release candidate passes the store's checks |
+| **R7 Launch and support** | Launch, fixes, the first free update | — |
 
-**Cut list** (from the top if behind):
+**No launch date is published before the R3 gate.**
+
+**Cut list.** The whole scope of this document is the goal (decision 2026-12-19). The list below is an emergency brake, used only if the R2 scope review shows a part costs far more than it is worth. From the top:
 1. Microphone Mode
 2. Tape-damage scenes, the ARG, the prequel audio drama
-3. (Removed: voices are AI-designed, no casting.)
+3. Towns on foot → smaller "dock scenes"
 4. The Saltmarsh district → merge its story into Foundry Bay (3 seats move to Foundry)
-5. Towns on foot → smaller "dock scenes"
-6. Companions 6 → 4 (Tobias and Varro become story-only)
-7. Gambits 20 → 12
-**Never cut:** the election system, the opinion simulation, the Broadcast Composer, Voice, Integrity and the Fact Desk, the War Room, custody and interrogation, the Tea Duel, the Last Frequency, the lanterns.
+5. Companions 6 → 4 (Tobias and Varro become story-only)
+6. Gambits 20 → 12
+
+**Never cut:** the election system, the opinion simulation, the Broadcast Composer, Voice, Integrity and the Fact Desk, the War Room, custody and interrogation, the Tea Duel, the Last Frequency, the lanterns, house inspection.
 
 ---
 
 ## 22. Business, release and marketing
-- **Storefronts:** Steam (main), GOG (DRM-free), itch.io.
-- **Price:** $29.99; Director's Edition $39.99; soundtrack $7.99 separately.
+- **Storefront:** **Epic Games Store** (decision 2026-12-19). Store kit: [store/EPIC_STORE_KIT.md](store/EPIC_STORE_KIT.md); dated plan: [P2_SCOPE_AND_SCHEDULE.md](P2_SCOPE_AND_SCHEDULE.md).
+- **Price:** $29.99 (−10% at launch); Director's Edition $39.99 (soundtrack, *Lantern Tapes* prequel audio drama, digital art book); soundtrack $7.99 separately.
+- **Demo:** the Prologue and all of Act I, ending on Day 14 with Marr opening the Fact Desk. About 3–4 hours.
 - **Post-launch (free):** *Short Campaign* mode (a 20-day remix with random constituencies and a heavier gambit deck), photo mode additions, accessibility updates.
-- **Marketing beats:**
+- **Marketing is paused until the R3 gate**, when the game looks like itself and a launch date is set. The beats are counted back from that date; if launch is less than 18 months after R3, the early beats are brought closer together, in the same order:
   | When | Beat |
   |---|---|
-  | −18 months | Teaser: black screen, static, a lighthouse beam, a whisper: *"Is anyone listening?"* |
+  | −18 months | Teaser: black screen, static, a lighthouse beam, a whisper: *"Is anyone listening?"* The Epic "Coming Soon" page goes live |
   | −15 months | ARG: a web page streaming in-world "Lantern Radio" broadcasts weekly |
-  | −12 months | Reveal trailer + Steam "Coming Soon" page |
+  | −12 months | Reveal trailer |
   | −9 months | Festival submissions (check each event's rules and dates) |
-  | −6 months | Next Fest demo (Prologue + Act I, ending on the Tea Duel) |
+  | −6 months | Free demo on the Epic store (Prologue + Act I) |
   | −3 months | Press and creator preview builds |
   | Launch | Launch trailer around the theme song and *"A voice outlives the speaker."* |
 - **Never reveal** in marketing: Marr = LANTERN-1, Hale's lost voice, the archivist's identity.
-- **Legal checklist** (see [Publishing Bible §6](GDD/00_Publishing_Bible.md)): remove unlicensed assets; human-made final art, voices and music; disclose any AI content where stores require it.
+- **Legal checklist** (see [Publishing Bible §6](GDD/00_Publishing_Bible.md)): remove unlicensed assets; AI voices and music are allowed (decision 2026-12-18); store art uses in-game shots only; disclose AI content wherever a store requires it (Epic does not, as of 2026-12-19).
 
 ---
 
@@ -1070,16 +1187,76 @@ The full phase-by-phase plan, with work, deliverables and exit gates for each ph
 | Risk | Mitigation |
 |---|---|
 | The election feels abstract ("numbers going up") | Lanterns, shutters, visible registration, voters ferried by Wren's own boat, Count Night as the emotional peak |
-| The simulation is unreadable | House inspection with plain-language reasons; the opinion lens; monthly playtests asking "why did you lose that seat?" |
+| The simulation is unreadable | House inspection with plain-language reasons; the morning list; the opinion lens; at every gate the user answers "why did you lose that seat?" from the screens alone |
+| One way of playing always wins | The balance targets (§14.4) are part of every phase gate |
+| Lying is pointless or free | The Fact Desk checks only a few claims (§6.4); the cost is Trust and the ending |
 | The Composer feels like a spreadsheet | A physical radio desk, voiced output, effects seen in the world, 3–5 decisions per broadcast |
 | Gambits feel unfair | Clues for every gambit; counterplay; Story mode highlights; the 15-day test |
 | Political themes polarise | Fictional nation; propaganda criticised on every side (Calder can become the next Hale) |
-| Scope | Vertical slice proves every layer; cut list ready; funding gate before full production |
+| Scope: towns on foot and animated characters cost more than planned | One of each is built and measured in R2 before the rest; the cut list is the brake |
+| Nobody but the user has played | Outside players are sought for the R3 gate; if none are found, that is written down as an open risk |
 | Microphone and meta features worry players | Off by default; local processing only; one toggle disables all meta touches |
 
 ---
 
-## 24. Analytics and playtesting
-- **Opt-in telemetry only** (a toggle at first launch).
-- **Events:** `broadcast_aired`, `exposure`, `integrity_change`, `captured`, `custody_end`, `gambit_triggered`, `interrogation_end`, `war_room_action`, `regime_move`, `poll`, `registration_change`, `watchers_assigned`, `election_result` (seats, vote share, turnout per constituency), `duel_end`, `choice`, `ending`, `quit_point`.
-- **Playtest questions every month:** *Could you explain why you won or lost that seat? Was the lie tempting? Did the gambit feel fair? Did Count Night move you?*
+## 24. Playtesting
+- **No telemetry at launch.** The game sends nothing. (A build for testers may write a local log file that the tester chooses to share.)
+- **Every phase gate is a play session by the user**, plus the balance bot's report against §14.4.
+- **Questions asked at every gate:** *Could you explain why you won or lost that seat? Was the lie tempting? Did the gambit feel fair? Did Count Night move you?*
+- Outside players are added from R3.
+
+---
+
+## 25. Changes in version 2.0
+Version 2.0 (2026-12-21) applies the [design audit](reports/DESIGN_AUDIT_AND_REPLAN.md). Each line is a decision; to overturn one, change the rule in its section and record it in `Docs/ai/DECISIONS.md`.
+
+**Rules that were redesigned**
+| # | Decision | Section |
+|---|---|---|
+| 1 | The Fact Desk checks a few claims a night with one roll each; claims go cold; a lie can be retracted, buried or investigated; exposure costs Trust | §6.3, §6.4 |
+| 2 | The Fact Desk opens on the night of Day 14, with Act I's claims already in its file | §6.4, §18.2 |
+| 3 | "Expose a claim" is the regime move *Press the Fact Desk* (extra checks), not a second system | §10.2 |
+| 4 | The capital decides the election: unheld seats slip back, and the regime works on the weakest held seats in Act IV | §4.2, §5.3, §10.2 |
+| 5 | Awareness rises with Heat and falls by a share of itself; Lie Low drops a whole stance | §3.2, §10.1 |
+| 6 | Heat falls in real time, faster once Wren leaves; DF boats hear and never see; Lockdown is defined | §6.5, §7.3 |
+| 7 | Curfew is played: real-time sailing from 21:00 to 24:00 | §3.2, §7.3 |
+| 8 | A broadcast is seconds of real time; frequency hopping and the Recording Buoy are rewritten to fit | §6.1, §6.5, §7.7 |
+| 9 | The Fearful tone has a job (shaking Iron Tide households, at the cost of turnout); Mood is changed by events; shutters cost Clarity and close the door | §5.3, §5.4, §6.1 |
+| 10 | One Poll Watcher halves fraud; polls show an honest count with a "count at risk" stamp | §4.4, §4.7, §4.8 |
+| 11 | Influencer arrests target the most valuable won influencer, with some randomness | §10.2 |
+| 12 | Balance targets are written down | §14.4 |
+
+**Conflicts that were settled**
+| # | Decision | Section |
+|---|---|---|
+| 13 | Every calendar date is counted from Election Day; Snap Election and the custom countdown are defined | §3.1 |
+| 14 | The clock: 50 real seconds per in-game hour; Election Day is slower; tide times are fixed | §3.2, §4.9, §7.2 |
+| 15 | The six small islands are 60 named households | §4.3 |
+| 16 | Local issues: one per constituency (21) | §5.2, §20 |
+| 17 | Influencers: 40, of which 21 are lead influencers | §8.2, §20 |
+| 18 | Starting tones are Hopeful, Angry and Solemn | §6.1, §11.1 |
+| 19 | Skill level = perks owned in that skill; 20 points for 25 perks; two perks renamed (*Tight Band*, *Quiet Hands*) | §11.1 |
+| 20 | AP: Wren 1, each companion 1 (2 at loyalty +2); specialists are needed for Smuggle, Rally and Investigate | §9.1 |
+| 21 | Custody: length by stance; served in a harbour lock-up; the crew really is on autopilot | §10.6 |
+| 22 | The Tea Duel is a fixed scene on Days 5–9; "prepared" answers, the Composure threshold and the confession cost are rules | §10.5, §10.7 |
+| 23 | The Double is in every campaign, so every player meets the Echo | §10.4, §10.5 |
+| 24 | Refit I is the night of Day 12 and brings the Jammer; the boat is renamed in the Prologue and lettered at Refit I | §7.1, §7.5, §7.7 |
+| 25 | Only level 5 of a module needs a salvage item; Parts income has named sources | §7.6 |
+| 26 | The demo is the Prologue and all of Act I (ends Day 14) | §22 |
+| 27 | Hale holds the office of First Minister now; the election decides who holds it next | §4.1 |
+| 28 | Endings: the Silent Tower in the Postponed endings, the Count Night choice in The People's Signal, and "Exiled" are defined; Varro's Log is four pages | §8.3, §13 |
+| 29 | Wren after custody: tired eyes and a borrowed coat (no gendered description) | §10.6, §17.4 |
+| 30 | Controls: one button per action on the gamepad; no "end day" key; Steam Deck line removed | §16 |
+
+**Rules that were in the code but not written down** (now in this document, marked †): Awareness from broadcasts and capture; counter-broadcast and intimidation sizes; nightly income and starting stock; smuggling amounts; relay range; the influencer network size; rumour Support; evidence scaled by Clarity.
+
+**Production and release**
+| # | Decision | Section |
+|---|---|---|
+| 31 | The plan is R0–R7, skeleton first; every phase ends with the user playing | §21 |
+| 32 | No launch date before the R3 gate; marketing paused until then | §21, §22 |
+| 33 | One town on foot and one character are built and costed in R2 before the rest | §21, §23 |
+| 34 | No telemetry at launch | §24 |
+| 35 | English at launch is certain; other languages are decided at Alpha | §2 |
+| 36 | Ink is the dialogue tool; story files hold no tuning numbers | §19.1 |
+| 37 | Nothing from the jam ships | §19.3 |

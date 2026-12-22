@@ -162,7 +162,7 @@ namespace SignalState.UI
 
         private void QuitToTitle()
         {
-            if (session.Runner != null) SaveSystem.Save(session.Runner.Campaign.State, "autosave");
+            if (session.Runner != null) session.Runner.SaveNow();
             session.Runner?.Release(this);
             SceneManager.LoadScene(titleScene, LoadSceneMode.Single);
         }

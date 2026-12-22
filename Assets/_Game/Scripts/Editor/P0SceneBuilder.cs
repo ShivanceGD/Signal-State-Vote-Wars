@@ -106,6 +106,7 @@ namespace SignalState.Editor
             Mat("Flag", new Color(1f, 0.72f, 0.3f), new Color(0.6f, 0.35f, 0.08f), 0.01f);
             Mat("SearchlightCone", new Color(1.4f, 1.4f, 1.3f), null, 0f, "SignalState/LightCone");
             Mat("RangeRing", Color.white, null, 0f, "SignalState/VertexColour");
+            FishersReachArt.Materials(); // art pass: vertex-coloured kit, windows, terrain, toon sea, sky
         }
 
         private static Mesh ConeMesh()
@@ -165,25 +166,26 @@ namespace SignalState.Editor
             MakeMaterials();
             var actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/InputSystem_Actions.inputactions");
 
-            // House
-            var house = new GameObject("House_Greybox");
-            var body = Prim(PrimitiveType.Cube, "Body", house.transform, new Vector3(0f, 1.5f, 0f), new Vector3(4f, 3f, 4f), M("House"));
-            Prim(PrimitiveType.Cube, "Roof", house.transform, new Vector3(0f, 3.4f, 0f), new Vector3(4.6f, 0.8f, 4.6f), M("Roof"), false);
-            var lantern = Prim(PrimitiveType.Sphere, "Lantern", house.transform, new Vector3(1.2f, 2.2f, 2.3f), Vector3.one * 0.45f, M("Lantern"), false);
-            var shutters = Prim(PrimitiveType.Cube, "Shutters", house.transform, new Vector3(0f, 1.7f, 2.05f), new Vector3(2.4f, 1.2f, 0.12f), M("Shutters"), false);
-            shutters.SetActive(false);
+            // House (art pass: modelled variants, glowing windows; FishersReachArt)
+            FishersReachArt.BuildPrefabs();
+            var house = FishersReachArt.HouseRoot(M("Lantern"), M("Shutters"));
             var view = house.AddComponent<HouseView>();
-            view.Configure(session, 0, body.GetComponent<Renderer>(), lantern.GetComponent<Renderer>(), shutters, new Color(0.85f, 0.45f, 0.3f));
+            view.Configure(session, 0, house.transform.Find("Body").GetComponent<Renderer>(), house.transform.Find("Lantern").GetComponent<Renderer>(),
+                           house.transform.Find("Shutters").gameObject, new Color(0.85f, 0.45f, 0.3f));
+            FishersReachArt.AddColourDetails(house);
             PrefabUtility.SaveAsPrefabAsset(house, HouseholdAuthoring.HousePrefabPath);
             Object.DestroyImmediate(house);
 
             // The Lantern (player boat)
             var boat = new GameObject("TheLantern");
-            Prim(PrimitiveType.Cube, "Hull", boat.transform, new Vector3(0f, 0.6f, 0f), new Vector3(3f, 1.2f, 8f), M("Hull"), false);
-            Prim(PrimitiveType.Cube, "Cabin", boat.transform, new Vector3(0f, 1.8f, -1.2f), new Vector3(2.2f, 1.4f, 2.8f), M("Cabin"), false);
-            Prim(PrimitiveType.Cylinder, "Mast", boat.transform, new Vector3(0f, 4.5f, 1.2f), new Vector3(0.18f, 3.5f, 0.18f), M("Hull"), false);
-            var sail = Prim(PrimitiveType.Cube, "Sail", boat.transform, new Vector3(0f, 4.8f, 0.2f), new Vector3(0.08f, 4.5f, 2.6f), M("Sail"), false);
-            Prim(PrimitiveType.Cylinder, "Antenna", boat.transform, new Vector3(0.6f, 3.6f, -1.8f), new Vector3(0.06f, 1.6f, 0.06f), M("Flag"), false);
+            HullObject(boat.transform, "Hull_Lantern", 3f, 7f, 1.6f, new Color(0.16f, 0.3f, 0.45f), ArtKit.WoodLight, ArtKit.Amber);
+            // Art pass (ArtKit): wheelhouse, mast, cargo and rails; glowing windows and bow lantern; a patched gaff sail.
+            InteriorArt.Place("Cabin", boat.transform, ArtKit.LanternTop(), FishersReachArt.M("Kit"), Vector3.zero);
+            InteriorArt.Place("CabinWindows", boat.transform, ArtKit.LanternGlow(), FishersReachArt.M("Window"), Vector3.zero, 0f, false);
+            InteriorArt.Place("BowLantern", boat.transform, ArtKit.BowLamp(), FishersReachArt.M("LampGlow"), Vector3.zero, 0f, false);
+            var sail = InteriorArt.Place("Sail", boat.transform, ArtKit.LanternSail(), FishersReachArt.M("Sheet"), Vector3.zero); // no outline: a two-sided sheet
+            FishersReachArt.AddWren(boat.transform);
+            FishersReachArt.AddBoatFoam(boat.transform, 1.5f, -3.5f, 3.9f);
             var col = boat.AddComponent<BoxCollider>();
             col.center = new Vector3(0f, 1.2f, 0f); col.size = new Vector3(3f, 1.6f, 8f);
             var rb = boat.AddComponent<Rigidbody>();
@@ -208,9 +210,9 @@ namespace SignalState.Editor
             foreach (bool df in new[] { false, true })
             {
                 var p = new GameObject(df ? "DFBoat" : "PatrolCutter");
-                Prim(PrimitiveType.Cube, "Hull", p.transform, new Vector3(0f, 0.7f, 0f), new Vector3(2.6f, 1.4f, 7f), M("Regime"), false);
-                Prim(PrimitiveType.Cube, "Bridge", p.transform, new Vector3(0f, 1.9f, -1f), new Vector3(1.8f, 1.2f, 2.4f), M("Regime"), false);
-                Prim(PrimitiveType.Cube, "Stripe", p.transform, new Vector3(0f, 1.1f, 0f), new Vector3(2.65f, 0.25f, 7.05f), M("RegimeRed"), false);
+                HullObject(p.transform, "Hull_Patrol", 2.6f, 6.2f, 1.7f, ArtKit.Steel, ArtKit.Steel * 0.8f, ArtKit.SignalRed);
+                InteriorArt.Place("Bridge", p.transform, ArtKit.PatrolTop(df), FishersReachArt.M("Kit"), Vector3.zero);
+                InteriorArt.Place("BridgeWindows", p.transform, ArtKit.PatrolGlow(), FishersReachArt.M("Window"), Vector3.zero, 0f, false);
                 if (df) Prim(PrimitiveType.Cylinder, "DFLoop", p.transform, new Vector3(0f, 3.2f, -1f), new Vector3(1.4f, 0.06f, 1.4f), M("RegimeRed"), false);
                 var lightRoot = new GameObject("Searchlight");
                 lightRoot.transform.SetParent(p.transform, false);
@@ -230,10 +232,21 @@ namespace SignalState.Editor
                 var ai = p.AddComponent<PatrolAI>();
                 Set(ai, "session", session); Set(ai, "searchlight", lightRoot.transform);
                 if (df) { var dfb = p.AddComponent<DFBoat>(); Set(dfb, "session", session); }
+                FishersReachArt.AddBoatFoam(p.transform, 1.3f, -3.1f, 3.4f);
                 PrefabUtility.SaveAsPrefabAsset(p, $"{Prefabs}/{p.name}.prefab");
                 Object.DestroyImmediate(p);
             }
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Purpose: a modelled hull (ArtKit) as the boat's "Hull" child; top of the deck at about the old block's height.</summary>
+        private static void HullObject(Transform boat, string meshName, float width, float length, float height, Color hull, Color deck, Color stripe)
+        {
+            var go = new GameObject("Hull");
+            go.transform.SetParent(boat, false);
+            go.transform.localPosition = new Vector3(0f, 0.25f, 0f);
+            go.AddComponent<MeshFilter>().sharedMesh = ArtKit.HullMesh(meshName, width, length, height, hull, deck, stripe);
+            go.AddComponent<MeshRenderer>().sharedMaterial = FishersReachArt.M("Hull");
         }
 
         private static GameObject Spawn(string prefabPath, Scene scene, string name, Vector3 pos, Quaternion rot, Transform parent = null)
@@ -312,14 +325,20 @@ namespace SignalState.Editor
         {
             var sun = new GameObject("Sun").AddComponent<Light>();
             sun.type = LightType.Directional; sun.shadows = LightShadows.Soft; sun.intensity = 1.1f;
+            sun.shadowBias = 0.08f; sun.shadowNormalBias = 0.9f; // no shadow acne on the smooth island terrain
+            if (!sun.TryGetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>(out var sunData)) sunData = sun.gameObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>();
+            sunData.usePipelineSettings = false; // use the biases above, not the pipeline defaults
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
             var cam = camGo.AddComponent<Camera>();
             camGo.AddComponent<AudioListener>();
             cam.farClipPlane = 1000f; cam.fieldOfView = 50f;
             camGo.transform.position = camPos;
             camGo.transform.LookAt(camLook);
+            FishersReachArt.SkyDome(cam);
+            FishersReachArt.PostFX(cam);
             var tod = new GameObject("TimeOfDay").AddComponent<TimeOfDayLighting>();
             tod.UseDefaultPalette();
+            tod.NightVolume = FishersReachArt.NightVolume();
             Set(tod, "sun", sun); Set(tod, "targetCamera", cam);
             if (session != null) Set(tod, "session", session);
             tod.PreviewHour = previewHour;
@@ -338,21 +357,20 @@ namespace SignalState.Editor
 
             var world = new GameObject("World").transform;
             world.SetParent(district.transform, false);
-            Prim(PrimitiveType.Plane, "Sea", world, Vector3.zero, new Vector3(60f, 1f, 60f), M("Water"), false);
+            Prim(PrimitiveType.Plane, "Sea", world, Vector3.zero, new Vector3(420f, 1f, 420f), M("Water"), false); // runs past the far plane, so the sea meets the horizon band with no visible edge
             var state = IslandGenerator.Create(SimConfig.CreateDefault(), HouseholdAuthoring.DefaultSeed);
             var anchorsRoot = new GameObject("ConstituencyAnchors").transform;
             anchorsRoot.SetParent(district.transform, false);
             for (int i = 0; i < 4; i++)
             {
                 var con = state.constituencies[state.districts[0].firstConstituency + i];
-                Island("Island_" + con.name.Replace(" ", ""), world, Anchors[i], 52f, M("Grass"));
                 var a = new GameObject(con.name).transform;
                 a.SetParent(anchorsRoot, false);
                 a.position = Anchors[i];
                 a.gameObject.AddComponent<WorldLabel>().Configure(session, WorldLabel.Kind.Seat, con.name, con.id, 16f);
             }
-            Island("Islet_OldBoathouse", world, new Vector3(0f, 1f, -190f), 14f, M("Grass"));
-            Prim(PrimitiveType.Cube, "Boathouse", world, new Vector3(0f, 2.5f, -184f), new Vector3(10f, 4f, 8f), M("Cabin"));
+            var boathouse = InteriorArt.Place("Boathouse", world, ArtKit.Boathouse(), FishersReachArt.M("Kit"), new Vector3(0f, 2.5f, -184f)); // modelled (ArtKit), same footprint as the old block
+            boathouse.AddComponent<BoxCollider>().size = new Vector3(10f, 4f, 8f);
             var safehouse = new GameObject("Safehouse").transform;
             safehouse.SetParent(district.transform, false);
             safehouse.position = new Vector3(0f, 0f, -165f);
@@ -379,10 +397,22 @@ namespace SignalState.Editor
                 view.transform.position = Anchors[i] + toChannel * 46f;
                 view.transform.rotation = Quaternion.LookRotation(toChannel);
                 view.name += "_Influencer_" + inf.name.Replace(" ", "");
-                Prim(PrimitiveType.Cylinder, "InfluencerFlag", view.transform, new Vector3(-1.6f, 4f, 1.6f), new Vector3(0.15f, 4f, 0.15f), M("Flag"), false);
-                Prim(PrimitiveType.Cube, "FlagCloth", view.transform, new Vector3(-1.6f, 7.3f, 2.4f), new Vector3(0.05f, 1f, 1.5f), M("Flag"), false);
+                Prim(PrimitiveType.Cylinder, "InfluencerFlag", view.transform, new Vector3(-2.8f, 4f, 2.4f), new Vector3(0.15f, 4f, 0.15f), M("Flag"), false);
+                Prim(PrimitiveType.Cube, "FlagCloth", view.transform, new Vector3(-2.8f, 7.3f, 3.2f), new Vector3(0.05f, 1f, 1.5f), M("Flag"), false);
                 view.gameObject.AddComponent<WorldLabel>().Configure(session, WorldLabel.Kind.Influencer, inf.name + " (talk: E)", -1, 10f);
             }
+            // Art pass: terrain under the houses, house variants, set dressing (FishersReachArt).
+            var conNames = new List<string>();
+            for (int i = 0; i < 4; i++) conNames.Add(state.constituencies[state.districts[0].firstConstituency + i].name.Replace(" ", ""));
+            foreach (var h in houses) FishersReachArt.ApplyVariant(h, (h.HouseholdId * 7 + 3) % ArtKit.HouseVariants);
+            for (int i = 0; i < 4; i++)
+            {
+                var flat = new List<Vector3>();
+                foreach (var h in houses) if (Vector2.Distance(new Vector2(h.transform.position.x, h.transform.position.z), new Vector2(Anchors[i].x, Anchors[i].z)) < 70f) flat.Add(h.transform.position);
+                if (i == 0) flat.Add(FishersReachArt.LighthousePoint);
+                FishersReachArt.BuildIsland(world, "Island_" + conNames[i], Anchors[i], 54f, flat, 11 + i, 1948 + i);   // shaped terrain, lanes, dressing, landmarks
+            }
+            FishersReachArt.Island("Islet_OldBoathouse", world, new Vector3(0f, 1f, -190f), 15f, new List<Vector3> { new Vector3(0f, 1f, -184f) }, 7);
             Physics.SyncTransforms();
             HouseholdAuthoring.Validate(info);
 
@@ -397,7 +427,7 @@ namespace SignalState.Editor
             AssetDatabase.CreateAsset(surface.navMeshData, navPath);
 
             var wind = new GameObject("Wind").AddComponent<WindSystem>();
-            var pennant = Prim(PrimitiveType.Cube, "WindPennant", wind.transform, new Vector3(0f, 6f, -178f), new Vector3(0.2f, 0.6f, 3f), M("Flag"), false);
+            var pennant = Prim(PrimitiveType.Cube, "WindPennant", wind.transform, new Vector3(0f, 8.25f, -180.5f), new Vector3(0.08f, 0.5f, 2.4f), M("Flag"), false); // on the pole on the boathouse ridge
             Set(wind, "pennant", pennant.transform);
 
             var boat = Spawn(Prefabs + "/TheLantern.prefab", s, "TheLantern", safehouse.position, Quaternion.identity);

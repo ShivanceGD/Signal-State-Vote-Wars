@@ -9,7 +9,7 @@ The shared instructions for **every AI coding agent** working in this repository
 4. Before you stop: update `STATUS.md` (and the other files in §8 if they changed).
 
 ## 2. The project in one paragraph
-**SIGNAL STATE** is a premium **PC** election RPG / adventure / strategy game. In 1948, a pirate radio broadcaster, **Wren** (they/them), sails the boat *the Lantern* around a fictional island nation. They have 60 days to win an election (11 of 21 seats) using only their voice: no combat, ever. The repository is a **game-jam prototype** ("Vote Wars": boat, houses, patrols, 3 levels) that is being **rebuilt** into that game.
+**SIGNAL STATE** is a premium **PC** election RPG / adventure / strategy game. In 1948, a pirate radio broadcaster, **Wren** (they/them), sails the boat *the Lantern* around a fictional island nation. They have 60 days to win an election (11 of 21 seats) using only their voice: no combat, ever. The repository began as a game-jam prototype ("Vote Wars"); the jam content was removed on 2026-12-22 and the game is built new under `Assets/_Game`. The design is fixed by GDD v2.0; the phases are R0–R7 (GDD §21).
 
 ## 3. Tech
 | | |
@@ -19,7 +19,7 @@ The shared instructions for **every AI coding agent** working in this repository
 | Navigation | AI Navigation 2.0.9 (NavMesh patrols) |
 | AI bridge | **MCP for Unity** 10.3.1-beta.13, **embedded** at `Packages/com.coplaydev.unity-mcp`; HTTP server `http://127.0.0.1:8080/mcp` (see `.mcp.json`) |
 | Tests | Unity Test Framework 1.6 |
-| Planned | Cinemachine 3, Ink or Yarn Spinner, Unity Localization, Steamworks.NET (GDD §19.1) |
+| Planned | Unity Localization, Epic Online Services SDK (optional; GDD §19.1). Store: **Epic Games Store** |
 
 ## 4. Doc map: read only what the task needs
 | Task | Read |
@@ -30,7 +30,7 @@ The shared instructions for **every AI coding agent** working in this repository
 | Sound, music, voice-over, mix | `Docs/AUDIO_DIRECTION.md` |
 | P0 results: balance, tech risks, playtests | `Docs/reports/`, `Docs/playtest/P0_PLAYTEST_KIT.md` |
 | Visuals, shaders, colour, lighting | `Docs/SIGNAL_STATE_ART_BIBLE.md` (style: **Clear-Line Noir with Returning Colour**); tech art §13 |
-| Store, legal | `Docs/GDD/00_Publishing_Bible.md` §6 (legal / asset audit), §8.4–9 (Steam) |
+| Store, legal, schedule | `Docs/store/EPIC_STORE_KIT.md` (store page), `Docs/P2_SCOPE_AND_SCHEDULE.md` (scope, dates, marketing), `Docs/GDD/00_Publishing_Bible.md` §6 (legal / asset audit) |
 | Can this asset ship? Adding any new asset | `Docs/ASSET_LICENSES.md` (add a row before importing) |
 | Which phase we're in, what a phase must deliver, release and deploy steps | `Docs/PRODUCTION_ROADMAP.md` |
 | Why something was decided | `Docs/ai/DECISIONS.md` |
@@ -43,10 +43,7 @@ The shared instructions for **every AI coding agent** working in this repository
 |---|---|
 | `Assets/_Game/Scripts/<Area>/` | **New code**, one assembly per area (`SignalState.Core`, `.Simulation`, `.Broadcast`, `.Boat`, `.Regime`, `.Narrative`, `.UI`, `.Editor`) |
 | `Assets/Tests/EditMode/` | Unit tests (`SignalState.Tests.EditMode`) |
-| `Assets/Scripts/` | Jam gameplay scripts (see ARCHITECTURE) |
-| `Assets/GameManager.cs` | Jam game loop (in the Assets root) |
-| `Assets/Scenes/` | `MainMenu`, `Level 1`, `Level 2`, `Level 3` (build order) |
-| `Assets/Assets/`, `Assets/BrokenVector/`, `Assets/LowPolyMedievalPropsLite/` | Third-party art (licences unchecked: Publishing Bible §6) |
+| `Assets/_Game/Scenes/` | `Boot`, `Core`, `UI`, `District_FishersReach`, interiors (build order starts at `Boot`) |
 | `Packages/com.coplaydev.unity-mcp/` | Embedded MCP for Unity package (third-party, MIT): **do not edit** |
 | `Docs/` | Design docs; `Docs/ai/` = AI context; `Docs/ArtRefs/` = concept images (never ship) |
 | `Library/`, `Temp/`, `Logs/`, `UserSettings/` | Unity-generated: **never read or edit** |
@@ -109,7 +106,7 @@ Use standard C# XML doc comments, so every IDE and every AI can read them:
 - **No violence**: no weapons, combat, blood or killing. Threats are surveillance, arrest, interrogation and time.
 - **Fictional setting** only: no real countries, parties, politicians, flags or elections.
 - **Wren is they/them** in all text.
-- Shipped assets must be licensed for commercial use; AI-generated content must be disclosed on Steam. `Docs/ArtRefs/` images are reference only.
+- Shipped assets must be licensed for commercial use; AI content is allowed (music, voices); store art uses in-game shots only. `Docs/ArtRefs/` images are reference only.
 
 ## 10. Git
 - Don't commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, builds or secrets (`.gitignore` covers the Unity folders).

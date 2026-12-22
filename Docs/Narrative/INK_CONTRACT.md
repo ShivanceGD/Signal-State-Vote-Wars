@@ -2,6 +2,8 @@
 
 The agreement between the Ink story (`Assets/_Game/Narrative/Ink/`) and the C# side (`SignalState.Narrative`). Writers and programmers both follow it. Change it here first.
 
+> **Checked against GDD v2.0 on 2026-12-21.** This file describes what the code and the Ink files do **today**. Where that differs from GDD v2.0, the difference is listed in the last section, "Differs from GDD v2.0 (to change in R0)". Until R0 changes the code, the tables below stay as they are.
+
 ## Files
 - `Assets/_Game/Narrative/Ink/SignalState.ink`: the **master file**. It only declares globals and `INCLUDE`s the others; the Ink package compiles it to `SignalState.json` on import.
 - One file per part: `Prologue.ink`, `ActI_*.ink` (one per script scene or small group), `Systems.ink` (reusable knots: influencer talk, custody, recovery).
@@ -56,7 +58,7 @@ The agreement between the Ink story (`Assets/_Game/Narrative/Ink/`) and the C# s
 | `correct_quote()` | bool | Corrects the latest mutated quote (+2 Integrity); false if none |
 | `custody_note()` | | Smuggled note: +1 War Room action tonight |
 | `custody_escape()` | | Ends custody early; Awareness +15; wanted for 3 days |
-| `custody_wait()` | | Waits it out: Prisoner of Conscience (+Trust in Fisher's Reach) |
+| `custody_wait()` | | Waits it out: Prisoner of Conscience (+Trust in every district that knows Lantern Radio) |
 | `custody_days()` | int | Custody days left |
 | `recover()` | | Clears Shaken (recovery scene) |
 
@@ -78,7 +80,7 @@ The agreement between the Ink story (`Assets/_Game/Narrative/Ink/`) and the C# s
 | `gambit_clues` | Night of Day 4 |
 | `tea_duel` | Day 5–9: the first capture, or dawn of Day 9 if none happened (friendly questioning at Gull Haven harbour) |
 | `lena_recruit` | Day 6–11, first morning after the Tea Duel |
-| `fog_chase` | Morning of Day 10 |
+| `fog_chase` | Day 10–13: the first morning with no other morning knot waiting (Day 10 if Lena was already met, otherwise Day 11) |
 | `refit_one` | Night of Day 12 |
 | `sunday_paper_1` / `sunday_paper_2` | Before the Day 7 / Day 14 newspaper (a few reaction lines) |
 | `stinger_fact_desk` | After the Day 7 newspaper |
@@ -88,3 +90,25 @@ The agreement between the Ink story (`Assets/_Game/Narrative/Ink/`) and the C# s
 | `shaken_recovery` | Night after an interrogation, if Shaken |
 
 Every knot ends with `-> DONE` (never `-> END`) so the game can call the next one.
+
+## Differs from GDD v2.0 (to change in R0)
+The sections above are the built behaviour. Each line below is a place where it does not match GDD v2.0. Fix the code or the Ink file, then update the section above and delete the line.
+
+| # | Built today | GDD v2.0 says | Where |
+|---|---|---|---|
+| 1 | `stinger_fact_desk` plays after the **Day 7** newspaper | The Fact Desk opens on the **night of Day 14**; the stinger closes Act I (GDD §6.4, §18.2) | `ActOneBeats`, `ActI_SundayPapers.ink` |
+| 2 | Because of 1, Hale's line in `act1_ending` says the new office "now checks" what is said | The address after Day 14 reports that the office opened last night (`Hale_Address_Template.md` Example A) | `ActI_Ending.ink` |
+| 3 | `tea_duel` starts on the **first capture** on Days 5–9, or at dawn of Day 9 | A fixed scene: the first time Wren **docks at a guarded port** on Days 5–9, or dawn of Day 9. A seizure at sea before it is ordinary custody and does not replace it (GDD §10.5 #1, §10.6) | `ActOneBeats` |
+| 4 | `lena_recruit` can run as late as Day 11; `fog_chase` can run on Day 10 | Lena joins about Day 10 (Day 10 at the latest); the fog chase is on Day 11 (GDD §12, §18.2) | `ActOneBeats` |
+| 5 | The Tea Duel is `won` only if the conversation was turned and `composure > 0` | Wren wins if Composure is at or above the threshold when the duel ends; turning the conversation is a reward, not the win rule (GDD §10.7) | `ActI_TeaDuel.ink` |
+| 6 | There is no `#answer:prepared`; the prepared answer is tagged `#answer:evasive` | Five answer types: truthful, evasive, defiant, prepared, lie (GDD §10.7) | Choice tags above, `ActI_TeaDuel.ink` |
+| 7 | Tuning numbers are written in the Ink files: the `CONST`s `DUEL_PRESSURE_MAX`, `TURN_COMPOSURE`, `CONVICTION_COST` and `CAMPAIGN_DAYS`; the Pressure and Composure change of every duel answer; the starting `composure`; `#cost:<n>` values; the "One day gone" line | Story files hold no tuning numbers; they read them from the config assets (GDD §19.1). `CAMPAIGN_DAYS` also breaks the custom countdown and Snap Election (GDD §3.1): "days to the vote" must come from the game | `SignalState.ink`, `ActI_TeaDuel.ink`, `Systems.ink` |
+| 8 | The tea timer runs only while the player is choosing an answer, and there is no *Relaxed timers* setting | The timer stops while the player is choosing when *Relaxed timers* is on (GDD §10.7, §15) | Duel presenter |
+| 9 | The Whisper says "There's a man at the Fact Desk who'll read everything you say on air from now on" | The Fact Desk is not open yet in the Tea Duel (Days 5–9). The line is a hint of something coming (script 1.6b) | `ActI_TeaDuel.ink` |
+| 10 | Ibbot says "Render unto Caesar, Captain" | Fictional setting only. Script 1.3 now reads "Give the Admiral what is the Admiral's, Captain" | `ActI_Influencers.ink` |
+| 11 | The barber (Finch) talks about shaving Wren's face after a cell | Wren gets no gendered description; after custody it is tired eyes and a borrowed coat (GDD §10.6, §17.4) | `ActI_Influencers.ink` |
+| 12 | The Prologue has no beat for the arrest order, and Wren only paints over MARIGOLD | Wren is handed the order for Tobias's arrest (the starting Fact, which the game already gives through its starting stock) and daubs the new name by hand (GDD §6.1, §7.1; script P.4, P.8) | `Prologue.ink` |
+| 13 | `refit_one` does not letter the name, and its comment says the GDD lists the Jammer in Act II | The name is lettered properly at Refit I, and the Jammer comes with Refit I in Act I, as built (GDD §7.5, §7.7). Only the comment and the missing line are wrong | `ActI_Refit.ink` |
+| 14 | `discover_issue(constituency)` returns "the next" local issue and can fall back to another issue of the district | One local issue per constituency, 21 in all (GDD §5.2) | `StoryDirector`, table above |
+| 15 | The custody scene (`custody_day`, `#scene:cell`) is one generic cell | Custody is served in the district's harbour lock-up, one interior dressed per district; only long-term prisoners are on Prison Island (GDD §10.6) | `Systems.ink`, the `cell` interior |
+| 16 | Hale's Act I address plays at night inside `act1_ending` and opens "Good evening" | Addresses air at dawn, after the regime turn, only after a night when something changed (GDD §17.5) | `ActI_Ending.ink`, `ActOneBeats` |

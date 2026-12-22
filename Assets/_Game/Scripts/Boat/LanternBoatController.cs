@@ -109,7 +109,18 @@ namespace SignalState.Boat
             if (Runner != null) Runner.Dawned -= OnDawn;
         }
 
-        private void Bind(CampaignRunner runner) => runner.Dawned += OnDawn;
+        private void Bind(CampaignRunner runner)
+        {
+            runner.Dawned += OnDawn;
+            // Continue from a save made part-way through a day: put the boat back where it was (CampaignRunner.SaveNow).
+            var s = runner.Campaign.State;
+            if (!s.hasBoatPose) return;
+            var pos = new Vector3(s.boatX, transform.position.y, s.boatZ);
+            var rot = Quaternion.Euler(0f, s.boatHeading, 0f);
+            transform.SetPositionAndRotation(pos, rot);
+            _rb.position = pos; _rb.rotation = rot;
+            s.hasBoatPose = false;   // used once; a later scene reload must not move the boat again
+        }
 
         private void OnDawn(Simulation.NightReport _)
         {

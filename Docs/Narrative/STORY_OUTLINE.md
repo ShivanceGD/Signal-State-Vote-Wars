@@ -1,6 +1,6 @@
 # SIGNAL STATE: Story outline
 
-> **Status:** P0 first full outline. Canon comes from the Bible (Parts 2–6) and GDD §3.1, §10, §12, §13, §17.1. Anything marked **(proposal)** is new and needs sign-off before it becomes canon.
+> **Status:** P0 first full outline. Aligned with GDD v2.0 (2026-12-21). Canon comes from the Bible (Parts 2–6) and GDD §3.1, §10, §12, §13, §17.1. Anything marked **(proposal)** is new and needs sign-off before it becomes canon.
 > **Numbers:** none are copied here. Thresholds and costs live in the GDD; this file cites the section.
 > **Wren** is they/them and "Captain" everywhere.
 
@@ -38,11 +38,11 @@ Script: `Script_Prologue_ActI.md` §P.
 1. **Archive cold open (2008):** hands thread a reel. A hiss. "Reel one."
 2. **1945:** the war ends; bells across the water.
 3. **1948:** every radio plays only Hale's voice (actually **the Anthem**). Hale announces the election, sixty days away.
-4. **That night:** **Tobias** is arrested on the Gull Haven dock for an unlicensed radio; the set is broken on the boards. Wren arrives too late. No one is hurt; the menace is the uniforms, the papers, the silence afterwards.
+4. **That night:** **Tobias** is arrested on the Gull Haven dock for an unlicensed radio; the set is broken on the boards. Wren arrives too late. No one is hurt; the menace is the uniforms, the papers, the silence afterwards. The officer leaves Wren the carbon copy of the order for the arrest: Wren's first **Fact** card (GDD §6.1), and the temporary local issue *Tobias's arrest* (GDD §5.2).
 5. **The Lighthouse:** Amos shows the old fishing boat *Marigold* with a transmitter bolted to the deck. Theme line, use 1 of 3.
 6. **Cold open sail:** the player sails out of the lighthouse cave; opening credits on the water.
 7. **First broadcast** (Composer tutorial). Across the water, one kitchen window lights up. **Title card: SIGNAL STATE.**
-8. Wren paints over *Marigold*; she becomes **the Lantern**.
+8. Wren paints over *Marigold* and daubs the new name by hand; she becomes **the Lantern**. The old name still shows through. (The name is lettered properly at Refit I, GDD §7.5.)
 
 **Flags:** `a0_first_tone` (the tone of the first broadcast, echoed by Marr on Day 59), `a0_first_words` (the free line Wren chooses).
 
@@ -50,21 +50,22 @@ Script: `Script_Prologue_ActI.md` §P.
 
 ## 3. Act I: The First Lantern (Days 1–14, Fisher's Reach) · VOICE
 **Goal of the act:** learn to sail, listen, compose and hide; light the first lanterns; learn that the regime plays dirty and that every day costs something.
+**Demo:** the Prologue and all of Act I, ending on Day 14 with Marr opening the Fact Desk (GDD §22).
 
 | Beat | Days | What happens | Choice → flag |
 |---|---|---|---|
 | Learning the Reach | 1–3 | Sailing, docking, on-foot talk in Lighthouse Point and Gull Haven. Rosa Vell's café (secretly **LANTERN-3**: hidden in plain sight, a burned call-sign card behind the till). Father Ibbot (his son is in prison). | — |
 | **Recruit Pell** | 2–6 | The teenage fuel smuggler who knows every reef. | Honest offer, or blackmail over his smuggling → `a1_pell_recruit` (honest / blackmail). Blackmail starts his loyalty low and plants his breaking point ("being used as a tool") |
 | **Gambit clues** | 3–6 | Two clues for The Friendly Questioning (Bible §10.2 rule 2): Rosa mentions a new officer at the harbour office "who brings his own teapot"; a posted notice of "routine papers checks" | Noticing them unlocks prepared answers in the Tea Duel |
-| **The Friendly Questioning** *(scripted gambit)* | 5–9 | At the first guarded port, a papers check becomes tea with **the Whisper**: the **Tea Duel** (GDD §10.7). Released at dawn. | `a1_tea_outcome` (won / lost / leaked); `a1_tea_leak` (what slipped: nothing, a safehouse, a name, a relay). Winning turns the papers officer into a later informant (GDD §10.5 #1) |
-| **Recruit Lena** | 6–11 | The former editor won't join until a broadcast is **proven true**. Wren finds the evidence (proposal: the unpaid wartime fishing compensation, with Lena's own archive of banned papers as the proof). | `a1_lena_recruit` (proved / pleaded / not yet). She joins only on "proved" |
+| **The Friendly Questioning** *(scripted gambit, a fixed scene)* | 5–9 | The first time Wren docks at a guarded port, or at dawn on Day 9 if that has not happened, a papers check becomes tea with **the Whisper**: the **Tea Duel** (GDD §10.7). Released the next morning. A seizure at sea before this scene is ordinary custody in the harbour lock-up and does not replace it (GDD §10.6). | `a1_tea_outcome` (won / lost / leaked); `a1_tea_leak` (what slipped: nothing, a safehouse, a name, a relay). Winning turns the papers officer into a later informant (GDD §10.5 #1) |
+| **Recruit Lena** | about 10 | The first morning after the Tea Duel (Day 10 at the latest). The former editor won't join until Wren shows her a **Fact** she can check. Wren has had one since the Prologue: the order for Tobias's arrest. A second, fuller proof can be found (proposal: the unpaid wartime fishing compensation, with Lena's own archive of banned papers as the proof). | `a1_lena_recruit` (proved / pleaded / not yet). She joins only on "proved" |
 | Kettle Isle | 8–12 | Captain Doran and the veterans: Hale's old comrades, no polling station. Seeds the Election Day ferry run | `a1_doran_respect` |
-| **Varro in the fog** | 10–13 | First contact with **Commander Ines Varro**: a fog chase that ends with her letting Wren go. The player thinks it was luck. (She did it on purpose: her secret, revealed in Act IV) | Wren's reply when she hails them → `a1_varro_hail` (silent / honest / defiant): seeds her Act IV persuasion |
-| **Refit I** | 12–13 | Tall mast and radio studio at the Lighthouse | — |
+| **Varro in the fog** | 11 | First contact with **Commander Ines Varro**: a fog chase that ends with her letting Wren go. The player thinks it was luck. (She did it on purpose: her secret, revealed in Act IV) | Wren's reply when she hails them → `a1_varro_hail` (silent / honest / defiant): seeds her Act IV persuasion |
+| **Refit I** | night of 12 | Tall mast and radio studio at the Lighthouse; the name is lettered properly; Amos fits the **Jammer** (GDD §7.5, §7.7) | — |
 | **Sunday papers** | 7, 14 | Polls and headlines; first poll shows the Reach moving | — |
-| **Act ending** | 14 | Lanterns begin to glow across the Reach. Hale's address dismisses "rumours of pirate signals". Stinger: **Marr opens the Fact Desk** and pins Wren's first transcript to the wall | — |
+| **Act ending** | 14 | Lanterns begin to glow across the Reach. Hale's address dismisses "rumours of pirate signals". Stinger: **Marr opens the Fact Desk** and pins Wren's first transcript to the wall. Every claim Wren aired in Act I is already in its file, and checks begin that night (GDD §6.4) | — |
 
-**Calder in Act I (proposal):** one smuggled letter (Day 10-ish) introducing herself and unlocking her as a **Voice** card. She is charming and right; nothing yet hints she can go wrong.
+**Calder in Act I (proposal):** one smuggled letter (Day 10-ish) introducing herself. She is charming and right; nothing yet hints she can go wrong. Her **Voice** card (her recorded statements) arrives in Act II (GDD §6.1).
 
 **Deck gambits:** none besides the scripted one (pacing rule, GDD §10.4).
 
@@ -79,14 +80,14 @@ Script: `Script_Prologue_ActI.md` §P.
 | **The strike** · *Calder key moment 1* | Calder asks Wren to stop supporting the dock strike (it frightens moderate voters). Back it (big support, big crackdown) or ask Mags to call it off | `a2_strike` (backed / called_off); `calder_pushback_1` (true if Wren refuses Calder) |
 | **Quill's double game** | Buy his patrol schedules, or expose him. Exposing him (or stealing it) gets **Quill's ledger**: Fraud Evidence | `a2_quill` (bought / exposed / ignored); `ev_quill_ledger` |
 | **Pell: Family Business** | Pell's father works for Quill. Pell's loyalty quest runs into the Quill choice | `a2_pell_father` (spared / exposed / turned) |
-| **The Echo** *(if The Double is drawn)* | A fake Lantern Radio airs hateful messages in Wren's style. **Mirror Broadcast** duel: say what only the real Lantern knows (callbacks to `a0_first_words`, the tea, the listener's window), then trace his transmitter in fog | `a2_mirror` (exposed / not) |
+| **The Echo** *(The Double: in every campaign, trigger in GDD §10.5 #6)* | A fake Lantern Radio airs hateful messages in Wren's style. **Mirror Broadcast** duel: say what only the real Lantern knows (callbacks to `a0_first_words`, the tea, the listener's window), then trace his transmitter in fog | `a2_mirror` (exposed / not) |
 | **LANTERN-2's cellmate** | Only if Wren is in custody this act: the cellmate who remembers LANTERN-2 | `lore_l2` |
-| **Tobias is alive** | A smuggled letter: Tobias is in the Capital prison. His own handwriting, a joke only Wren would understand | — |
+| **Tobias is alive** | A smuggled letter: Tobias is on Prison Island in the capital, where long-term prisoners are kept. His own handwriting, a joke only Wren would understand | — |
 | **The Amnesty Offer** *(if drawn)* | Marr: silence for Tobias's freedom (GDD §10.5 #14). Accept / refuse / fake silence via relays. Accepting the final terms ends the campaign: **The Quiet Life** | `amnesty` (refused / faked / accepted) |
 | **Refit II** | At Mags's shipyard, secretly at night | — |
 | **Act ending (Day 30)** | Foundry Bay chooses. Stinger: the regime closes the supply lines to the Saltmarsh | — |
 
-**Echo fallback (proposal):** if The Double isn't drawn, the Echo still appears once (an end-of-week stinger, mimicking Wren's voice back to Marr in a single line) so the Chorus stays visible. Gameplay unaffected.
+**Echo fallback:** not needed. The Double is in every campaign (GDD §10.4), so every player meets the Echo.
 
 ---
 
@@ -101,9 +102,9 @@ Script: `Script_Prologue_ActI.md` §P.
 | **The Censor** | **Storm Mast** duel: broadcast in fragments across frequencies during a storm while he jams | `a3_storm_mast` |
 | **The Static** | **Quiet Marsh** duel: sound-only stealth through a minefield at night | `a3_quiet_marsh` |
 | **Refit III · Amos: The Last Transmitter** | Amos's wartime transmitter raised from a wreck. **Reveal (proposal):** the reel inside it is Hale's 1943 speech in Amos's handwriting. Amos confesses he wrote Hale's voice | `a3_amos_forgiven` (forgive / reproach) |
-| **Prison break** | Free Tobias from the prison pier: on foot (stealth, disguise, a persuaded guard), then by boat. No fighting: if spotted, Wren is caught, not hurt | `tobias_free` |
+| **Prison break** | Free Tobias from the Prison Island pier: on foot (stealth, disguise, a persuaded guard), then by boat. No fighting: if spotted, Wren is caught, not hurt | `tobias_free` |
 | **Truth or Lie** · *Calder key moment 2* | *"Broadcast this. It says Hale took bribes from the lenders. It isn't true, but it will win."* | `a3_scandal` (refused / aired / aired_as_rumour); `calder_pushback_2` |
-| **Registration drives** | The register closes on Day 50; the Register Purge gambit (if drawn) can strike here | `ev_purge_docs` if purge documents are found |
+| **Registration drives** | The Register Purge gambit (if drawn) can strike from Day 30, so registration drives start to matter here. The register itself closes in Act IV | `ev_purge_docs` if purge documents are found |
 | **Act ending (Day 45)** | Tobias's first broadcast in his own voice (*Second Voice* starts). Stinger: Hale signs the state of emergency | — |
 
 ---
@@ -114,6 +115,7 @@ Script: `Script_Prologue_ActI.md` §P.
 | Beat | What happens | Choice → flag |
 |---|---|---|
 | **State of emergency** | Curfews, checkpoints, mines in the harbour | — |
+| **The register closes** | Ten days before Election Day (GDD §3.1). After it, no new voters can be registered; the last registration drives must be done before it | — |
 | **Varro's choice** | Persuade her (she defects and records a testimony: Fraud Evidence), blackmail her (cold ally), or ignore her (neutral or hunter). She reveals she let Wren go in Act I | `varro` (defected / cold_ally / neutral / hunter); `ev_varro_testimony` |
 | **LANTERN-6** | At the capital radio tower, the last broadcast cut off mid-sentence. Wren can finish it | `a4_l6_finished` |
 | **The Live Debate** vs **the Anthem** | Hijack the State Radio Tower during Hale's address; debate the Anthem live. Wren hears **the Anthem cough**: the voice isn't Hale's | `a4_debate` (won / lost); `knows_anthem_secret` |
@@ -128,8 +130,8 @@ Script: `Script_Prologue_ActI.md` §P.
 - **Election Day** (polls open and close per GDD §3.1): ferry the island voters (Kettle Isle first: Doran's payoff), answer Poll Watchers' calls, catch a Ballot Box Swap on foot, broadcast to get people out.
 - **If Wren is in custody:** the **Seized** overlay. The crew airs Wren's words in Tobias's voice; Wren hears them from a cell.
 - **Count Night:** results read seat by seat; lanterns flicker on or go dark across the map; won islands return to colour.
-- **The Silent Tower:** Wren meets the real Hale, an old man who can only whisper. *Broadcast the Whisper / Let Him Speak / Leave Him Silent.*
-- **After a win:** *Open Air / Watchdog / Minister / Sail Away.*
+- **The Silent Tower:** Wren meets the real Hale, an old man who can only whisper. *Broadcast the Whisper / Let Him Speak / Leave Him Silent.* In the two Postponed endings there is no count, and the scene happens on the night the count should have been (GDD §13.4).
+- **After a win, or The People's Signal:** *Open Air / Watchdog / Minister / Sail Away.*
 - **Epilogue slides**, then **the final tape** (theme line, use 3 of 3): Wren speaking to whoever is listening.
 
 ---
@@ -143,10 +145,10 @@ The ending evaluator follows GDD §13.3; the variables are GDD §13.1. This tabl
 | **Fraud Evidence** | II Quill (`ev_quill_ledger`) · III Register Purge (`ev_purge_docs`) · Day 60 Ballot Box Swap caught · Day 60 Poll Watcher reports · IV Varro (`ev_varro_testimony`) |
 | **Integrity** | Simulation (`IntegrityLedger`); story moments that move it: III `a3_scandal`, II Mirror Broadcast |
 | **Calder** | `calder_pushback_1` (II strike) · `calder_pushback_2` (III scandal) · `calder_pushback_3` (IV speech) |
-| **Varro** | I `a1_varro_hail` (seeds trust) · Varro's Log (found across Acts I–IV) · IV `varro` |
+| **Varro** | I `a1_varro_hail` (seeds trust) · Varro's Log (four pages, one hidden in each act, GDD §8.3) · IV `varro` |
 | **Wren** (Free / Seized) | Custody state on Day 60 |
 | **Companions** | Loyalty from every act; I `a1_pell_recruit`, `a1_lena_recruit`; II `a2_mags_test`, `a2_strike`, `a2_pell_father`; III `a3_amos_forgiven`, `tobias_free` |
-| **Count Night choice** | Day 60, after a win |
+| **Count Night choice** | Day 60, after a win or The People's Signal |
 | **Silent Tower choice** | Count Night |
 
 **Ending → the story beats that most decide it** (conditions in GDD §13.2):
@@ -190,7 +192,7 @@ The ending evaluator follows GDD §13.3; the variables are GDD §13.1. This tabl
 | Act | Duel | Agent | Fixed or drawn |
 |---|---|---|---|
 | I | **Tea Duel** | The Whisper | **Fixed** (The Friendly Questioning, Days 5–9); the Whisper can return in custody later |
-| II | **Mirror Broadcast** | The Echo | Drawn (The Double) |
+| II | **Mirror Broadcast** | The Echo | **Fixed** (The Double is in every campaign; its trigger decides the day) |
 | III | **Storm Mast** | The Censor | Fixed story beat (proposal: always happens once; its gambits stay drawn) |
 | III | **Quiet Marsh** | The Static | Fixed story beat |
 | IV | **Live Debate** | The Anthem | Fixed |
@@ -200,6 +202,6 @@ The ending evaluator follows GDD §13.3; the variables are GDD §13.1. This tabl
 1. Calder's Act I letter (§3).
 2. Lena's proof case (wartime fishing compensation).
 3. Amos's secret revealed in Act III through the raised transmitter's reel.
-4. Echo fallback stinger when The Double isn't drawn.
+4. ~~Echo fallback stinger when The Double isn't drawn.~~ Closed: The Double is in every campaign (GDD v2.0).
 5. Storm Mast and Quiet Marsh as fixed beats (the Bible lists them in Act III without saying "if drawn").
 6. The listener's once-per-act cameo, and archivist hints.

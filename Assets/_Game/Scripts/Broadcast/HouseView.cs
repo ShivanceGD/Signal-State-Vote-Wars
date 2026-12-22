@@ -26,6 +26,10 @@ namespace SignalState.Broadcast
         [Tooltip("Colour shown in Edit Mode and before a campaign runs (the authoring tool stores the Day 1 value). −1 = grey.")]
         [SerializeField, Range(-1f, 1f)] private float previewSaturation = -1f;
         [SerializeField] private bool previewLantern;
+        [Tooltip("Parts that appear as colour returns (Art Bible §4.2), lowest stage first: laundry line; flowers and chalk; bunting and open shutters.")]
+        [SerializeField] private GameObject[] colourDetails = System.Array.Empty<GameObject>();
+        [Tooltip("The saturation from which each part of Colour Details shows (Art Bible §4.2).")]
+        [SerializeField] private float[] colourDetailFrom = { 0.25f, 0.5f, 0.75f };
 
         private MaterialPropertyBlock _mpb;
         private float _highlight;
@@ -165,6 +169,14 @@ namespace SignalState.Broadcast
             _mpb.SetColor(EmissionId, HighlightColour * (0.9f * _highlight));
             body.SetPropertyBlock(_mpb);
 
+            for (int i = 0; i < colourDetails.Length; i++)
+            {
+                var detail = colourDetails[i];
+                if (detail == null) continue;
+                bool show = _saturation >= (i < colourDetailFrom.Length ? colourDetailFrom[i] : 1f);
+                if (detail.activeSelf != show) detail.SetActive(show);
+            }
+
             if (lantern != null)
             {
                 float support = h != null ? h.support : (previewLantern ? 60f : 0f);
@@ -173,7 +185,7 @@ namespace SignalState.Broadcast
                 if (lit)
                 {
                     lantern.GetPropertyBlock(_mpb);
-                    _mpb.SetColor(EmissionId, lanternColour * Mathf.Lerp(1f, 4f, Mathf.InverseLerp(30f, 100f, support)));
+                    _mpb.SetColor(EmissionId, lanternColour * Mathf.Lerp(1.1f, 1.6f, Mathf.InverseLerp(30f, 100f, support)));
                     _mpb.SetColor(BaseColorId, lanternColour);
                     lantern.SetPropertyBlock(_mpb);
                 }

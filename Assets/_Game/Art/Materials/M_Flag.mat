@@ -29,6 +29,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _NightEmission: 0
     - _OutlineFadeEnd: 110
     - _OutlineFadeStart: 60
     - _OutlineWidth: 0.01
@@ -37,6 +38,7 @@ Material:
     - _RimPower: 3
     - _RimStrength: 0.2
     - _Saturation: 1
+    - _UseVertexColour: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 0.72, b: 0.3, a: 1}
     - _EmissionColor: {r: 0.6, g: 0.35, b: 0.08, a: 1}

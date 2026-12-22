@@ -41,7 +41,12 @@ namespace SignalState.UI
                 button.clicked += () => Order(k);
             }
             _workshop = new WorkshopSection(root, session, UpdateAp);
-            session.WhenReady(r => r.NightStarted += RequestOpen);
+            session.WhenReady(r =>
+            {
+                r.NightStarted += RequestOpen;
+                // Continue from a save made after the last playable day: no night will come to open the summary, so show it now.
+                if (r.SliceFinished) _summaryPending = true;
+            });
         }
 
         private void OnDisable()
@@ -52,15 +57,22 @@ namespace SignalState.UI
         private Campaign Camp => session.Runner.Campaign;
 
         private bool _openPending;
+        private bool _summaryPending;
 
         // Night story scenes (gambit clues, the refit, the Act I ending) play first; the War Room opens once they end.
         private void RequestOpen() => _openPending = true;
 
         private void Update()
         {
-            if (!_openPending) return;
+            if (!_openPending && !_summaryPending) return;
             var story = session.Story;
             if (story != null && (story.IsPlaying || story.EndedFrame == Time.frameCount)) return;
+            if (_summaryPending)
+            {
+                _summaryPending = false;
+                if (session.Runner != null && session.Runner.SliceFinished) ShowSummary();
+            }
+            if (!_openPending) return;
             _openPending = false;
             if (session.Runner != null && session.Runner.IsNight) Open();
         }

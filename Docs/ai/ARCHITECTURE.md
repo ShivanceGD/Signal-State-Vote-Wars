@@ -1,39 +1,22 @@
 # Architecture
 
 > What the code is today and what it is becoming. Update this when a system, folder or assembly is added, removed or reshaped. Rules: [AGENTS.md](../../AGENTS.md). Planned systems: [GDD §19](../SIGNAL_STATE_GDD.md#19-technical-design).
+> Updated 2026-12-22. **The production phases are now R0–R7** (GDD §21, `Docs/PRODUCTION_ROADMAP.md`). "P0" and "P1" below are the old, closed phases; the planned systems in §2 are built as grey-box in R2.
 
-## 1. Today: the game-jam prototype
-**Loop:** Main menu → Level 1 → 2 → 3. Each level is one boat, about 37 houses, 4 patrol boats and a 300-second timer. Drive the boat to houses to "collect votes"; reach the level's target before the timer runs out, without being caught.
+## 1. The game-jam prototype (removed)
+The repository began as a jam game, "Vote Wars": main menu, three levels, one boat, houses that flipped a coin, patrol boats, a timer. Its scenes, scripts and third-party art were **deleted on 2026-12-22** (GDD §19.3; they remain in git history up to commit "p1 completed"). Nothing in `Assets/_Game` used them. Only ideas were carried over: how the boat handles, patrols on a NavMesh, pickups at sea.
 
-### Scenes (build order)
-| Scene | Notes |
-|---|---|
-| `Assets/Scenes/MainMenu.unity` | Start / quit |
-| `Assets/Scenes/Level 1.unity` | 37 houses, 4 enemies, maxVotes 10 |
-| `Assets/Scenes/Level 2.unity` | maxVotes 20 |
-| `Assets/Scenes/Level 3.unity` | maxVotes 100 (unreachable: bug) |
-
-### Scripts (all in the global namespace, no assembly definitions)
-| Script | Role | Known problems |
-|---|---|---|
-| `Assets/Scripts/Player Scripts/BoatController.cs` | Rigidbody boat: thrust, drift, speed-dependent turning, fuel, speed boost | Reverse pushes the boat forward when `speedTimer` is 0; no way out of an empty tank |
-| `Assets/Scripts/Houses Scripts/HouseManager.cs` | Per house: on contact, 50% yes/no coin flip; ring turns green or red; increments the vote count | `static VoteCount` is never reset between levels; vote is random |
-| `Assets/Scripts/Enemy Script/EnemyMover.cs` | NavMesh patrol; chase within 10 units; catch after 2 s within 2.1 units | Patrols delete themselves after a few loops; `Scramble()` is never called |
-| `Assets/GameManager.cs` | Vote and fuel sliders, 300 s timer, win → next level, lose → MainMenu | No win/lose screens |
-| `Assets/Scripts/CameraFollow.cs` | Lerp follow | Lerps in `FixedUpdate` (jitter) |
-| `Assets/Scripts/Spwanner/PickupSpwanner.cs` | Spawns pickups (class name is `PickupSpawner`) | File name ≠ class name |
-| `Assets/Scripts/Generic Scripts/MainMenu.cs` | Scene loading | — |
-| `Assets/Prefabs/UiClamp/ClampUIWithinSafeArea.cs` | Mobile safe-area clamp | Recalculates every frame; not needed on PC |
-| `Assets/TutorialInfo/…` | Unity template readme | Delete |
-
-Input is keyboard only (legacy). Removed: `HuggingFaceTextToSpeech.cs` (2026-12-17).
+`Assets/` now holds only `_Game/`, `Tests/`, `Settings/` (URP assets), `TextMesh Pro/` and `InputSystem_Actions.inputactions`. The build list is the seven `_Game` scenes, `Boot` first.
 
 ## 2. Target: the PC game (GDD §19.2)
 **Status (P0 grey-box, 2026-12-17):** assemblies `SignalState.Core` → `Simulation`; `.Simulation` (pure C#, no engine references); `.Broadcast`, `.Boat` (+ Input System), `.Regime` (+ Broadcast), `.Narrative` (empty), `.UI` (UI Toolkit), `.Editor`; tests `SignalState.Tests.EditMode`. Per-type detail: [CODEMAP.md](CODEMAP.md).
 - **Simulation** (`Simulation/`): `Model/` (state DTOs with public fields, JsonUtility-saveable), `Config/` (`SimConfig` + per-system configs; defaults mirror the GDD), `Systems/` (`IslandGenerator`, `BroadcastResolver`, `OpinionSim`, `FactDesk`, `ReachModel`), `Election/` (`ElectionSystem`), `Regime/` (`RegimeAI`), `Campaign/` (`Campaign` facade: day actions, War Room `Order`, `EndDay`), `Bot/` (`BalanceBot` + strategies).
 - **Unity side:** `GameSession` (ScriptableObject, replaces static singletons) holds the `CampaignRunner` (Core scene: clock, broadcasts, nights, autosave). `HouseView`/`HouseRegistry`/`BroadcastStation` (Broadcast), `LanternBoatController`/`WindSystem`/`BoatCamera` (Boat), `PatrolAI`/`DFBoat` (Regime), `HudPanel`/`ComposerPanel` (radio-desk strip, live airing)/`WorldOverlay` (seat labels, floating numbers)/`WarRoomPanel`/`DebugOverlay` + `Assets/_Game/UI/GameUI.uxml|uss` (UI), `TimeOfDayLighting`, `WorldLabel` (registered in `GameSession`), `SaveSystem`, `SimConfigAsset` (Core).
 - **Editor tools:** `P0SceneBuilder` (Tools > Signal State > P0 > Build Grey-box Scenes: prefabs, materials, scenes; re-running overwrites them), `HouseholdAuthoring`, `SimConfigAssetCreator`, `BalanceBotRunner`, `CodeMapGenerator`, `BuildScript`.
-- **Shaders:** `SignalState/Toon` (ramp, `_Saturation`, rim, ink outline pass, own shadow/depth passes) and `SignalState/LightCone` in `Assets/_Game/Art/Shaders/`.
+- **Shaders** (`Assets/_Game/Art/Shaders/`): `SignalState/Toon` (two-step ramp, tinted shadow, `_Saturation`, rim, vertex colour, night-only emission, own shadow/depth/normals passes; no outline pass), `SignalState/Water`, `SignalState/Sky` (three bands, flat clouds, sun/moon disc, stars), `SignalState/LightCone`, and `Hidden/SignalState/InkEdges` (all ink lines: a full-screen depth + normals edge pass, added to `Settings/PC_Renderer` as the renderer feature "InkEdges" with `M_InkEdges`). Globals: `TimeOfDayLighting` sets `_SS_Night`, `_SS_SkyTop/Mid/Horizon`, `_SS_Cloud`, `_SS_SunDisc`, `_SS_SeaDay/Deep/Night`; `InteriorDirector` sets `_SS_Indoor` (1 while an interior is on screen: rooms ignore the sun and outdoor ambient); `SettingsApplier` sets `_SS_OutlineReduce`.
+- **Colour space:** the project is linear; palette colours are authored in sRGB. The Toon shader converts vertex colours, and scripts pass `.linear` to `Shader.SetGlobal*` and to `[HDR]` emission colours. Forgetting this washes the picture out.
+- **Post-processing:** `Art/PostFX/PP_Base` is the default volume profile of `Settings/PC_RPAsset` (neutral tonemapping, bloom, colour adjustments, vignette). `PP_Night` sits on the district's global Volume `PostFX_Night`, whose weight `TimeOfDayLighting` drives. Cameras: post-processing on, SMAA; the pipeline asset uses HDR grading, MSAA 4x and a 180 m shadow distance. `Mobile_RPAsset` is unchanged.
+- **Art generators (Editor):** `ArtKit` (mesh builder plus houses in six variants, colour-return details, stand-in figures, shaped island terrain with lanes, town landmarks, foam, props, boats, lighthouse), `FishersReachArt` (art materials, prop prefabs in `Prefabs/Art/`, island terrain and set dressing), `InteriorArt` (room shells and furniture). Boat foam: `FishersReachArt.AddBoatFoam` puts Wake and Spray particle systems on a boat prefab; `Boat/BoatFoam` (runtime, look only) sizes the wake and switches the spray by speed. Landmark rooms: `VerticalSliceBuilder.BuildLandmarkInteriors` builds `Int_Landmarks` (spots `hall`, `mill`, `loft`). Meshes are saved to `Data/Meshes/Art/`; the scene builders place them, so a rebuild regenerates them. **Tools > Signal State > Art > Rebuild Art Meshes** (`ArtKit.RebuildAll`) regenerates every art mesh in place without touching scene layout. **Island ground:** terrain meshes carry masks, not colours, in their vertex colour (`ArtKit.TerrainMask`: r = distance inland, g = wear near houses); material `M_Island` (`_TerrainMode` on `SignalState/Toon`) paints the ground per pixel. Interiors keep `M_Terrain`. **Tools > Signal State > Art > Refresh Island Ground and Cover** (`FishersReachArt.RefreshIslands`) repaints the masks and re-scatters each island's `GroundCover` child (bush, grass and fence prefabs in `Prefabs/Art/`); safe to re-run. House yards are part of the house Body mesh, so they grey and bloom with the household.
 - **Scenes now:** `Boot` → loads `Core`, `UI`, `District_FishersReach` additively. `Test_StyleTest`, `Test_LanternStress` are Editor-only. Camera is a simple chase `BoatCamera` that turns with the boat (no Cinemachine yet). Broadcasts are live: `BroadcastStation.StartAir` → timer → `AirEnded(result, per-house deltas)`; seizure or night cancels.
 
 **Status (P1 build side, 2026-12-18):**
@@ -45,29 +28,45 @@ Input is keyboard only (legacy). Removed: `HuggingFaceTextToSpeech.cs` (2026-12-
 - **Camera:** Cinemachine brain on the main camera; `CM_Chase` follows the Lantern; interior cameras win by priority (cut blends). `BoatCamera` remains for old scenes only.
 - **Scenes:** `Boot` (title) → `Core`, `UI`, `District_FishersReach`; interiors `Int_Lighthouse`, `Int_InterrogationRoom` (interrogation + cell), `Int_Archive` load on demand. Built by `VerticalSliceBuilder` (Tools > Signal State > P1), which runs `P0SceneBuilder` first. `StoryCompiler` (Tools > Signal State > Compile Story) compiles the Ink.
 
+**Target tree: built and planned** (checked against `Assets/_Game/Scripts` on 2026-12-21). The planned names follow GDD §19.2 and are a guide, not a promise; no class with a *planned* name exists yet. For what exists, [CODEMAP.md](CODEMAP.md) is the truth.
 ```
 Assets/_Game/
   Scripts/
-    Core/        CampaignClock, SaveSystem, EpisodeFramer, services      (SignalState.Core)
-    Simulation/  OpinionSim, ElectionSystem, IntegrityLedger, FactDesk,   (SignalState.Simulation)
-                 BroadcastHistory, QuoteEcho, SilenceTracker; pure C#, seeded, unit-tested
-    Broadcast/   BroadcastComposer, VoiceResource, HeatSystem, MicInputService
-    Boat/        BoatController, BoatLoadout, ShipsLog, TideSystem, SoundStealth
-    Regime/      RegimeAI, PatrolAI, GambitDirector, ChorusDirector, Custody, Interrogation
-    Narrative/   QuestSystem, DialogueRunner, DuelFramework, MetaTouches
-    UI/          WarRoom, Composer UI, HUD, newspaper
-    Editor/      tools, CodeMap generator
+    Core/        BUILT:   SaveSystem, GameSession, CampaignRunner, SimConfigAsset,       (SignalState.Core)
+                          GameSettings, TimeOfDayLighting
+                 PLANNED: EpisodeFramer
+    Simulation/  BUILT:   OpinionSim, ElectionSystem, FactDesk, BroadcastResolver,       (SignalState.Simulation)
+                          ReachModel, RegimeAI, Campaign, CampaignClock, BalanceBot
+                 PLANNED: IntegrityLedger, BroadcastHistory, QuoteEcho, SilenceTracker
+                 pure C#, seeded, unit-tested
+    Broadcast/   BUILT:   BroadcastStation, HouseView, HouseRegistry
+                 PLANNED: BroadcastComposer, VoiceResource, HeatSystem, MicInputService
+    Boat/        BUILT:   LanternBoatController, WindSystem, SalvagePickup, ReefHazard
+                 PLANNED: BoatLoadout, ShipsLog, TideSystem, SoundStealth, OnFootController
+    Regime/      BUILT:   PatrolAI, DFBoat, GadgetLauncher
+                 PLANNED: GambitDirector, ChorusDirector, CustodyController, InterrogationDuel
+    Narrative/   BUILT:   StoryDirector, ActOneBeats, SetPieceDirector, InteriorDirector, StoryAudio
+                 PLANNED: QuestSystem, DuelFramework, MetaTouches
+    Audio/       BUILT:   GameplayAudio                                                  (SignalState.Audio)
+    UI/          BUILT:   HudPanel, ComposerPanel, WarRoomPanel (with the newspaper), DialoguePanel,
+                          SettingsPanel, TitleMenu, WorldOverlay
+                 PLANNED: map and journal, house inspection, election board, Count Night
+    Editor/      BUILT:   scene builders, art generators, CodeMapGenerator, BalanceBotRunner, BuildScript
   Data/          ScriptableObjects (tuning numbers from the GDD)
   Art/ Audio/ Scenes/
 Assets/Tests/    EditMode tests for Simulation
 ```
+Notes on names that differ from GDD §19.2:
+- `CampaignClock` and `RegimeAI` are pure C# and live in `Simulation/`, not in `Core/` or `Regime/`.
+- The boat is `LanternBoatController` (the GDD's `BoatController`); the dialogue runner is `StoryDirector` (the GDD's `DialogueRunner`); the Composer is `ComposerPanel` + `BroadcastStation` + `BroadcastResolver`.
+- Today Voice, Integrity, Heat, Quotes, custody and the Tea Duel are handled inside `Campaign`, `CampaignState`, `BoatState`, `FactDesk` and the Ink story. They are not separate classes yet.
 **Dependency rule:** `Simulation` depends on nothing Unity-specific. `Broadcast`, `Boat`, `Regime` and `UI` depend on `Core` and `Simulation`. Nothing depends on `UI`.
 
 ## 3. Scenes (target)
 **All scenes are authored in the Unity Editor and saved. Nothing is built at runtime** (AGENTS.md §6, rules 6–11).
 | Scene | Contents | Loaded |
 |---|---|---|
-| `Boot` | Splash, settings load, Steam init | First, then unloaded |
+| `Boot` | Splash, settings load, store SDK init (EOS, optional) | First, then unloaded |
 | `Core` | Persistent managers (`CampaignClock`, `ElectionSystem` host, `SaveSystem`, audio) | Always |
 | `MainMenu_Archive` | The 2008 archive desk (title screen) | Menu only |
 | `District_FishersReach`, `District_FoundryBay`, `District_Saltmarsh`, `District_CapitalHarbour` | Sea, islands, towns, every household as a placed `House` prefab (with a household ID), patrol routes, wrecks | One at a time (additive) |
@@ -77,6 +76,4 @@ Assets/Tests/    EditMode tests for Simulation
 **Houses and the simulation:** each house in a district scene carries a `HouseView` with a stable household ID; the Edit Mode tool `HouseholdAuthoring` checks that every ID in the data exists in a scene and vice versa.
 
 ## 4. Jam to target
-- **Kept and grown:** `BoatController` → Boat; `EnemyMover` → `PatrolAI`; pickups → salvage and supplies; level layouts → district cores.
-- **Replaced:** `HouseManager` → house view of `OpinionSim`; `GameManager` → `CampaignClock` + `ElectionSystem`; `CameraFollow` → Cinemachine.
-- **Deleted:** `ClampUIWithinSafeArea`, TextMesh Pro examples, unlicensed assets.
+The jam code is gone (§1). Its replacements: boat handling → `LanternBoatController`; `EnemyMover` → `PatrolAI`; pickups → salvage and supplies; `HouseManager` → `HouseView` over `OpinionSim`; `GameManager` → `Campaign` + `CampaignRunner`; `CameraFollow` → Cinemachine.

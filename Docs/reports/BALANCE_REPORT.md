@@ -1,5 +1,10 @@
 # Balance bot report
 
+> **Note added 2026-12-21 (historical record; the numbers below are unchanged).** This report records the balance at P0, under the old rules. It is the evidence behind the design audit ([DESIGN_AUDIT_AND_REPLAN.md](DESIGN_AUDIT_AND_REPLAN.md), Part 5): one strategy always wins, lying always loses, Awareness sits at its cap, and the capital does not decide the election.
+> - **Balance targets now live in GDD §14.4.** This report was not measured against them.
+> - **The rules have been redesigned** in GDD v2.0: the Fact Desk (GDD §6.4) and Awareness (GDD §10.1), among others (GDD §25). The numbers below do not describe the redesigned game.
+> - **The numbers must be re-run in R1** ([PRODUCTION_ROADMAP.md](../PRODUCTION_ROADMAP.md)), after the new rules are in code, with the extra measures the R1 gate needs. Running the bot overwrites this file, so keep this note or the P0 figures elsewhere if they are still wanted.
+
 > **Generated** by Tools > Signal State > Run Balance Bot (`BalanceBot`). The bot abstracts the real-time day (reach, capture risk, evidence found on foot: see `BotOptions`), so this tests system balance, not player skill. Win = 11+ of 21 seats (GDD §4.1).
 
 ## Campaign, typical gambit losses

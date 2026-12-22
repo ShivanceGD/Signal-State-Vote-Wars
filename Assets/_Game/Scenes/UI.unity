@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &1025558358
+--- !u!1 &854886238
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,18 +127,18 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1025558365}
-  - component: {fileID: 1025558364}
-  - component: {fileID: 1025558363}
-  - component: {fileID: 1025558362}
-  - component: {fileID: 1025558361}
-  - component: {fileID: 1025558360}
-  - component: {fileID: 1025558359}
-  - component: {fileID: 1025558370}
-  - component: {fileID: 1025558369}
-  - component: {fileID: 1025558368}
-  - component: {fileID: 1025558367}
-  - component: {fileID: 1025558366}
+  - component: {fileID: 854886245}
+  - component: {fileID: 854886244}
+  - component: {fileID: 854886243}
+  - component: {fileID: 854886242}
+  - component: {fileID: 854886241}
+  - component: {fileID: 854886240}
+  - component: {fileID: 854886239}
+  - component: {fileID: 854886250}
+  - component: {fileID: 854886249}
+  - component: {fileID: 854886248}
+  - component: {fileID: 854886247}
+  - component: {fileID: 854886246}
   m_Layer: 0
   m_Name: GameUI
   m_TagString: Untagged
@@ -146,91 +146,91 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1025558359
+--- !u!114 &854886239
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0c759330e283af54f8a18427c0c08af6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SignalState.UI::SignalState.UI.WorldOverlay
-  document: {fileID: 1025558364}
+  document: {fileID: 854886244}
   session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
   floaterSeconds: 2.2
   floaterRise: 6
   minShownDelta: 0.5
---- !u!114 &1025558360
+--- !u!114 &854886240
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d6825bcc3bfcf1f4cb8ecf2ab57ab47b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SignalState.UI::SignalState.UI.DebugOverlay
-  document: {fileID: 1025558364}
+  document: {fileID: 854886244}
   session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
   actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
---- !u!114 &1025558361
+--- !u!114 &854886241
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3155ff3c7184724b8dd1d4579497ca5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SignalState.UI::SignalState.UI.WarRoomPanel
-  document: {fileID: 1025558364}
+  document: {fileID: 854886244}
   session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
---- !u!114 &1025558362
+--- !u!114 &854886242
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d01f517c0ac24b49aafe0bda696d731, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SignalState.UI::SignalState.UI.ComposerPanel
-  document: {fileID: 1025558364}
+  document: {fileID: 854886244}
   session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
-  hud: {fileID: 1025558363}
+  hud: {fileID: 854886243}
   actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
---- !u!114 &1025558363
+--- !u!114 &854886243
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 847dbef0645977f428579f8b5050372c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SignalState.UI::SignalState.UI.HudPanel
-  document: {fileID: 1025558364}
+  document: {fileID: 854886244}
   session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
   actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   talkDistance: 14
---- !u!114 &1025558364
+--- !u!114 &854886244
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
@@ -247,13 +247,13 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
---- !u!4 &1025558365
+--- !u!4 &854886245
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -262,30 +262,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1025558366
+--- !u!114 &854886246
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a3d4e21975e7e3448c6384e79d4b4e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SignalState.UI::SignalState.UI.UiSounds
-  document: {fileID: 1025558364}
+  document: {fileID: 854886244}
   session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
   cues: {fileID: 11400000, guid: 3fc57c9dcae22644ca9538084ac48614, type: 2}
   click: ui_click
   confirm: ui_confirm
---- !u!82 &1025558367
+--- !u!82 &854886247
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
@@ -376,13 +376,13 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &1025558368
+--- !u!114 &854886248
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a0db014184d13f4fae20fc2cd82d023, type: 3}
@@ -390,37 +390,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: SignalState.UI::SignalState.UI.SettingsApplier
   session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
   actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
---- !u!114 &1025558369
+--- !u!114 &854886249
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6305b45d62c7ebf48b4bf3c7528dd3de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SignalState.UI::SignalState.UI.SettingsPanel
-  document: {fileID: 1025558364}
+  document: {fileID: 854886244}
   session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
   actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  composer: {fileID: 1025558362}
+  composer: {fileID: 854886242}
   dyslexiaFont: {fileID: 0}
   titleScene: Boot
---- !u!114 &1025558370
+--- !u!114 &854886250
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025558358}
+  m_GameObject: {fileID: 854886238}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01e165020f054fb4abc60ff58d6aefc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SignalState.UI::SignalState.UI.DialoguePanel
-  document: {fileID: 1025558364}
+  document: {fileID: 854886244}
   session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
   director: {fileID: 0}
   actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -438,4 +438,4 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1025558365}
+  - {fileID: 854886245}

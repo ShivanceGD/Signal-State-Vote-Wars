@@ -5,7 +5,8 @@ using UnityEngine.UIElements;
 namespace SignalState.UI
 {
     /// <summary>Purpose: the title screen in the Boot scene (Lantern Tapes framing, GDD §17.1): continue the autosaved tape, start a new one, or quit.</summary>
-    /// <remarks>Usage: on the Boot scene's UIDocument (Title.uxml), next to <see cref="GameBootstrap"/>. Hides itself once the game scenes have loaded.</remarks>
+    /// <remarks>Usage: on the Boot scene's UIDocument (Title.uxml), next to <see cref="GameBootstrap"/>. Hides itself once the game scenes have loaded.
+    /// Notes: there is one save slot, and a new tape overwrites it at its first dawn, so New tape asks once before it starts when a save exists.</remarks>
     public class TitleMenu : MonoBehaviour
     {
         [SerializeField] private UIDocument document;
@@ -17,17 +18,21 @@ namespace SignalState.UI
         [SerializeField] private string musicCue = "title_theme";
 
         private bool _fading;
+        private bool _hasSave;
+        private bool _newConfirmed;
+        private Button _new;
 
         private void OnEnable()
         {
             var root = document.rootVisualElement;
             var cont = root.Q<Button>("title-continue");
-            bool hasSave = SaveSystem.TryLoad(autosaveSlot, out var state);
+            bool hasSave = _hasSave = SaveSystem.TryLoad(autosaveSlot, out var state);
             cont.SetEnabled(hasSave);
             // Saves are reels of tape: "Reel 8: Day 7, Fisher's Reach" (GDD §17.1).
             if (hasSave) cont.text = $"Continue tape · Reel {state.day + 1}: Day {state.day}" + (state.districts.Count > 0 ? $", {state.districts[0].name}" : "");
             cont.clicked += () => Begin(true);
-            root.Q<Button>("title-new").clicked += () => Begin(false);
+            _new = root.Q<Button>("title-new");
+            _new.clicked += NewTape;
             root.Q<Button>("title-quit").clicked += Application.Quit;
             bootstrap.Loaded += Hide;
             if (music != null && cues != null && cues.TryGet(musicCue, out var cue))
@@ -49,6 +54,18 @@ namespace SignalState.UI
         }
 
         private void OnDisable() => bootstrap.Loaded -= Hide;
+
+        private void NewTape()
+        {
+            if (_hasSave && !_newConfirmed)
+            {
+                _newConfirmed = true;
+                _new.text = "Record over the saved tape";
+                document.rootVisualElement.Q<Label>("title-status").text = "A new tape records over the saved one. Press again to start, or choose Continue.";
+                return;
+            }
+            Begin(false);
+        }
 
         private void Begin(bool continueTape)
         {

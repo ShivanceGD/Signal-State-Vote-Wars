@@ -1,5 +1,12 @@
 # P0 technical risk report
 
+> **Note added 2026-12-21 (historical record; the text below is unchanged).** This report records the state at P0, measured on 2026-12-17. The production phases are now R0–R7 (GDD §21), so "P1" in the tables below means work that now sits in R1–R3. Statements known to be out of date:
+> - **"Cinemachine 3: not installed":** it has been installed and in use since the P1 build (`Docs/ai/ARCHITECTURE.md`).
+> - **"Three balance levers ... still need the user's approval":** settled. The rules were redesigned in GDD v2.0 (GDD §25).
+> - **"41 EditMode tests":** the count has grown since. Run the tests for the current number.
+> - **"Full grey-box loop ... ran end to end (driven by script)":** still true, and still the only kind of run. A script-driven run no longer closes a phase; the hand-played input test listed under open items is now part of the R1 gate.
+> - Frame-rate targets live in GDD §19.4. Performance is measured again in a focused build in R3.
+
 > Phase P0 deliverable ([PRODUCTION_ROADMAP.md](../PRODUCTION_ROADMAP.md), P0 "Technical risk tests"). Measured 2026-12-17 on the development machine. Targets come from the roadmap and GDD §19; they are not repeated here.
 > **Machine:** AMD Ryzen 7 4800H (16 threads) · NVIDIA GeForce RTX 3050 Laptop GPU (4 GB) · 16 GB RAM · Direct3D 11 · Unity 6000.3.5f2, URP 17.3.
 > **All figures are Editor figures.** A player build is normally faster. No player build was made (user instruction).

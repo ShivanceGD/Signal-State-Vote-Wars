@@ -29,7 +29,7 @@ namespace SignalState.Editor
         private const string Data = Root + "/Data";
         private const string Mats = Root + "/Art/Materials";
         private const string StoryData = Data + "/Story";
-        private static readonly string[] Interiors = { "Int_Lighthouse", "Int_InterrogationRoom", "Int_Archive" };
+        private static readonly string[] Interiors = { "Int_Lighthouse", "Int_InterrogationRoom", "Int_Archive", "Int_Landmarks" };
 
         // Fisher's Reach blockout points (see P0SceneBuilder.Anchors: Lighthouse Point is the north-west island, Gull Haven the north-east).
         private static readonly Vector3 CaveMouth = new Vector3(-126f, 0f, 126f);
@@ -323,18 +323,29 @@ namespace SignalState.Editor
             var lighthouse = new GameObject("Lighthouse").transform;
             lighthouse.SetParent(setRoot, false);
             lighthouse.position = new Vector3(-112f, 1f, 112f);
-            Prim(PrimitiveType.Cylinder, "Tower", lighthouse, new Vector3(0f, 9f, 0f), new Vector3(5f, 9f, 5f), M("Plaster"), true);
-            Prim(PrimitiveType.Cylinder, "Gallery", lighthouse, new Vector3(0f, 18.3f, 0f), new Vector3(6.4f, 0.3f, 6.4f), M("Hull"));
-            Prim(PrimitiveType.Cylinder, "Lamp", lighthouse, new Vector3(0f, 19.6f, 0f), new Vector3(3f, 1.2f, 3f), M("Beacon"));
-            Prim(PrimitiveType.Cylinder, "Cap", lighthouse, new Vector3(0f, 21.2f, 0f), new Vector3(3.6f, 0.5f, 3.6f), M("Roof"));
+            var kit = FishersReachArt.M("Kit");
+            var tower = InteriorArt.Place("Tower", lighthouse, ArtKit.Lighthouse(), kit, Vector3.zero, 225f);
+            tower.AddComponent<MeshCollider>().sharedMesh = tower.GetComponent<MeshFilter>().sharedMesh;
+            InteriorArt.Place("Lamp", lighthouse, ArtKit.LighthouseLamp(), FishersReachArt.M("InteriorGlow"), Vector3.zero, 0f, false);
             PointLight(lighthouse, new Vector3(0f, 19.6f, 0f), new Color(1f, 0.8f, 0.5f), 60f, 4f);
             var cave = new GameObject("CaveMouth").transform;
             cave.SetParent(setRoot, false);
             cave.position = CaveMouth;
             Vector3 outDir = new Vector3(-1f, 0f, 1f).normalized;
-            Prim(PrimitiveType.Cube, "RockLeft", cave, Quaternion.LookRotation(outDir) * new Vector3(-9f, 3f, -4f), new Vector3(6f, 8f, 10f), M("Stone"), true).transform.rotation = Quaternion.LookRotation(outDir);
-            Prim(PrimitiveType.Cube, "RockRight", cave, Quaternion.LookRotation(outDir) * new Vector3(9f, 3f, -4f), new Vector3(6f, 8f, 10f), M("Stone"), true).transform.rotation = Quaternion.LookRotation(outDir);
-            Prim(PrimitiveType.Cube, "RockArch", cave, Quaternion.LookRotation(outDir) * new Vector3(0f, 8f, -6f), new Vector3(24f, 3f, 8f), M("Stone")).transform.rotation = Quaternion.LookRotation(outDir);
+            // Sea cliffs and an overhang of modelled rock (ArtKit) around the cave mouth.
+            void CaveRock(string name, int variant, Vector3 local, Vector3 scale, float yaw)
+            {
+                var rock = InteriorArt.Place(name, cave, ArtKit.RockMesh(variant), kit, Vector3.zero);
+                rock.transform.position = cave.position + Quaternion.LookRotation(outDir) * local;
+                rock.transform.rotation = Quaternion.LookRotation(outDir) * Quaternion.Euler(0f, yaw, 0f);
+                rock.transform.localScale = scale;
+                rock.AddComponent<MeshCollider>().sharedMesh = rock.GetComponent<MeshFilter>().sharedMesh;
+            }
+            CaveRock("RockLeft", 0, new Vector3(-9f, -1f, -4f), new Vector3(3.2f, 3.6f, 3.6f), 20f);
+            CaveRock("RockLeftLow", 2, new Vector3(-13f, -1.5f, 2f), new Vector3(2.4f, 2f, 2.4f), 70f);
+            CaveRock("RockRight", 1, new Vector3(9f, -1f, -4f), new Vector3(3.2f, 3.8f, 3.6f), -30f);
+            CaveRock("RockRightLow", 0, new Vector3(13f, -1.5f, 1f), new Vector3(2.2f, 1.8f, 2.6f), 140f);
+            CaveRock("RockArch", 2, new Vector3(0f, 6.5f, -6f), new Vector3(7.5f, 1.6f, 3f), 0f);
             PointLight(cave, new Vector3(0f, 4f, 0f), new Color(1f, 0.7f, 0.4f), 16f, 2f);
             var prologueStart = new GameObject("PrologueStart").transform;
             prologueStart.SetParent(setRoot, false);
@@ -347,8 +358,8 @@ namespace SignalState.Editor
                 var b = new GameObject($"ChannelBuoy_{i + 1}").transform;
                 b.SetParent(setRoot, false);
                 b.position = Buoys[i];
-                Prim(PrimitiveType.Cylinder, "Float", b, new Vector3(0f, 0.6f, 0f), new Vector3(1.6f, 0.8f, 1.6f), M("RegimeRed"));
-                Prim(PrimitiveType.Cylinder, "Top", b, new Vector3(0f, 2.2f, 0f), new Vector3(0.3f, 1f, 0.3f), M("Hull"));
+                InteriorArt.Place("Float", b, ArtKit.Buoy(), kit, Vector3.zero);
+                InteriorArt.Place("Light", b, ArtKit.BuoyLight(), FishersReachArt.M("BuoyGlow"), Vector3.zero, 0f, false);
                 PointLight(b, new Vector3(0f, 3.4f, 0f), new Color(1f, 0.4f, 0.3f), 18f, 2.5f);
             }
 
@@ -357,14 +368,15 @@ namespace SignalState.Editor
             reeds.SetParent(setRoot, false);
             reeds.position = Reeds;
             var rnd = new System.Random(48);
-            for (int i = 0; i < 40; i++)
+            for (int i = 0; i < 14; i++)
             {
                 float a = (float)rnd.NextDouble() * Mathf.PI * 2f, r = 4f + (float)rnd.NextDouble() * 12f;
-                Prim(PrimitiveType.Cylinder, "Reed", reeds, new Vector3(Mathf.Cos(a) * r, 1.5f, Mathf.Sin(a) * r), new Vector3(0.12f, 1.5f + (float)rnd.NextDouble(), 0.12f), M("Reed"));
+                InteriorArt.Place("Reeds", reeds, ArtKit.Reeds(i % 4), kit, new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r), (float)rnd.NextDouble() * 360f);
             }
             Prim(PrimitiveType.Cylinder, "FuelDrum1", reeds, new Vector3(14f, 1f, -6f), new Vector3(1.2f, 1f, 1.2f), M("Steel"));
             Prim(PrimitiveType.Cylinder, "FuelDrum2", reeds, new Vector3(15.5f, 1f, -4.5f), new Vector3(1.2f, 1f, 1.2f), M("Steel"));
-            Prim(PrimitiveType.Cube, "Jetty", reeds, new Vector3(8f, 0.3f, -4f), new Vector3(10f, 0.4f, 2.5f), M("Wood"));
+            var jetty = FishersReachArt.Place("Pier", reeds, reeds.position + new Vector3(2f, -0.9f, -4f), Quaternion.Euler(0f, 90f, 0f));
+            jetty.name = "Jetty";
 
             // Story goals with their markers (shown only while the story waits for them).
             StoryGoal Goal(string name, string evt, Vector3 pos, float radius, bool stop)
@@ -458,36 +470,43 @@ namespace SignalState.Editor
 
         // ---------- interiors ----------
 
-        private static Transform Room(string name, Vector3 origin, Vector3 size, Material wall, Material floor)
-        {
-            var root = new GameObject(name).transform;
-            root.position = origin;
-            float w = size.x, h = size.y, d = size.z;
-            Prim(PrimitiveType.Cube, "Floor", root, new Vector3(0f, -0.1f, 0f), new Vector3(w, 0.2f, d), floor);
-            Prim(PrimitiveType.Cube, "Ceiling", root, new Vector3(0f, h + 0.1f, 0f), new Vector3(w, 0.2f, d), wall);
-            Prim(PrimitiveType.Cube, "WallN", root, new Vector3(0f, h / 2f, d / 2f), new Vector3(w, h, 0.2f), wall);
-            Prim(PrimitiveType.Cube, "WallS", root, new Vector3(0f, h / 2f, -d / 2f), new Vector3(w, h, 0.2f), wall);
-            Prim(PrimitiveType.Cube, "WallE", root, new Vector3(w / 2f, h / 2f, 0f), new Vector3(0.2f, h, d), wall);
-            Prim(PrimitiveType.Cube, "WallW", root, new Vector3(-w / 2f, h / 2f, 0f), new Vector3(0.2f, h, d), wall);
-            return root;
-        }
-
         private static InteriorSet.Spot Spot(string id, CinemachineCamera cam) => new InteriorSet.Spot { id = id, camera = cam };
 
         private static void BuildInteriors()
         {
-            // Each interior sits far from the district so the two never overlap on screen.
+            // Each interior sits far from the district so the two never overlap on screen. Art: InteriorArt (modelled, vertex-coloured).
+            InteriorArt.Materials(out var kit, out var shellMat, out var glass, out var glow);
+            var steelShade = ArtKit.Steel; var warmShade = new Color(0.36f, 0.5f, 0.33f, 0f);
             {
+                // The round room at the foot of the lighthouse: the station's war room.
                 var s = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-                var room = Room("Int_Lighthouse", new Vector3(3000f, 0f, 0f), new Vector3(9f, 4f, 9f), M("Plaster"), M("Floor"));
-                Prim(PrimitiveType.Cube, "MapTable", room, new Vector3(0f, 0.85f, 0f), new Vector3(3.2f, 0.12f, 2f), M("Wood"));
-                Prim(PrimitiveType.Cube, "Chart", room, new Vector3(0f, 0.92f, 0f), new Vector3(2.8f, 0.02f, 1.6f), M("Paper"));
-                Prim(PrimitiveType.Cube, "TableLegs", room, new Vector3(0f, 0.4f, 0f), new Vector3(2.8f, 0.8f, 1.6f), M("Hull"));
-                Prim(PrimitiveType.Cube, "RadioSet", room, new Vector3(3.6f, 1.1f, 2.8f), new Vector3(1.4f, 1f, 0.8f), M("Hull"));
-                Prim(PrimitiveType.Cube, "Stairs", room, new Vector3(-3.4f, 1.5f, 3f), new Vector3(1.6f, 3f, 2.4f), M("Wood"));
-                Prim(PrimitiveType.Sphere, "TableLamp", room, new Vector3(1.1f, 1.1f, 0.5f), Vector3.one * 0.3f, M("Beacon"));
-                PointLight(room, new Vector3(1.1f, 1.6f, 0.5f), new Color(1f, 0.75f, 0.45f), 9f, 2.5f);
-                PointLight(room, new Vector3(3.6f, 2.2f, 2.6f), new Color(0.6f, 0.8f, 1f), 4f, 1f);
+                const float r = 4.6f, h = 4f;
+                var room = InteriorArt.Shell("Int_Lighthouse", new Vector3(3000f, 0f, 0f), InteriorArt.RoundRoom("Lighthouse", r, h, 20), shellMat);
+                InteriorArt.Place("Rug", room, InteriorArt.Rug(3.6f, 2.6f), kit, new Vector3(0f, 0f, 0.2f), 0f, false);
+                InteriorArt.Place("MapTable", room, InteriorArt.Table("MapTable", 2.6f, 1.6f, 0.85f, InteriorArt.Panel, InteriorArt.PanelDark), kit, new Vector3(0f, 0f, 0.2f));
+                InteriorArt.Place("Chart", room, InteriorArt.Chart(), kit, new Vector3(0f, 0.85f, 0.2f), 0f, false);
+                var chair = InteriorArt.Chair("Chair", InteriorArt.PanelDark, new Color(0.55f, 0.22f, 0.18f, 0f));
+                InteriorArt.Place("Chair", room, chair, kit, new Vector3(-0.4f, 0f, -0.85f), 8f);
+                InteriorArt.Place("Chair", room, chair, kit, new Vector3(1.75f, 0f, 0.3f), -95f);
+                InteriorArt.Place("RadioDesk", room, InteriorArt.RadioDesk(), kit, new Vector3(2.55f, 0f, 2.55f), 45f);
+                InteriorArt.Place("RadioDial", room, InteriorArt.RadioGlow(), glow, new Vector3(2.55f, 0f, 2.55f), 45f, false);
+                InteriorArt.Place("RadioChair", room, chair, kit, new Vector3(1.95f, 0f, 1.95f), 45f);
+                float yaw;
+                var p = InteriorArt.OnRoundWall(262f, r, 0.25f, 0f, out yaw); InteriorArt.Place("Bookcase", room, InteriorArt.Bookcase(1, 1.3f, 2.3f), kit, p, yaw);
+                p = InteriorArt.OnRoundWall(285f, r, 0.25f, 0f, out yaw); InteriorArt.Place("Bookcase", room, InteriorArt.Bookcase(2, 1.3f, 2.3f), kit, p, yaw);
+                p = InteriorArt.OnRoundWall(318f, r, 0.55f, 0f, out yaw); InteriorArt.Place("Crates", room, InteriorArt.Crates(), kit, p, yaw + 20f);
+                p = InteriorArt.OnRoundWall(232f, r, 0.08f, 0f, out yaw); InteriorArt.Place("Door", room, InteriorArt.Door(false), kit, p, yaw);
+                foreach (float a in new[] { 20f, 345f, 160f })
+                {
+                    p = InteriorArt.OnRoundWall(a, r, 0.06f, a == 160f ? 3.2f : 2.1f, out yaw);
+                    InteriorArt.Place("Window", room, InteriorArt.WindowFrame(false), kit, p, yaw);
+                    InteriorArt.Place("WindowGlass", room, InteriorArt.WindowGlass(), glass, p, yaw, false);
+                }
+                p = InteriorArt.OnRoundWall(300f, r, 0.04f, 2.1f, out yaw); InteriorArt.Place("PosterChart", room, InteriorArt.Poster(false), kit, p + Vector3.up * 0.4f, yaw);
+                InteriorArt.Place("Lamp", room, InteriorArt.HangingLamp(1.55f, warmShade), kit, new Vector3(0f, h, 0.2f));
+                InteriorArt.Place("LampBulb", room, InteriorArt.Bulb(1.55f), glow, new Vector3(0f, h, 0.2f), 0f, false);
+                PointLight(room, new Vector3(0f, 2.05f, 0.2f), new Color(1f, 0.78f, 0.5f), 7f, 2.2f);
+                PointLight(room, new Vector3(2.2f, 1.6f, 2.2f), new Color(0.6f, 0.8f, 1f), 3f, 0.8f);
                 var cam = Vcam("CM_WarRoom", room, room.position + new Vector3(-2.6f, 3.2f, -3.6f), room.position + new Vector3(0.4f, 0.8f, 0.6f));
                 room.gameObject.AddComponent<InteriorSet>().Configure(new[] { Spot("lighthouse", cam) });
                 EditorSceneManager.SaveScene(s, $"{Scenes}/Int_Lighthouse.unity");
@@ -495,20 +514,30 @@ namespace SignalState.Editor
             {
                 var s = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                 var root = new GameObject("Int_InterrogationRoom").transform;
-                var room = Room("Interrogation", new Vector3(3100f, 0f, 0f), new Vector3(6f, 3.4f, 6f), M("Regime"), M("Steel"));
+                var room = InteriorArt.Shell("Interrogation", new Vector3(3100f, 0f, 0f), InteriorArt.BoxRoom("Interrogation", 6f, 3.4f, 6f, InteriorArt.Style.Regime), shellMat);
                 room.SetParent(root, true);
-                Prim(PrimitiveType.Cube, "Table", room, new Vector3(0f, 0.8f, 0f), new Vector3(1.8f, 0.1f, 1f), M("Steel"));
-                Prim(PrimitiveType.Cube, "ChairWren", room, new Vector3(0f, 0.45f, -1.1f), new Vector3(0.6f, 0.9f, 0.6f), M("Wood"));
-                Prim(PrimitiveType.Cube, "ChairMarr", room, new Vector3(0f, 0.45f, 1.1f), new Vector3(0.6f, 0.9f, 0.6f), M("Wood"));
-                Prim(PrimitiveType.Cube, "TeaTray", room, new Vector3(0.5f, 0.88f, 0.1f), new Vector3(0.5f, 0.04f, 0.35f), M("Paper"));
-                Prim(PrimitiveType.Sphere, "Bulb", room, new Vector3(0f, 2.8f, 0f), Vector3.one * 0.25f, M("Beacon"));
-                PointLight(room, new Vector3(0f, 2.7f, 0f), new Color(1f, 0.92f, 0.75f), 7f, 3f);
+                InteriorArt.Place("Table", room, InteriorArt.Table("SteelTable", 1.8f, 1f, 0.8f, ArtKit.Steel, ArtKit.Steel * 0.75f), kit, Vector3.zero);
+                var chair = InteriorArt.Chair("RegimeChair", ArtKit.Steel * 0.8f, ArtKit.Wood);
+                InteriorArt.Place("ChairWren", room, chair, kit, new Vector3(0f, 0f, -1.05f), 0f);
+                InteriorArt.Place("ChairMarr", room, chair, kit, new Vector3(0f, 0f, 1.05f), 180f);
+                InteriorArt.Place("TeaTray", room, InteriorArt.TeaTray(), kit, new Vector3(0.45f, 0.8f, 0.1f), 15f);
+                InteriorArt.Place("FilingCabinet", room, InteriorArt.FilingCabinet(new Color(0.36f, 0.42f, 0.4f, 0f)), kit, new Vector3(2.4f, 0f, 2.62f));
+                InteriorArt.Place("FilingCabinet", room, InteriorArt.FilingCabinet(new Color(0.36f, 0.42f, 0.4f, 0f)), kit, new Vector3(1.85f, 0f, 2.62f));
+                InteriorArt.Place("Poster", room, InteriorArt.Poster(true), kit, new Vector3(-1.2f, 1.9f, 2.95f));
+                InteriorArt.Place("Door", room, InteriorArt.Door(false), kit, new Vector3(1.8f, 0f, -2.94f), 180f);
+                InteriorArt.Place("Window", room, InteriorArt.WindowFrame(true), kit, new Vector3(2.94f, 2f, 0f), 90f);
+                InteriorArt.Place("WindowGlass", room, InteriorArt.WindowGlass(), glass, new Vector3(2.94f, 2f, 0f), 90f, false);
+                InteriorArt.Place("Lamp", room, InteriorArt.HangingLamp(0.95f, steelShade), kit, new Vector3(0f, 3.4f, 0f));
+                InteriorArt.Place("Bulb", room, InteriorArt.Bulb(0.95f), glow, new Vector3(0f, 3.4f, 0f), 0f, false);
+                PointLight(room, new Vector3(0f, 2.2f, 0f), new Color(1f, 0.92f, 0.75f), 6f, 2.6f);
                 var interrogation = Vcam("CM_Interrogation", room, room.position + new Vector3(-2.2f, 1.8f, -2.4f), room.position + new Vector3(0f, 1f, 0.2f));
-                var cell = Room("Cell", new Vector3(3100f, 0f, 20f), new Vector3(3.5f, 3f, 4f), M("Stone"), M("Stone"));
+                var cell = InteriorArt.Shell("Cell", new Vector3(3100f, 0f, 20f), InteriorArt.BoxRoom("Cell", 3.5f, 3f, 4f, InteriorArt.Style.Cell), shellMat);
                 cell.SetParent(root, true);
-                Prim(PrimitiveType.Cube, "Bunk", cell, new Vector3(1.1f, 0.4f, 0.6f), new Vector3(1f, 0.2f, 2.4f), M("Wood"));
-                Prim(PrimitiveType.Cube, "Window", cell, new Vector3(0f, 2.3f, 1.95f), new Vector3(0.6f, 0.4f, 0.12f), M("Beacon"));
-                Prim(PrimitiveType.Cube, "PrisonRadio", cell, new Vector3(-1.2f, 1.6f, 1.8f), new Vector3(0.5f, 0.35f, 0.25f), M("Hull"));
+                InteriorArt.Place("Bunk", cell, InteriorArt.Bunk(), kit, new Vector3(1.1f, 0f, 0.75f));
+                InteriorArt.Place("Window", cell, InteriorArt.WindowFrame(true), kit, new Vector3(0f, 2.05f, 1.95f));
+                InteriorArt.Place("WindowGlass", cell, InteriorArt.WindowGlass(), glass, new Vector3(0f, 2.05f, 1.95f), 0f, false);
+                InteriorArt.Place("PrisonRadio", cell, InteriorArt.PrisonRadio(), kit, new Vector3(-1.4f, 1.45f, 1.82f));
+                InteriorArt.Place("Door", cell, InteriorArt.Door(true), kit, new Vector3(-0.6f, 0f, -1.95f), 180f);
                 PointLight(cell, new Vector3(0f, 2.2f, 1.4f), new Color(0.55f, 0.65f, 0.9f), 5f, 1.5f);
                 var cellCam = Vcam("CM_Cell", cell, cell.position + new Vector3(-1.4f, 2.4f, -1.7f), cell.position + new Vector3(0.6f, 0.6f, 0.8f), 55f);
                 root.gameObject.AddComponent<InteriorSet>().Configure(new[] { Spot("interrogation", interrogation), Spot("cell", cellCam) });
@@ -516,17 +545,134 @@ namespace SignalState.Editor
             }
             {
                 var s = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-                var room = Room("Int_Archive", new Vector3(3200f, 0f, 0f), new Vector3(8f, 3.2f, 6f), M("Plaster"), M("Floor"));
+                var room = InteriorArt.Shell("Int_Archive", new Vector3(3200f, 0f, 0f), InteriorArt.BoxRoom("Archive", 8f, 3.2f, 6f, InteriorArt.Style.Archive), shellMat);
                 for (int i = 0; i < 4; i++)
-                    Prim(PrimitiveType.Cube, "Shelf" + i, room, new Vector3(-3f + i * 2f, 1.4f, 2.5f), new Vector3(1.6f, 2.8f, 0.6f), M("Wood"));
-                Prim(PrimitiveType.Cube, "Desk", room, new Vector3(0f, 0.75f, -0.5f), new Vector3(2.2f, 0.1f, 1.1f), M("Wood"));
-                Prim(PrimitiveType.Cylinder, "TapeReelL", room, new Vector3(-0.4f, 0.95f, -0.5f), new Vector3(0.5f, 0.03f, 0.5f), M("Hull"));
-                Prim(PrimitiveType.Cylinder, "TapeReelR", room, new Vector3(0.4f, 0.95f, -0.5f), new Vector3(0.5f, 0.03f, 0.5f), M("Hull"));
-                PointLight(room, new Vector3(0.6f, 1.6f, -0.6f), new Color(0.95f, 0.85f, 0.65f), 7f, 2.5f);
+                    InteriorArt.Place("Bookcase" + i, room, InteriorArt.Bookcase(10 + i, 1.7f, 2.6f), kit, new Vector3(-2.7f + i * 1.8f, 0f, 2.75f));
+                InteriorArt.Place("FilingCabinet", room, InteriorArt.FilingCabinet(new Color(0.42f, 0.36f, 0.28f, 0f)), kit, new Vector3(3.65f, 0f, -0.9f), 90f);
+                InteriorArt.Place("FilingCabinet", room, InteriorArt.FilingCabinet(new Color(0.42f, 0.36f, 0.28f, 0f)), kit, new Vector3(3.65f, 0f, -0.35f), 90f);
+                InteriorArt.Place("Desk", room, InteriorArt.Table("Desk", 2.2f, 1.1f, 0.76f, InteriorArt.Panel, InteriorArt.PanelDark), kit, new Vector3(0f, 0f, -0.5f));
+                InteriorArt.Place("TapeRecorder", room, InteriorArt.TapeRecorder(), kit, new Vector3(0f, 0.76f, -0.45f), 4f);
+                InteriorArt.Place("Chair", room, InteriorArt.Chair("Chair", InteriorArt.PanelDark, new Color(0.55f, 0.22f, 0.18f, 0f)), kit, new Vector3(0.1f, 0f, -1.4f), -6f);
+                InteriorArt.Place("Crates", room, InteriorArt.Crates(), kit, new Vector3(-3.2f, 0f, 1.5f), 30f);
+                InteriorArt.Place("Window", room, InteriorArt.WindowFrame(false), kit, new Vector3(-3.94f, 1.8f, -0.5f), -90f);
+                InteriorArt.Place("WindowGlass", room, InteriorArt.WindowGlass(), glass, new Vector3(-3.94f, 1.8f, -0.5f), -90f, false);
+                InteriorArt.Place("Door", room, InteriorArt.Door(false), kit, new Vector3(2.2f, 0f, -2.94f), 180f);
+                InteriorArt.Place("Lamp", room, InteriorArt.HangingLamp(1.15f, warmShade), kit, new Vector3(0.3f, 3.2f, -0.6f));
+                InteriorArt.Place("Bulb", room, InteriorArt.Bulb(1.15f), glow, new Vector3(0.3f, 3.2f, -0.6f), 0f, false);
+                PointLight(room, new Vector3(0.3f, 1.7f, -0.6f), new Color(0.95f, 0.85f, 0.65f), 7f, 2.5f);
                 var cam = Vcam("CM_Archive", room, room.position + new Vector3(-1.8f, 1.9f, -2.6f), room.position + new Vector3(0f, 0.9f, -0.4f));
                 room.gameObject.AddComponent<InteriorSet>().Configure(new[] { Spot("archive", cam) });
                 EditorSceneManager.SaveScene(s, $"{Scenes}/Int_Archive.unity");
             }
+            LandmarkInteriorScene();
+        }
+
+        /// <summary>Purpose: build and save Int_Landmarks: the inside of the Gull Haven meeting hall ("hall"), the Kettle Isle windmill ("mill") and the Netmakers' Row net loft ("loft").</summary>
+        /// <remarks>Notes: replaces the open scene (like the other interior builders). Rooms match the outside buildings' footprints. No story scene uses these spots yet.</remarks>
+        private static void LandmarkInteriorScene()
+        {
+            InteriorArt.Materials(out var kit, out var shellMat, out var glass, out var glow);
+            var warmShade = new Color(0.36f, 0.5f, 0.33f, 0f);
+            var s = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var root = new GameObject("Int_Landmarks").transform;
+
+            // Meeting hall: benches facing the speaker's stand, tall windows down both sides.
+            var hall = InteriorArt.Shell("Hall", new Vector3(3300f, 0f, 0f), InteriorArt.BoxRoom("Hall", 5f, 4.2f, 8.6f, InteriorArt.Style.Lighthouse), shellMat);
+            hall.SetParent(root, true);
+            var bench = InteriorArt.Bench();
+            for (int row = 0; row < 4; row++)
+                foreach (float sx in new[] { -1.25f, 1.25f }) InteriorArt.Place("Bench", hall, bench, kit, new Vector3(sx, 0f, -2.6f + row * 1.15f), sx < 0f ? 3f : -3f);
+            InteriorArt.Place("Lectern", hall, InteriorArt.Lectern(), kit, new Vector3(0f, 0f, 3.2f), 180f);
+            InteriorArt.Place("Notice", hall, InteriorArt.Poster(false), kit, new Vector3(1.4f, 2.1f, 4.25f));
+            foreach (float sx in new[] { -1f, 1f })
+                foreach (float z in new[] { -2.2f, 0.4f, 3f })
+                {
+                    InteriorArt.Place("Window", hall, InteriorArt.WindowFrame(false), kit, new Vector3(sx * 2.44f, 2.3f, z), sx * 90f);
+                    InteriorArt.Place("WindowGlass", hall, InteriorArt.WindowGlass(), glass, new Vector3(sx * 2.44f, 2.3f, z), sx * 90f, false);
+                }
+            InteriorArt.Place("Door", hall, InteriorArt.Door(false), kit, new Vector3(0f, 0f, -4.24f), 180f);
+            foreach (float z in new[] { -1.6f, 1.8f })
+            {
+                InteriorArt.Place("Lamp", hall, InteriorArt.HangingLamp(1.3f, warmShade), kit, new Vector3(0f, 4.2f, z));
+                InteriorArt.Place("Bulb", hall, InteriorArt.Bulb(1.3f), glow, new Vector3(0f, 4.2f, z), 0f, false);
+                PointLight(hall, new Vector3(0f, 2.6f, z), new Color(1f, 0.8f, 0.55f), 7f, 2.2f);
+            }
+            var hallCam = Vcam("CM_Hall", hall, hall.position + new Vector3(-1.9f, 2.7f, -3.9f), hall.position + new Vector3(0.3f, 1.1f, 1.6f), 55f);
+
+            // Windmill: the stone floor, round like the tower (the round room shell brings the stair up to the next floor).
+            const float mr = 2.6f, mh = 3.6f;
+            var mill = InteriorArt.Shell("Mill", new Vector3(3300f, 0f, 30f), InteriorArt.RoundRoom("Mill", mr, mh, 16), shellMat);
+            mill.SetParent(root, true);
+            InteriorArt.Place("Millstones", mill, InteriorArt.Millstones(mh), kit, new Vector3(0.2f, 0f, 0.3f), 20f);
+            float yaw;
+            var p = InteriorArt.OnRoundWall(110f, mr, 0.75f, 0f, out yaw); InteriorArt.Place("Sacks", mill, InteriorArt.Sacks(), kit, p, yaw);
+            p = InteriorArt.OnRoundWall(165f, mr, 0.7f, 0f, out yaw); InteriorArt.Place("Sacks", mill, InteriorArt.Sacks(), kit, p, yaw + 40f);
+            p = InteriorArt.OnRoundWall(250f, mr, 0.08f, 0f, out yaw); InteriorArt.Place("Door", mill, InteriorArt.Door(false), kit, p, yaw);
+            p = InteriorArt.OnRoundWall(75f, mr, 0.06f, 2.1f, out yaw);
+            InteriorArt.Place("Window", mill, InteriorArt.WindowFrame(false), kit, p, yaw);
+            InteriorArt.Place("WindowGlass", mill, InteriorArt.WindowGlass(), glass, p, yaw, false);
+            InteriorArt.Place("Lamp", mill, InteriorArt.HangingLamp(0.9f, warmShade), kit, new Vector3(1.3f, mh, -1.1f));
+            InteriorArt.Place("Bulb", mill, InteriorArt.Bulb(0.9f), glow, new Vector3(1.3f, mh, -1.1f), 0f, false);
+            PointLight(mill, new Vector3(1.3f, 2.4f, -1.1f), new Color(1f, 0.8f, 0.55f), 6f, 2.2f);
+            var millCam = Vcam("CM_Mill", mill, mill.position + new Vector3(-1.5f, 2.5f, -1.75f), mill.position + new Vector3(0.5f, 1.1f, 0.6f), 68f);
+
+            // Net loft: nets on the long wall, a heap being mended, a workbench.
+            var loft = InteriorArt.Shell("Loft", new Vector3(3300f, 0f, 60f), InteriorArt.BoxRoom("Loft", 4f, 3f, 10.4f, InteriorArt.Style.Archive), shellMat);
+            loft.SetParent(root, true);
+            foreach (float z in new[] { -3.2f, 0f, 3.2f }) InteriorArt.Place("Net", loft, InteriorArt.HangingNet(2.6f), kit, new Vector3(1.94f, 0f, z), 90f);
+            InteriorArt.Place("NetPile", loft, InteriorArt.NetPile(), kit, new Vector3(-0.2f, 0f, 0.6f), 25f);
+            InteriorArt.Place("Workbench", loft, InteriorArt.Table("Workbench", 2.4f, 0.8f, 0.9f, InteriorArt.PlankA, InteriorArt.PanelDark), kit, new Vector3(-1.5f, 0f, 3f), 90f);
+            InteriorArt.Place("Crates", loft, InteriorArt.Crates(), kit, new Vector3(-1.3f, 0f, -1.6f), 80f);
+            InteriorArt.Place("Crates", loft, InteriorArt.Crates(), kit, new Vector3(1.2f, 0f, 4.5f), -30f);
+            InteriorArt.Place("Ladder", loft, InteriorArt.Ladder(3f), kit, new Vector3(-0.6f, 0f, 5.05f), 180f);
+            foreach (float z in new[] { -1.5f, 2.2f })
+            {
+                InteriorArt.Place("Window", loft, InteriorArt.WindowFrame(false), kit, new Vector3(-1.94f, 1.9f, z), -90f);
+                InteriorArt.Place("WindowGlass", loft, InteriorArt.WindowGlass(), glass, new Vector3(-1.94f, 1.9f, z), -90f, false);
+            }
+            InteriorArt.Place("Door", loft, InteriorArt.Door(false), kit, new Vector3(0.6f, 0f, -5.14f), 180f);
+            foreach (float z in new[] { -2f, 2.4f })
+            {
+                InteriorArt.Place("Lamp", loft, InteriorArt.HangingLamp(0.8f, warmShade), kit, new Vector3(-0.3f, 3f, z));
+                InteriorArt.Place("Bulb", loft, InteriorArt.Bulb(0.8f), glow, new Vector3(-0.3f, 3f, z), 0f, false);
+                PointLight(loft, new Vector3(-0.3f, 2f, z), new Color(1f, 0.8f, 0.55f), 6.5f, 2.2f);
+            }
+            var loftCam = Vcam("CM_Loft", loft, loft.position + new Vector3(-1.5f, 2.3f, -4.7f), loft.position + new Vector3(0.4f, 0.9f, 0.8f), 58f);
+
+            root.gameObject.AddComponent<InteriorSet>().Configure(new[] { Spot("hall", hallCam), Spot("mill", millCam), Spot("loft", loftCam) });
+            EditorSceneManager.SaveScene(s, $"{Scenes}/Int_Landmarks.unity");
+        }
+
+        /// <summary>Purpose: add the landmark interiors to a project that is already built, without rebuilding the other scenes: build Int_Landmarks, add it to the build list, and teach the Core scene's InteriorDirector its three spots.</summary>
+        /// <remarks>Usage: Tools > Signal State > Art > Build Landmark Interiors. Saves the open scenes first, then reopens the scene that was open.</remarks>
+        [MenuItem("Tools/Signal State/Art/Build Landmark Interiors")]
+        public static void BuildLandmarkInteriors()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            string previous = SceneManager.GetActiveScene().path;
+            LandmarkInteriorScene();
+            AddToBuildSettings();
+            var core = EditorSceneManager.OpenScene($"{Scenes}/Core.unity", OpenSceneMode.Single);
+            var director = Object.FindFirstObjectByType<InteriorDirector>();
+            if (director != null)
+            {
+                var so = new SerializedObject(director);
+                var list = so.FindProperty("interiors");
+                foreach (string id in new[] { "hall", "mill", "loft" })
+                {
+                    bool known = false;
+                    for (int i = 0; i < list.arraySize; i++) known |= list.GetArrayElementAtIndex(i).FindPropertyRelative("id").stringValue == id;
+                    if (known) continue;
+                    list.arraySize++;
+                    var entry = list.GetArrayElementAtIndex(list.arraySize - 1);
+                    entry.FindPropertyRelative("id").stringValue = id;
+                    entry.FindPropertyRelative("scene").stringValue = "Int_Landmarks";
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorSceneManager.SaveScene(core);
+            }
+            if (!string.IsNullOrEmpty(previous)) EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
+            AssetDatabase.SaveAssets();
         }
 
         private static void AddToBuildSettings()

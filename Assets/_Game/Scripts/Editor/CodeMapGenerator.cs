@@ -11,7 +11,7 @@ namespace SignalState.Editor
 {
     /// <summary>Purpose: writes Docs/ai/CODEMAP.md, a one-page map of every game script (types, public members, their doc summaries), so AIs don't have to open every file.</summary>
     /// <remarks>Usage: runs automatically after every script compile (domain reload); manual run via Tools > Signal State > Generate Code Map.
-    /// Notes: source-text based (regex), so it also covers the jam scripts in Assembly-CSharp; only rewrites the file when its content changes (keeps git diffs clean); never edit CODEMAP.md by hand (AGENTS.md §8).</remarks>
+    /// Notes: source-text based (regex), so it needs no compiled assembly; only rewrites the file when its content changes (keeps git diffs clean); never edit CODEMAP.md by hand (AGENTS.md §8).</remarks>
     public static class CodeMapGenerator
     {
         private const string OutputRelative = "Docs/ai/CODEMAP.md";
@@ -20,9 +20,6 @@ namespace SignalState.Editor
         private static readonly string[] Roots =
         {
             "Assets/_Game/Scripts",
-            "Assets/Scripts",
-            "Assets/GameManager.cs",
-            "Assets/Prefabs",
             "Assets/Tests",
         };
 

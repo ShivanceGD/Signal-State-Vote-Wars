@@ -2,99 +2,7 @@
 
 > **Generated** by `CodeMapGenerator` after every compile. **Do not edit by hand.** Summaries come from `/// <summary>` comments (rules: AGENTS.md §7). Architecture and intent: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-152 files, 162 types.
-
-## `Assets/`
-
-**GameManager.cs**
-- `class GameManager` : `MonoBehaviour`
-  - `Slider fuelSlider`
-  - `int startingFuel`
-  - `Slider votesSlider`
-  - `int maxVotes`
-  - `Image timerRadialFill`
-  - `float levelDuration`
-  - `GameObject LevelCompletePanel`
-  - `GameObject GameOverPanel`
-  - `string NextLevel`
-  - `void PauseGame()`
-  - `void ResumeGame()`
-  - `void MainMenuButton()`
-  - `void EndGame()`
-  - `void RestartLevel()`
-  - `void Nextlevel()`
-
-## `Assets/Prefabs/UiClamp/`
-
-**ClampUIWithinSafeArea.cs**
-- `class ClampUIWithinSafeArea` : `MonoBehaviour`
-  - `void ClampUi()`
-
-## `Assets/Scripts/`
-
-**CameraFollow.cs**
-- `class CameraFollow` : `MonoBehaviour`
-  - `float smoothing`
-
-## `Assets/Scripts/Enemy Script/`
-
-**EnemyMover.cs**
-- `class EnemyMover` : `MonoBehaviour`
-  - `float patrolTolerance`
-  - `int minPatrols`
-  - `int maxPatrols`
-  - `float chaseRange`
-  - `float chaseCooldown`
-  - `float scrambleDuration`
-  - `Transform[] patrolPoints`
-  - `AudioClip chaseSound`
-  - `GameManager gamemanager`
-  - `static bool isGameOver`
-  - `void Scramble()`
-
-## `Assets/Scripts/Generic Scripts/`
-
-**MainMenu.cs**
-- `class MainMenu` : `MonoBehaviour`
-  - `void OnPlayButton(string SceneName)`
-  - `void OnExitButton()`
-
-## `Assets/Scripts/Houses Scripts/`
-
-**HouseManager.cs**
-- `class HouseManager` : `MonoBehaviour`
-  - `GameObject ringsObject`
-  - `Material GreenMaterial`
-  - `Material RedMaterial`
-  - `static int VoteCount`
-  - `GameObject successSoundObject`
-  - `GameObject failSoundObject`
-
-## `Assets/Scripts/Player Scripts/`
-
-**BoatController.cs**
-- `class BoatController` : `MonoBehaviour`
-  - `float speed`
-  - `float reverseSpeed`
-  - `float torque`
-  - `float speedIncrease`
-  - `float setSpeedTimer`
-  - `AudioSource boostSound`
-  - `float maxFuel`
-  - `float currentFuel`
-  - `float fuelConsumptionPerUnit`
-  - `AudioSource[] Speeches`
-  - `static bool canPlaySpeech`
-
-## `Assets/Scripts/Spwanner/`
-
-**PickupSpwanner.cs**
-- `class PickupSpawner` : `MonoBehaviour`
-  - `GameObject fuelPrefab`
-  - `GameObject speedPrefab`
-  - `Transform[] spawnPoints`
-  - `float minSpawnInterval`
-  - `float maxSpawnInterval`
+151 files, 166 types.
 
 ## `Assets/Tests/EditMode/`
 
@@ -124,6 +32,8 @@
 **CampaignTests.cs**
 - `class SignalState.Tests.CampaignTests`: whole-campaign properties: save round trip, determinism, and the balance bot's exit-gate claim (Production Roadmap P0).
   - `void SaveRoundTrip_ReplaysTheSameFuture()`
+  - `void Save_KeepsTheHourAndBoatPoseOfAMidDaySave()`
+  - `void Save_WithoutMidDayFields_LoadsAsADawnSave()`
   - `void Save_FromANewerVersion_IsRefused()`
   - `void WholeCampaign_IsDeterministic()`
   - `void BalanceBot_SeatsAreWinnableAndLosable()`
@@ -193,6 +103,10 @@
 **BoatCamera.cs**
 - `class SignalState.Boat.BoatCamera` : `MonoBehaviour`: a smooth chase camera for the grey-box: sits behind the boat and turns with it, so "left" on the stick is always left on screen (Cinemachine replaces it in P1).
   - `void SetTarget(Transform t)`
+
+**BoatFoam.cs**
+- `class SignalState.Boat.BoatFoam` : `MonoBehaviour`: a boat's foam: the wake behind it and the spray at its bow (Art Bible §11: flat shapes that shrink away, no soft particles).
+  - `void Configure(ParticleSystem wakeSystem, ParticleSystem spraySystem)`: set by the art tool when it adds the particle systems to a boat prefab.
 
 **LanternBoatController.cs**
 - `class SignalState.Boat.LanternBoatController` : `MonoBehaviour, IStealthTarget`: sails the Lantern: hold-to-drive engine with three speed notches (Slow, Cruise, Full), brake and reverse, a silent fuel-free sail, steering, fuel and engine noise (GDD §7.1, controls §16).
@@ -275,6 +189,7 @@
   - `float FogOverride`: Fog end distance forced by a set piece (the fog chase), or −1 for the normal fog.
   - `bool CustodyDay`: True on a day Wren spends in custody (GDD §10.6): the boat is idle and the day is played in the cell.
   - `bool SliceFinished`
+  - `int LastPlayableDay`: The last day this build can play; the HUD shows it once the slice has ended.
   - `NightReport LastNight`
   - `event Action Changed`: Raised after any change to the campaign state (houses, HUD and lens refresh on it).
   - `event Action<BroadcastResult, Vector3, int> Broadcasted`
@@ -288,6 +203,7 @@
   - `void Capture()`: a patrol seized the Lantern: custody starts and the day ends (GDD §7.3, §10.6).
   - `void BeginNight()`: curfew: the day phase ends and the War Room opens.
   - `NightReport EndNight()`: after the War Room: the regime turn, the overnight simulation and dawn.
+  - `void SaveNow()`: save part-way through a day (quit to title): the hour and where the Lantern is go into the save, so Continue resumes there.
   - `void NotifyChanged()`: tell listeners the campaign changed outside a broadcast (War Room orders, influencers).
 
 **ColourBlindMode.cs**
@@ -381,9 +297,13 @@
   - `SimConfig CreateRuntimeCopy()`: a deep copy, so a running campaign can't change the asset on disk.
   - `void ResetTo(Difficulty difficulty)`: fill the GDD defaults for a difficulty (used by the editor when creating assets).
 
+**SkyDome.cs**
+- `class SignalState.Core.SkyDome` : `MonoBehaviour`: keeps the banded sky dome (SignalState/Sky shader) centred on the camera, so the sky never gets closer.
+
 **TimeOfDayLighting.cs**
-- `class SignalState.Core.TimeOfDayLighting` : `MonoBehaviour`: dawn / day / dusk / night lighting from the campaign hour (Art Bible §6): sun colour and angle, ambient, fog, and night emissives.
+- `class SignalState.Core.TimeOfDayLighting` : `MonoBehaviour`: dawn / day / dusk / night lighting from the campaign hour (Art Bible §6): sun colour and angle, ambient, fog, sky bands, clouds, sea tones, night emissives and the night post-processing blend.
   - `float PreviewHour`
+  - `Volume NightVolume`: The Volume whose weight follows the night amount (set by the scene builder).
   - `void UseDefaultPalette()`: fill the gradients with the Art Bible palette (also used by the scene builder).
   - `void Apply(float hour)`: light the scene for an hour of the day (06:00 = 0, 21:00+ = night).
 
@@ -392,6 +312,34 @@
 - `enum SignalState.Core.Kind`
 
 ## `Assets/_Game/Scripts/Editor/`
+
+**ArtKit.cs**
+- `class SignalState.Editor.ArtKit`: procedural, vertex-coloured models in the Clear-Line Noir style (Art Bible §3, §5): house variants, island terrain, shore foam, the pier and props, boat hulls. Saved as mesh assets so scenes and prefabs reference them.
+  - `const string MeshDir`
+  - `static readonly Color Wall`
+  - `static readonly Color RoofRed`
+  - `static readonly Color DoorBlue`
+  - `static readonly Color Trim`
+  - `static readonly Color Leaf`
+  - `static readonly Color Sand`
+  - `static readonly Color Wood`
+  - `static readonly Color Ink`
+  - `static readonly Color Paper`
+- `class SignalState.Editor.Builder`: collects flat-shaded faces with vertex colours and writes a Mesh.
+  - `Matrix4x4 Transform`
+  - `bool Inverted`: Reverse the winding of the faces that follow (for shapes listed inside-out).
+  - `void Face(Color col, params Vector3[] p)`: A flat polygon (convex; listed so that Cross(p1 - p0, p2 - p0) points outward).
+  - `int Vertex(Vector3 p, Vector3 n, Color col)`: A smooth vertex (terrain): add vertices, then triangles by index.
+  - `void Triangle(int a, int b, int c)`
+  - `void Box(Vector3 centre, Vector3 size, Color col, Color? top = null)`
+  - `void Gable(Vector3 baseCentre, float width, float depth, float rise, float thickness, Color roof, Color gable, bool ridgeAlongZ, int tileSeed = -1)`: A gable roof: ridge along x (gables at ±x) or along z when .
+  - `void Prism(Vector3 baseCentre, float radius, float height, int sides, Color col, float topScale = 1f, Color? cap = null, bool? smooth = null)`: An n-sided prism (posts, trunks, barrels), optionally tapering to .
+  - `void Blob(Vector3 centre, Vector3 radii, Color col, int seed, int segs = 12, int rings = 7, float lumps = 0.34f)`: A smooth, slightly lumpy ball (tree crowns, bushes): rounded normals, one flat colour.
+  - `void Bar(Vector3 from, Vector3 to, float thickness, Color col)`: A thin square bar between two points (rigging, braces, rails).
+  - `void Crate(Vector3 baseCentre, float size, Color col, float yaw = 0f)`: A wooden crate standing on , with corner posts and edge slats.
+  - `void Barrel(Vector3 baseCentre, float radius, float height, Color col)`: A barrel standing on : bulged staves and two dark hoops.
+  - `Mesh Save(string name)`
+- `struct SignalState.Editor.Win`
 
 **AudioLinker.cs**
 - `class SignalState.Editor.AudioLinker`: links generated or recorded audio files to the game: cue clips by file name into AudioCues.asset, voice lines by key into VoiceLines.asset, and sets import settings per kind.
@@ -419,6 +367,37 @@
   - `static void GenerateFromMenu()`: manual trigger from the menu; logs the result.
   - `static void Generate(bool log)`: build the markdown and write it if it changed.
 
+**FishersReachArt.cs**
+- `class SignalState.Editor.FishersReachArt`: the Fisher's Reach art pass (Art Bible §3–§7): art materials, prop prefabs, house variants, island terrain with beaches and hills, shore foam, piers, moored boats, trees, rocks, quay clutter, lamp posts and the banded...
+  - `const string Mats`
+  - `const string PrefabDir`
+  - `static readonly Vector3 LighthousePoint`
+  - `static Material Kit(string name, float outline, bool vertexColour = true, Color? emission = null, bool nightOnly = false, string shader = "SignalState/Toon")`
+  - `static void Materials()`: create or update every art material (house body uses M_House so HouseView's tint and saturation drive it).
+  - `static Material M(string name)`
+  - `static GameObject HouseRoot(Material lanternMat, Material shutterMat)`: the house prefab's art: body (variant 0), glowing windows, porch lantern and shutters, with the child names HouseView and HouseholdAuthoring look up.
+  - `static void ApplyVariant(HouseView view, int variant)`: give a placed house one of the variants (prefab override of the body and window meshes).
+  - `static void BuildPrefabs()`: the set-dressing prefabs (pier, dinghies, trees, rocks, quay clutter, lamp post).
+  - `static void BuildLandmarkPrefabs()`: the town landmark prefabs that places (meeting hall, windmill, net loft, well, market stall, net rack, quay).
+  - `static void BuildCoverPrefabs()`: the ground-cover prefabs (bushes, grass clumps, field fence) that scatters.
+  - `static GameObject Place(string prefab, Transform parent, Vector3 pos, Quaternion rot, float scale = 1f)`
+  - `static float[] Island(string name, Transform parent, Vector3 centre, float radius, IList<Vector3> flat, int seed)`: one island: terrain mesh (collider, not walkable for regime boats), foam band, and its record for dressing.
+  - `static void Dress(Transform parent, Vector3 centre, float[] coast, IList<Vector3> houses, int seed, bool pier)`: dress one island: a pier with moored dinghies and lamps facing the channel, quay clutter, lamp posts among the houses, trees on open ground and rocks on the shore.
+  - `static void GroundCover(Transform island, Vector3 centre, float[] coast, IList<Vector3> houses, int seed)`: scatter bushes (beside houses and in the open), clumps of long grass and a few lengths of field fence over one island, clear of houses and of the island's other dressing.
+  - `static int KindAt(Vector3 centre)`: which of the four Fisher's Reach island shapes stands at a position (ArtKit island kinds: 0 Lighthouse Point, 1 Gull Haven, 2 Netmakers' Row, 3 Kettle Isle).
+  - `static void BuildIsland(Transform world, string name, Vector3 centre, float radius, IList<Vector3> houses, int meshSeed, int dressSeed)`: build or rebuild one town island in the open scene: its shaped terrain with lanes, foam, dressing, ground cover and landmarks.
+  - `static void RebakeSeaNavMesh()`: bake the sea NavMesh the regime boats sail on again, after the islands' coasts have changed, and store it at the same asset path.
+  - `static void ReshapeIslands()`: give the islands of the open district scene their shapes (arms, spits, ridges, lanes) and landmarks without rebuilding the scene or moving a house.
+  - `static void AddColourDetails(GameObject house)`: add the three parts that appear as a home's colour returns (Art Bible §4.2) to a house root, and hand them to its HouseView.
+  - `static void AddWren(Transform boat)`: stand Wren on the Lantern's foredeck (a still figure until characters are rigged).
+  - `static void AddBoatFoam(Transform boat, float halfBeam, float sternZ, float bowZ)`: give a boat its foam: a wake of flat foam patches behind the stern and spray at the bow (Art Bible §11), driven by .
+  - `static void UpgradePrefabs()`: bring the saved house and boat prefabs up to the current art kit without rebuilding the scenes: colour-stage details on the house, Wren on the Lantern, wake and spray on every boat.
+  - `static void RefreshIslands()`: bring the open district scene up to the current art kit without rebuilding it: repaint every island's ground masks, switch the islands to the island material, and re-scatter the ground cover.
+  - `const string NightProfilePath`
+  - `static void PostFX(Camera cam)`: switch a world camera to the game's look: post-processing on (the base profile is the URP asset's default volume profile, PP_Base) and SMAA.
+  - `static Volume NightVolume()`: the global Volume with the night look (PP_Night); TimeOfDayLighting fades its weight in as night falls.
+  - `static void SkyDome(Camera cam)`: the banded sky dome that follows the camera (one per scene with a world camera).
+
 **HouseholdAuthoring.cs**
 - `class SignalState.Editor.HouseholdAuthoring`: Edit Mode tool that places a district's households as house prefabs, links each to its simulation household, and validates the result (Production Roadmap P0 "HouseholdAuthoring").
   - `const string HousePrefabPath`
@@ -429,6 +408,15 @@
   - `static List<HouseView> Place(DistrictInfo district, ulong seed, float innerRadius, float outerRadius)`: place one house per household around the constituency anchors (golden-angle spiral between two radii).
   - `static bool Validate(DistrictInfo district)`: check every household of the district has exactly one house, ids are in range, and houses stand on land.
 
+**InteriorArt.cs**
+- `class SignalState.Editor.InteriorArt`: modelled interiors in the Clear-Line Noir style (Art Bible §5, §7): room shells (plank floors, wainscot, beams, windows) and furniture, as vertex-coloured mesh assets.
+  - `static readonly Color Plaster`
+  - `static readonly Color Panel`
+  - `static readonly Color PlankA`
+  - `static readonly Color RegimeLow`
+  - `static readonly Color StoneA`
+- `enum SignalState.Editor.Style`: The three looks a room shell can have.
+
 **P0SceneBuilder.cs**
 - `class SignalState.Editor.P0SceneBuilder`: Edit Mode generator for the P0 grey-box: materials, prefabs, data assets and the Boot / Core / UI / District_FishersReach / Test_StyleTest / Test_LanternStress scenes.
   - `static void BuildAll()`
@@ -438,6 +426,27 @@
   - `const string Folder`
   - `static void CreateAll()`
 
+**StoreMedia.cs**
+- `class SignalState.Editor.StoreMedia`: store-page media from the running game (in-game shots only: user decision 2026-12-19): stills at Epic's sizes, the title logo, and the district's look (hour, lanterns).
+  - `const string OutDir`
+  - `const int OverlayLayer`
+  - `static readonly Color Amber`
+  - `static readonly Color Paper`
+  - `static string FullPath(string file)`
+  - `static void SetHour(float hour)`: stop the clock (no dawn, no autosave) and light the world for an hour (22+ = night).
+  - `static void ReleaseClock()`
+  - `static int SetSupport(float share)`: make a share of the district support Wren (colour returns, porch lanterns light), chosen evenly by house id.
+  - `static string Still(string file, int width, int height, Vector3 position, Vector3 lookAt, float fov, string title = null, string subtitle = null, float titleScale = 1f)`: render the game camera from a viewpoint to a file at an exact size (2× supersampled), optionally with the title lettering.
+  - `static string Logo(string file = "logo_960x540.png", int width = 960, int height = 540)`: the product logo: title lettering on a transparent background (Epic: 960×540 PNG).
+  - `static GameObject Lettering(Camera cam, int width, int height, string title, string subtitle, float scale, bool band)`: a canvas drawn by the given camera: title, subtitle and (for photos) a soft dark band behind them.
+  - `static void Style(TextMeshProUGUI t, string text, float size, Color colour, FontStyles style, float spacing)`
+  - `static void Stretch(RectTransform rt, float centreY, float height, float width)`: a full-width strip centred at a height (0 = bottom, 1 = top).
+  - `static Texture2D Render(Camera cam, int width, int height, int supersample, bool alpha)`: render a camera to a texture of the exact size; renders larger and filters down.
+- `class SignalState.Editor.CameraOverride` : `System.IDisposable`: take the main camera for a shot and give it back afterwards (Cinemachine brain off meanwhile).
+  - `CameraOverride(Camera cam, Vector3 position, Vector3 lookAt, float fov)`
+  - `void Place(Vector3 position, Vector3 lookAt, float fov)`
+  - `void Dispose()`
+
 **StoryCompiler.cs**
 - `class SignalState.Editor.StoryCompiler`: compiles the Ink story (SignalState.ink and its INCLUDEs) to SignalState.json, which the StoryDirector plays.
   - `const string InkFolder`
@@ -445,9 +454,24 @@
   - `const string JsonPath`
   - `static bool Compile()`
 
+**TrailerRecorder.cs**
+- `class SignalState.Editor.TrailerRecorder`: records a trailer from the running game, shot by shot, to an MP4 at Epic's carousel spec (1920×1080, 30 fps, H.264 + AAC stereo 48 kHz).
+- `class SignalState.Editor.Shot`: One shot: a camera move over , with the world's hour and support, an optional boat move and an optional caption or title card.
+  - `float seconds`
+  - `Vector3 camFrom, camTo, lookFrom, lookTo`
+  - `float fov`
+  - `float hour`
+  - `float supportFrom`
+  - `bool moveBoat`
+  - `Vector3 boatFrom, boatTo`
+  - `string caption`
+  - `string title, subtitle`
+  - `bool black`
+
 **VerticalSliceBuilder.cs**
 - `class SignalState.Editor.VerticalSliceBuilder`: Edit Mode generator for the P1 vertical slice. It runs the P0 grey-box build, then adds the story systems, the title screen, the settings menu, the Cinemachine chase camera, the Act I set pieces (lighthouse, cave, buo...
   - `static void BuildAll()`
+  - `static void BuildLandmarkInteriors()`: add the landmark interiors to a project that is already built, without rebuilding the other scenes: build Int_Landmarks, add it to the build list, and teach the Core scene's InteriorDirector its three spots.
 
 ## `Assets/_Game/Scripts/Narrative/`
 
@@ -465,11 +489,11 @@
 - `struct SignalState.Narrative.Entry`
 
 **InteriorDirector.cs**
-- `class SignalState.Narrative.InteriorDirector` : `MonoBehaviour`: shows interiors behind the story and the War Room: the lighthouse at night, the cell in custody, the interrogation room and the 2008 archive.
+- `class SignalState.Narrative.InteriorDirector` : `MonoBehaviour`: shows interiors behind the story and the War Room: the lighthouse at night, the cell in custody, the interrogation room, the 2008 archive, and the town landmarks (meeting hall, windmill, net loft).
 - `struct SignalState.Narrative.Mapping`
 
 **InteriorSet.cs**
-- `class SignalState.Narrative.InteriorSet` : `MonoBehaviour`: the camera spots of an interior scene (Int_Lighthouse, Int_InterrogationRoom, Int_Archive), by the names the story uses in #scene: tags.
+- `class SignalState.Narrative.InteriorSet` : `MonoBehaviour`: the camera spots of an interior scene (Int_Lighthouse, Int_InterrogationRoom, Int_Archive, Int_Landmarks), by the names the story uses in #scene: tags.
 - `struct SignalState.Narrative.Spot`
 
 **SetPieceDirector.cs**
@@ -1098,6 +1122,11 @@
   - `int apUsedTonight`
   - `bool loudNight`: A rally or leaflets were ordered tonight (the day is not "quiet" for Awareness).
   - `bool sleepingAboard`
+  - `float clockHour`: Hour of the day when the game was saved part-way through a day, or −1 for a dawn save (the day starts at its normal hour).
+  - `bool hasBoatPose`: True when , and hold where the Lantern was at a mid-day save.
+  - `float boatX`
+  - `float boatZ`
+  - `float boatHeading`: Compass heading in degrees (rotation about the vertical axis).
   - `CampaignResources resources`
   - `BoatState boat`
   - `string storyState`: Ink story state (JSON), saved with the campaign.
