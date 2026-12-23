@@ -1,0 +1,100 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="GameUI.uss" />
+    <ui:VisualElement name="settings" class="settings hidden">
+        <ui:VisualElement class="settings-box">
+            <ui:VisualElement class="settings-head">
+                <ui:Label name="set-title" text="PAUSED · SETTINGS" class="settings-title" />
+                <ui:Button name="set-resume" text="Resume (Esc)" class="btn-primary" />
+                <ui:Button name="set-quit" text="Save and quit to title" class="set-quit" />
+            </ui:VisualElement>
+            <ui:VisualElement class="set-tabs">
+                <ui:Button name="tab-0" text="Display" class="set-tab" />
+                <ui:Button name="tab-1" text="Graphics" class="set-tab" />
+                <ui:Button name="tab-2" text="Camera" class="set-tab" />
+                <ui:Button name="tab-3" text="Controls" class="set-tab" />
+                <ui:Button name="tab-4" text="Audio" class="set-tab" />
+                <ui:Button name="tab-5" text="Accessibility" class="set-tab" />
+                <ui:Button name="tab-6" text="Game" class="set-tab" />
+            </ui:VisualElement>
+            <ui:ScrollView name="set-scroll" class="settings-scroll">
+                <ui:VisualElement name="page-0" class="set-page">
+                    <ui:DropdownField name="set-windowmode" label="Display mode" />
+                    <ui:DropdownField name="set-resolution" label="Resolution" />
+                    <ui:Toggle name="set-vsync" label="V-Sync" />
+                    <ui:DropdownField name="set-framelimit" label="Frame-rate limit (V-Sync off)" />
+                    <ui:Slider name="set-brightness" label="Brightness" low-value="-1" high-value="1" show-input-field="true" />
+                    <ui:VisualElement name="set-confirm" class="set-confirm hidden">
+                        <ui:Label name="set-confirm-text" text="Keep these display settings?" class="set-confirm-text" />
+                        <ui:Button name="set-confirm-keep" text="Keep" class="btn-primary" />
+                        <ui:Button name="set-confirm-revert" text="Go back" class="set-quit" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="page-1" class="set-page">
+                    <ui:DropdownField name="set-quality" label="Preset" />
+                    <ui:Slider name="set-renderscale" label="Render scale" low-value="0.5" high-value="1" show-input-field="true" />
+                    <ui:DropdownField name="set-antialiasing" label="Anti-aliasing" />
+                    <ui:DropdownField name="set-shadows" label="Shadows" />
+                    <ui:Toggle name="set-postfx" label="Post-processing (bloom, vignette, colour grade)" />
+                    <ui:Label text="Ink outlines stay on at every preset. Brightness needs post-processing." class="set-note" />
+                </ui:VisualElement>
+                <ui:VisualElement name="page-2" class="set-page">
+                    <ui:Slider name="set-fov" label="Field of view" low-value="40" high-value="80" show-input-field="true" />
+                    <ui:Slider name="set-camdistance" label="Camera distance" low-value="0.7" high-value="1.5" show-input-field="true" />
+                    <ui:Slider name="set-mousesens" label="Look sensitivity: mouse" low-value="0.2" high-value="3" show-input-field="true" />
+                    <ui:Slider name="set-sticksens" label="Look sensitivity: stick" low-value="0.2" high-value="3" show-input-field="true" />
+                    <ui:Toggle name="set-inverty" label="Invert look: vertical" />
+                    <ui:Toggle name="set-invertx" label="Invert look: horizontal" />
+                    <ui:Toggle name="set-shake" label="Camera shake" />
+                    <ui:Toggle name="set-motion" label="Reduced motion" />
+                    <ui:Label text="Free look at sea: hold the right mouse button and move, or move the right stick. The camera swings back behind the boat when you let go." class="set-note" />
+                </ui:VisualElement>
+                <ui:VisualElement name="page-3" class="set-page">
+                    <ui:Label text="Click a binding, then press the new key or button. Esc cancels. A binding already in use is swapped." class="set-note" />
+                    <ui:VisualElement class="set-row"><ui:Label text="" class="set-label" /><ui:Label text="Keyboard / mouse" class="set-bind-head" /><ui:Label text="Gamepad" class="set-bind-head" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Drive ahead" class="set-label" /><ui:Button name="bind-Throttle-positive" text="?" class="set-bind" /><ui:Button name="pad-Throttle-positive" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Brake / reverse" class="set-label" /><ui:Button name="bind-Throttle-negative" text="?" class="set-bind" /><ui:Button name="pad-Throttle-negative" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Steer left" class="set-label" /><ui:Button name="bind-Steer-negative" text="?" class="set-bind" /><ui:Button name="pad-Steer" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Steer right" class="set-label" /><ui:Button name="bind-Steer-positive" text="?" class="set-bind" /><ui:Label text="" class="set-bind-none" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Speed notch up" class="set-label" /><ui:Button name="bind-GearUp" text="?" class="set-bind" /><ui:Button name="pad-GearUp" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Speed notch down" class="set-label" /><ui:Button name="bind-GearDown" text="?" class="set-bind" /><ui:Button name="pad-GearDown" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Sail up / down" class="set-label" /><ui:Button name="bind-ToggleSail" text="?" class="set-bind" /><ui:Button name="pad-ToggleSail" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Talk" class="set-label" /><ui:Button name="bind-Interact" text="?" class="set-bind" /><ui:Button name="pad-Interact" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Radio desk / go on air" class="set-label" /><ui:Button name="bind-Broadcast" text="?" class="set-bind" /><ui:Button name="pad-Broadcast" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Repeat last broadcast" class="set-label" /><ui:Button name="bind-RepeatBroadcast" text="?" class="set-bind" /><ui:Button name="pad-RepeatBroadcast" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Gadget 1" class="set-label" /><ui:Button name="bind-Gadget1" text="?" class="set-bind" /><ui:Button name="pad-Gadget1" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Gadget 2" class="set-label" /><ui:Button name="bind-Gadget2" text="?" class="set-bind" /><ui:Button name="pad-Gadget2" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Tea with honey" class="set-label" /><ui:Button name="bind-UseTea" text="?" class="set-bind" /><ui:Button name="pad-UseTea" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Opinion lens" class="set-label" /><ui:Button name="bind-ToggleLens" text="?" class="set-bind" /><ui:Button name="pad-ToggleLens" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="End the day" class="set-label" /><ui:Button name="bind-EndDay" text="?" class="set-bind" /><ui:Button name="pad-EndDay" text="?" class="set-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Free look (hold)" class="set-label" /><ui:Button name="bind-LookHold" text="?" class="set-bind" /><ui:Label text="" class="set-bind-none" /></ui:VisualElement>
+                        <ui:VisualElement class="set-row"><ui:Label text="Pause / back" class="set-label" /><ui:Label text="" class="set-bind-none" /><ui:Button name="pad-Back" text="?" class="set-bind" /></ui:VisualElement>
+                    <ui:Slider name="set-deadzone" label="Stick dead zone" low-value="0.05" high-value="0.4" show-input-field="true" />
+                    <ui:Toggle name="set-toggle" label="Toggle instead of hold (drive ahead stays on)" />
+                </ui:VisualElement>
+                <ui:VisualElement name="page-4" class="set-page">
+                    <ui:Slider name="set-master" label="Master" low-value="0" high-value="1" show-input-field="true" />
+                    <ui:Slider name="set-music" label="Music" low-value="0" high-value="1" show-input-field="true" />
+                    <ui:Slider name="set-effects" label="Effects" low-value="0" high-value="1" show-input-field="true" />
+                    <ui:Slider name="set-voice" label="Voice" low-value="0" high-value="1" show-input-field="true" />
+                </ui:VisualElement>
+                <ui:VisualElement name="page-5" class="set-page">
+                    <ui:Toggle name="set-subtitles" label="Subtitles" />
+                    <ui:Toggle name="set-speakers" label="Speaker names" />
+                    <ui:Slider name="set-textscale" label="Text size" low-value="0.75" high-value="2" show-input-field="true" />
+                    <ui:Toggle name="set-dyslexia" label="Dyslexia-friendly font" />
+                    <ui:Toggle name="set-contrast" label="High-contrast UI" />
+                    <ui:DropdownField name="set-colourblind" label="Colour-blind palette" />
+                    <ui:Slider name="set-outline" label="Ink outline width" low-value="0" high-value="2" show-input-field="true" />
+                    <ui:Toggle name="set-relaxed" label="Relaxed timers (timed scenes wait for you)" />
+                </ui:VisualElement>
+                <ui:VisualElement name="page-6" class="set-page">
+                    <ui:Toggle name="set-focus" label="Pause when the window loses focus" />
+                    <ui:Label text="Difficulty is chosen when a new tape starts and cannot be changed here." class="set-note" />
+                </ui:VisualElement>
+            </ui:ScrollView>
+            <ui:VisualElement class="settings-foot">
+                <ui:Button name="set-defaults" text="Restore defaults for this tab" class="set-quit" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

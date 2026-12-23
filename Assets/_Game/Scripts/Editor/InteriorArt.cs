@@ -179,21 +179,44 @@ namespace SignalState.Editor
             return b.Save("Int_" + name);
         }
 
-        /// <summary>Purpose: the station chart on the map table: paper, the four islands of Fisher's Reach, pins and a ruler.</summary>
+        /// <summary>Where a seat of Fisher's Reach sits on the chart, from the table's centre (seats in the district's order: north-west, north-east, south-west, south-east).</summary>
+        public static Vector3 ChartSeat(int seat) => new Vector3(seat % 2 == 0 ? -0.5f : 0.5f, 0f, seat < 2 ? 0.32f : -0.32f);
+
+        /// <summary>Purpose: the station chart on the map table: paper, the sea, the four islands of Fisher's Reach with their channels, the lighthouse mark and a brass ruler.</summary>
+        /// <remarks>Notes: the seat flags are separate objects (<see cref="SeatFlag"/>) so the War Room table can colour them.</remarks>
         public static Mesh Chart()
         {
             var b = new ArtKit.Builder();
             b.Box(new Vector3(0f, 0.005f, 0f), new Vector3(2.4f, 0.01f, 1.5f), ArtKit.Paper);
             b.Box(new Vector3(0f, 0.008f, 0f), new Vector3(2.2f, 0.004f, 1.3f), C(0.72f, 0.82f, 0.86f));
-            var isl = new[] { new Vector3(-0.5f, 0f, 0.32f), new Vector3(0.5f, 0f, 0.32f), new Vector3(-0.5f, 0f, -0.32f), new Vector3(0.5f, 0f, -0.32f) };
             for (int i = 0; i < 4; i++)
             {
-                b.Prism(isl[i] + Vector3.up * 0.01f, 0.3f, 0.004f, 9, C(0.86f, 0.79f, 0.6f));
-                b.Prism(isl[i] + Vector3.up * 0.014f, 0.22f, 0.004f, 9, C(0.56f, 0.62f, 0.38f));
-                b.Prism(isl[i] + new Vector3(0.08f, 0.02f, 0.05f), 0.015f, 0.06f, 5, i == 0 ? ArtKit.Amber : ArtKit.SignalRed);
+                Vector3 at = ChartSeat(i);
+                b.Prism(at + Vector3.up * 0.01f, 0.3f, 0.004f, 11, C(0.86f, 0.79f, 0.6f));              // sand
+                b.Prism(at + Vector3.up * 0.014f, 0.24f, 0.012f, 11, C(0.56f, 0.62f, 0.38f));           // land, raised a little
+                b.Prism(at + new Vector3(-0.06f, 0.026f, 0.03f), 0.12f, 0.012f, 9, C(0.5f, 0.57f, 0.36f));
+                for (int h = 0; h < 5; h++)                                                               // a few houses, as on a model
+                {
+                    float a = h * 1.26f + i;
+                    b.Box(at + new Vector3(Mathf.Cos(a) * 0.14f, 0.036f, Mathf.Sin(a) * 0.14f), new Vector3(0.035f, 0.03f, 0.03f), C(0.78f, 0.76f, 0.72f));
+                }
             }
-            b.Box(new Vector3(0.7f, 0.016f, -0.55f), new Vector3(0.6f, 0.008f, 0.06f), Brass);
+            b.Box(new Vector3(0f, 0.011f, 0f), new Vector3(0.012f, 0.002f, 1.25f), C(0.5f, 0.62f, 0.7f)); // the two channels, drawn as sounding lines
+            b.Box(new Vector3(0f, 0.011f, 0f), new Vector3(2.1f, 0.002f, 0.012f), C(0.5f, 0.62f, 0.7f));
+            b.Prism(new Vector3(-0.78f, 0.03f, 0.5f), 0.018f, 0.1f, 6, Color.white);                      // the lighthouse
+            b.Prism(new Vector3(-0.78f, 0.13f, 0.5f), 0.022f, 0.02f, 6, ArtKit.Amber);
+            b.Box(new Vector3(0.7f, 0.016f, -0.6f), new Vector3(0.6f, 0.008f, 0.06f), Brass);
             return b.Save("Int_Chart");
+        }
+
+        /// <summary>Purpose: a seat's flag for the War Room table: a pin with a pennant. All white, so the table's behaviour can tint it.</summary>
+        public static Mesh SeatFlag()
+        {
+            var b = new ArtKit.Builder();
+            b.Prism(Vector3.zero, 0.008f, 0.2f, 6, Color.white);
+            b.Box(new Vector3(0.05f, 0.165f, 0f), new Vector3(0.1f, 0.06f, 0.006f), Color.white);
+            b.Prism(Vector3.zero, 0.02f, 0.008f, 8, Color.white);
+            return b.Save("Int_SeatFlag");
         }
 
         /// <summary>Purpose: the pirate transmitter desk: desk, valve radio with grille and knobs, microphone, headphones, wire to the ceiling.</summary>

@@ -32,6 +32,28 @@ namespace SignalState.Regime
         /// <summary>0..1, for the "?" / "!" icon and the Seize meter UI.</summary>
         public float Suspicion => _suspicion;
         public float SeizeProgress => _seize;
+        /// <summary>Set by the dispatcher during a Lockdown: sight alone starts a patrol well on the way to a chase (GDD §6.5).</summary>
+        public bool LockdownAlert { get; set; }
+
+        private Vector3 _post;
+        private bool _holdingPost;
+
+        /// <summary>Purpose: leave the route and sit at a position (a district exit during a Lockdown) until <see cref="ReleasePost"/>.</summary>
+        /// <remarks>Notes: sighting, chasing and searching still work from the post; the patrol goes back to it afterwards.</remarks>
+        public void HoldPost(Vector3 position)
+        {
+            _post = position;
+            _holdingPost = true;
+            if (State == PatrolState.Patrol && _agent.isOnNavMesh) _agent.SetDestination(position);
+        }
+
+        /// <summary>Purpose: go back to the route after <see cref="HoldPost"/>.</summary>
+        public void ReleasePost()
+        {
+            if (!_holdingPost) return;
+            _holdingPost = false;
+            if (State == PatrolState.Patrol && waypoints != null && waypoints.Length > 0 && _agent.isOnNavMesh) _agent.SetDestination(waypoints[_waypoint].position);
+        }
 
         public void Configure(GameSession s, Transform[] route, MonoBehaviour target, HouseRegistry registry, Transform light)
         {
@@ -137,13 +159,22 @@ namespace SignalState.Regime
             {
                 case PatrolState.Patrol:
                     _agent.speed = T.patrolSpeed;
-                    if (waypoints != null && waypoints.Length > 0 && _agent.isOnNavMesh && !_agent.pathPending && _agent.remainingDistance < 2f)
+                    if (_holdingPost)
+                    {
+                        if (_agent.isOnNavMesh && !_agent.pathPending && (_agent.destination - _post).sqrMagnitude > 9f) _agent.SetDestination(_post);
+                    }
+                    else if (waypoints != null && waypoints.Length > 0 && _agent.isOnNavMesh && !_agent.pathPending && _agent.remainingDistance < 2f)
                     {
                         _waypoint = (_waypoint + 1) % waypoints.Length;
                         _agent.SetDestination(waypoints[_waypoint].position);
                     }
-                    if (see || hear) { State = PatrolState.Suspicious; if (hear && !see) _lastKnown = _target.Position; }
                     _suspicion = Mathf.Max(0f, _suspicion - dt * 0.3f);
+                    if (see || hear)
+                    {
+                        State = PatrolState.Suspicious;
+                        if (hear && !see) _lastKnown = _target.Position;
+                        if (see && LockdownAlert) _suspicion = Mathf.Max(_suspicion, T.lockdownSuspicionStart);
+                    }
                     break;
                 case PatrolState.Suspicious:
                     _agent.speed = T.patrolSpeed * 0.5f;

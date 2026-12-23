@@ -37,7 +37,10 @@ namespace SignalState.Boat
             rb.linearVelocity *= 0.1f;
             var res = session.Runner.Campaign.State.resources;
             res.fuel = Mathf.Max(0f, res.fuel - session.Tuning.boat.reefFuelCost);
+            var campaign = session.Runner.Campaign;
+            bool tow = campaign.DamageHull(campaign.Config.boat.reefHullDamage);
             Scraped?.Invoke();
+            if (tow) session.Runner.TowHome();
         }
     }
 }

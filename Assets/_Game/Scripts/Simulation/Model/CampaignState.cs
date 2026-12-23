@@ -55,6 +55,9 @@ namespace SignalState.Simulation
         public List<string> storyQueue = new List<string>();
         /// <summary>Presentation tags still in force in the open scene ("key:value": fog, sail, scene, duel), replayed on load.</summary>
         public List<string> storyTags = new List<string>();
+        /// <summary>The line that was on screen when the game was saved (raw Ink text) and its tags, so a continued tape shows it again instead of skipping to the next.</summary>
+        public string storyLine = "";
+        public List<string> storyLineTags = new List<string>();
         /// <summary>HUD objective line set by the story.</summary>
         public string objective = "";
         /// <summary>Extra War Room actions tonight (e.g. a note smuggled out of custody, GDD §10.6).</summary>
@@ -71,6 +74,9 @@ namespace SignalState.Simulation
         public List<Quote> quotes = new List<Quote>();
         /// <summary>Ids of salvage already picked up (authored pickups stay gone after a load).</summary>
         public List<string> salvageTaken = new List<string>();
+        /// <summary>The last Sunday newspaper poll Wren has read (GDD §9.3), or null before the first; the War Room table shows it.</summary>
+        public List<PollRow> lastNewspaper;
+
         /// <summary>Messages for today's telegrams and newspaper; cleared at dawn.</summary>
         public List<string> log = new List<string>();
         public int nextClaimId;

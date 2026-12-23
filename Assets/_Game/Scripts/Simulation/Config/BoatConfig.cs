@@ -36,5 +36,22 @@ namespace SignalState.Simulation
         /// <summary>Correcting a misquote (GDD §6.7): Integrity gain, and Trust gain in that district (proposed).</summary>
         public float correctionIntegrity = 2f;
         public float correctionTrust = 2f;
+
+        // Hull (GDD §7.1 Condition, §7.5).
+        public float hullMax = 100f;
+        /// <summary>Below this the hull leaks and the boat is slower.</summary>
+        public float hullLeakBelow = 30f;
+        public float hullLeakSpeedFactor = 0.7f;
+        /// <summary>Hull lost to a reef and to a mine (proposed: the GDD names the causes, not the amounts).</summary>
+        public float reefHullDamage = 15f;
+        public float mineHullDamage = 40f;
+        /// <summary>Hull module level 1: share of reef and mine damage it takes off (GDD §7.5: +20% resistance).</summary>
+        public float hullModuleResistance = 0.2f;
+        /// <summary>Ironwood Planking (Hull module level 3): mine and reef damage factor (GDD §7.5: −50%).</summary>
+        public float ironwoodDamageFactor = 0.5f;
+        /// <summary>Parts for a night's hull repair at the Lighthouse (proposed).</summary>
+        public int hullRepairParts = 10;
+        /// <summary>What the yard patches a towed boat up to when there are no Parts for a repair (proposed: the leak line, so the boat can sail but stays slow).</summary>
+        public float hullTowPatch = 30f;
     }
 }

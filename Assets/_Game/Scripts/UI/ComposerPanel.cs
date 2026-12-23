@@ -19,7 +19,7 @@ namespace SignalState.UI
         [SerializeField] private HudPanel hud;
         [SerializeField] private InputActionAsset actions;
 
-        private VisualElement _panel, _cards, _foot, _onAir, _onAirFill, _local, _voices, _voiceRow;
+        private VisualElement _panel, _cards, _foot, _onAir, _onAirFill, _local, _voices, _voiceRow, _corrections, _correctRow;
         private Label _preview, _status, _onAirText;
         private readonly Dictionary<Issue, Button> _issueCards = new Dictionary<Issue, Button>();
         private readonly Dictionary<Tone, Button> _toneCards = new Dictionary<Tone, Button>();
@@ -47,6 +47,8 @@ namespace SignalState.UI
             _local = root.Q("cmp-local");
             _voices = root.Q("cmp-voices");
             _voiceRow = root.Q("voice-row");
+            _corrections = root.Q("cmp-corrections");
+            _correctRow = root.Q("correct-row");
             _preview = root.Q<Label>("cmp-preview");
             _status = root.Q<Label>("cmp-status");
             foreach (Issue i in System.Enum.GetValues(typeof(Issue)))
@@ -149,6 +151,21 @@ namespace SignalState.UI
                 b.AddToClassList("card"); _voices.Add(b);
                 voices++;
             }
+            // The Correction card for each claim still in the Fact Desk's file (GDD §6.4).
+            _corrections.Clear();
+            bool stillThere = false;
+            foreach (var claim in s.claims)
+            {
+                if (!FactDesk.InFile(claim)) continue;
+                int id = claim.id;
+                if (id == _plan.correctionOf) stillThere = true;
+                var b = new Button(() => { _plan.correctionOf = _plan.correctionOf == id ? -1 : id; Refresh(); })
+                    { text = $"Retract the {claim.kind.ToString().ToLowerInvariant()} of day {claim.dayAired}", name = "fix-" + id };
+                b.AddToClassList("card"); b.AddToClassList("card-local");
+                _corrections.Add(b);
+            }
+            if (!stillThere) _plan.correctionOf = -1;
+            _correctRow.EnableInClassList("hidden", _corrections.childCount == 0);
             _voiceRow.EnableInClassList("hidden", voices == 0);
             if (voices == 0) { _plan.voice = VoiceSource.Wren; _plan.influencer = -1; }
             _panel.RemoveFromClassList("hidden");
@@ -175,6 +192,9 @@ namespace SignalState.UI
         private void Refresh()
         {
             var s = session.Runner.Campaign.State;
+            // A correction is a Short broadcast that carries nothing else.
+            if (_plan.correctionOf >= 0) { _plan.length = BroadcastLength.Short; _plan.evidence.Clear(); }
+            foreach (var b in _corrections.Children()) b.EnableInClassList("card-on", b.name == "fix-" + _plan.correctionOf);
             foreach (var kv in _issueCards) kv.Value.EnableInClassList("card-on", _plan.localIssue < 0 && _plan.issue == kv.Key);
             foreach (var b in _local.Children()) b.EnableInClassList("card-on", b.name == "loc-" + _plan.localIssue);
             foreach (var kv in _toneCards) kv.Value.EnableInClassList("card-on", _plan.tone == kv.Key);
@@ -201,7 +221,8 @@ namespace SignalState.UI
             var s = c.State;
             string reason = c.CanBroadcast(_plan, _station.DistrictIndex);
             var b = c.Config.broadcast;
-            _status.text = reason.Length > 0 ? reason : (_plan.OnlyTrueClaims ? "" : "Unverified claims: the Fact Desk may check them.");
+            _status.text = reason.Length > 0 ? reason : _plan.correctionOf >= 0 ? "Correction: the claim leaves the Fact Desk's file. Homes in range give back what it won; Integrity rises."
+                : (_plan.OnlyTrueClaims ? "" : "Unverified claims: the Fact Desk may check them.");
             var reach = _station.CurrentReach();
             var preview = _station.Preview(_plan);
             var sb = new StringBuilder();
@@ -218,14 +239,14 @@ namespace SignalState.UI
         private static BroadcastPlan Copy(BroadcastPlan p) => new BroadcastPlan
         {
             issue = p.issue, localIssue = p.localIssue, tone = p.tone, evidence = new List<EvidenceKind>(p.evidence),
-            voice = p.voice, influencer = p.influencer, length = p.length,
+            voice = p.voice, influencer = p.influencer, length = p.length, correctionOf = p.correctionOf,
         };
 
         private void Air()
         {
             if (_station == null) return;
             var plan = Copy(_plan);
-            plan.text = $"{plan.tone} words on {(plan.localIssue >= 0 ? "a local issue" : plan.issue.ToString())}";
+            plan.text = plan.correctionOf >= 0 ? "a correction" : $"{plan.tone} words on {(plan.localIssue >= 0 ? "a local issue" : plan.issue.ToString())}";
             string reason = _station.StartAir(plan);
             if (reason.Length > 0) { _status.text = reason; return; }
         }
@@ -250,7 +271,7 @@ namespace SignalState.UI
             _panel.RemoveFromClassList("hidden");
             ShowCards(false);
             _status.text = "";
-            _onAirText.text = $"ON AIR · {plan.tone} · {(plan.localIssue >= 0 ? "local issue" : plan.issue.ToString())} · {plan.length}. Keep houses inside the ring until it ends.";
+            _onAirText.text = plan.correctionOf >= 0 ? "ON AIR · A correction. Keep the homes that heard the claim inside the ring until it ends." : $"ON AIR · {plan.tone} · {(plan.localIssue >= 0 ? "local issue" : plan.issue.ToString())} · {plan.length}. Keep houses inside the ring until it ends.";
         }
 
         private void OnAirEnded(BroadcastResult result, List<HouseDelta> deltas) => Close();

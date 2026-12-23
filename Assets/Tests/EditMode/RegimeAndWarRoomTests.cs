@@ -97,6 +97,87 @@ namespace SignalState.Tests
         }
 
         [Test]
+        public void Retract_TakesTheClaimOutOfTheFile_AndOnlyTakesBackWhatItGave()
+        {
+            var camp = SimTestUtil.NewCampaign();
+            var s = camp.State;
+            var reach = ReachModel.ForConstituency(s, 0);
+            s.resources.evidence[(int)EvidenceKind.Fabrication] = 1;
+            var lie = new BroadcastPlan { length = BroadcastLength.Standard };
+            lie.evidence.Add(EvidenceKind.Fabrication);
+            Assert.IsTrue(camp.Broadcast(lie, reach, 0).success);
+            var claim = s.claims[s.claims.Count - 1];
+            int heard = claim.households[0];
+            float given = claim.supportGiven[0];
+            float support = s.households[heard].support, trust = s.households[heard].trust, integrity = s.integrity;
+
+            var fix = new BroadcastPlan { length = BroadcastLength.Standard, correctionOf = claim.id };
+            Assert.AreNotEqual("", camp.CanBroadcast(fix, 0), "a correction must be Short");
+            fix.length = BroadcastLength.Short;
+            var result = camp.Broadcast(fix, reach, 0);
+            Assert.IsTrue(result.success && result.retracted);
+            Assert.IsFalse(FactDesk.InFile(claim));
+            Assert.AreEqual(SimMath.ClampSupport(support - given), s.households[heard].support, 0.01f, "it loses what the claim gave, no more");
+            Assert.AreEqual(trust + camp.Config.broadcast.retractTrust, s.households[heard].trust, 0.01f);
+            Assert.AreEqual(integrity + 3f, s.integrity, 0.01f, "GDD §6.3: +3");
+            Assert.AreNotEqual("", camp.CanBroadcast(fix, 0), "a claim can be retracted once");
+            s.day = 20;
+            Assert.AreEqual(0, FactDesk.RunChecks(s, camp.Config, new SimRandom(1)), "a retracted claim is never checked");
+        }
+
+        [Test]
+        public void Bury_FactsOnTheSameIssue_LowerTheChanceTenPointsEach()
+        {
+            var camp = SimTestUtil.NewCampaign();
+            var s = camp.State;
+            var reach = ReachModel.ForConstituency(s, 0);
+            s.resources.evidence[(int)EvidenceKind.Fabrication] = 1;
+            s.resources.evidence[(int)EvidenceKind.Fact] = 3;
+            var lie = new BroadcastPlan { issue = Issue.Jobs, length = BroadcastLength.Short };
+            lie.evidence.Add(EvidenceKind.Fabrication);
+            camp.Broadcast(lie, reach, 0);
+            var claim = s.claims[s.claims.Count - 1];
+            Assert.AreEqual(0.60f, FactDesk.ExposureChance(s, camp.Config, claim), 0.0001f);
+
+            var otherIssue = new BroadcastPlan { issue = Issue.Peace, length = BroadcastLength.Short };
+            otherIssue.evidence.Add(EvidenceKind.Fact);
+            Assert.AreEqual(0, camp.Broadcast(otherIssue, reach, 0).claimsBuried, "another issue buries nothing");
+
+            var elsewhere = new BroadcastPlan { issue = Issue.Jobs, length = BroadcastLength.Short };
+            elsewhere.evidence.Add(EvidenceKind.Fact);
+            int far = s.districts[1].firstConstituency;
+            Assert.AreEqual(0, camp.Broadcast(elsewhere, ReachModel.ForConstituency(s, far), 1).claimsBuried, "homes that never heard the claim's constituency bury nothing");
+
+            var same = new BroadcastPlan { issue = Issue.Jobs, length = BroadcastLength.Short };
+            same.evidence.Add(EvidenceKind.Fact);
+            s.voice = 100f;
+            Assert.AreEqual(1, camp.Broadcast(same, reach, 0).claimsBuried);
+            Assert.AreEqual(0.50f, FactDesk.ExposureChance(s, camp.Config, claim), 0.0001f);
+            claim.buried = 9;
+            Assert.AreEqual(0.10f, FactDesk.ExposureChance(s, camp.Config, claim), 0.0001f, "never below the floor");
+        }
+
+        [Test]
+        public void Hardline_ASurvivorIsReopenedOnce_ThenGoesCold()
+        {
+            var camp = SimTestUtil.NewCampaign(7, Difficulty.Hardline);
+            var s = camp.State;
+            Assert.IsTrue(camp.Config.broadcast.factDeskReopenSurvivors);
+            s.day = 20;
+            camp.Config.broadcast.factDeskMinChance = 0.0001f;
+            camp.Config.broadcast.factDeskFabricationChance = 0.0001f;
+            s.claims.Add(new AiredClaim { id = 0, kind = EvidenceKind.Fabrication, dayAired = 20, households = new[] { 0 }, supportGiven = new[] { 5f } });
+            FactDesk.RunChecks(s, camp.Config, new SimRandom(1), 2);
+            Assert.IsTrue(FactDesk.InFile(s.claims[0]) && s.claims[0].reopened, "it survived and stays for one more roll, but not on the same night");
+            s.day = 21;
+            FactDesk.RunChecks(s, camp.Config, new SimRandom(1));
+            Assert.IsTrue(s.claims[0].cold, "the second survival closes the file");
+
+            var normal = SimTestUtil.NewCampaign();
+            Assert.IsFalse(normal.Config.broadcast.factDeskReopenSurvivors);
+        }
+
+        [Test]
         public void Exposure_TakesBackTheSupport_AndCostsTrustAndIntegrity()
         {
             var camp = SimTestUtil.NewCampaign();

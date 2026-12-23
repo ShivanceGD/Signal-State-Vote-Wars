@@ -39,17 +39,20 @@ namespace SignalState.UI
             _open = map.FindAction("Interact", true);
             _endDay = map.FindAction("EndDay", true);
             _tea = map.FindAction("UseTea", true);
-            session.WhenReady(r => { r.Captured += OnCaptured; r.Broadcasted += OnBroadcast; });
+            session.WhenReady(r => { r.Captured += OnCaptured; r.Broadcasted += OnBroadcast; r.Towed += OnTowed; });
         }
 
         private void OnSalvage(int parts) => ShowMessage($"Salvage hauled aboard: +{parts} Parts.", 3.5f);
-        private void OnReef() => ShowMessage("Scraped a reef! The Lantern lurches; fuel spent on repairs.", 4f);
+        private void OnReef() => ShowMessage("Scraped a reef! The Lantern lurches; the hull takes it and fuel is spent on repairs.", 4f);
+        private void OnMine() => ShowMessage("A mine! The blast throws the Lantern back and opens her seams.", 5f);
+        private void OnTowed() => ShowMessage("The hull has given out. A fishing boat takes the Lantern in tow; the day is lost.", 8f);
 
         private void OnDisable()
         {
             SignalState.Boat.SalvagePickup.Taken -= OnSalvage;
             SignalState.Boat.ReefHazard.Scraped -= OnReef;
-            if (session.Runner != null) { session.Runner.Captured -= OnCaptured; session.Runner.Broadcasted -= OnBroadcast; }
+            SignalState.Boat.SeaMine.Struck -= OnMine;
+            if (session.Runner != null) { session.Runner.Captured -= OnCaptured; session.Runner.Broadcasted -= OnBroadcast; session.Runner.Towed -= OnTowed; }
         }
 
         public void ShowMessage(string text, float seconds = 6f)
@@ -63,7 +66,9 @@ namespace SignalState.UI
         private void OnBroadcast(BroadcastResult r, Vector3 from, int district)
         {
             string df = r.lockdown ? " LOCKDOWN: the area is sealed for the day." : r.dfBoats == 2 ? " Two DF boats are coming." : r.dfBoats == 1 ? " A DF boat is heading this way." : "";
-            ShowMessage($"On air: {r.householdsReached} households heard it. Heat {r.heatAfter:0}.{df}");
+            string what = r.retracted ? $"Correction aired: the claim is out of the Fact Desk's file; {r.householdsReached} households heard it."
+                : $"On air: {r.householdsReached} households heard it." + (r.claimsBuried > 0 ? $" Buried {r.claimsBuried} older claim(s) under the facts." : "");
+            ShowMessage($"{what} Heat {r.heatAfter:0}.{df}");
         }
 
         private void FindBoat()
@@ -75,6 +80,7 @@ namespace SignalState.UI
             if (_gadgets != null) _gadgets.Fired += msg => ShowMessage(msg, 4f);
             SignalState.Boat.SalvagePickup.Taken += OnSalvage;
             SignalState.Boat.ReefHazard.Scraped += OnReef;
+            SignalState.Boat.SeaMine.Struck += OnMine;
         }
 
         private VisualElement _hudRoot;
@@ -157,7 +163,9 @@ namespace SignalState.UI
             float anticipation = runner.Campaign.Anticipation(d);
             _heat.text = $"Heat {s.districts[d].heat:0}" + (s.districts[d].lockdown ? " LOCKDOWN" : "") + (anticipation > 1f ? $" · Anticipation ×{anticipation:0.0}" : "") + (s.wantedDays > 0 ? $" · WANTED {s.wantedDays}d" : "");
             _awareness.text = $"Awareness {s.awareness:0} ({runner.Campaign.Stance})";
-            _fuel.text = $"Fuel {s.resources.fuel:0}";
+            // Hull shows only when it matters (GDD §7.1).
+            var boatConfig = runner.Campaign.Config.boat;
+            _fuel.text = $"Fuel {s.resources.fuel:0}" + (s.boat.hull < boatConfig.hullMax ? $" · Hull {s.boat.hull:0}" + (runner.Campaign.Leaking ? " LEAKING" : "") : "");
             if (_boatCtl != null)
                 _boat.text = $"{_boatCtl.DriveName} · sail {(_boatCtl.SailUp ? $"up ({_boatCtl.SailEfficiency * 100f:0}% wind)" : "down")} · speed {_boatCtl.Speed:0.0} · noise {_boatCtl.NoiseRadius:0} m"
                              + (s.custodyDaysLeft > 0 ? $" · in custody {s.custodyDaysLeft} day(s)" : "")

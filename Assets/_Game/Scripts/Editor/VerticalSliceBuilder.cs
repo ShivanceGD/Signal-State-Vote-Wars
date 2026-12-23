@@ -333,6 +333,7 @@ namespace SignalState.Editor
             go.AddComponent<AudioSource>().playOnAwake = false;
             var clicks = go.AddComponent<UiSounds>();
             Set(clicks, "document", doc); Set(clicks, "session", session); Set(clicks, "cues", AssetDatabase.LoadAssetAtPath<AudioCueLibrary>(AudioLinker.CuesPath));
+            SettingsSceneSetup.UI();
             SaveOpen(s);
         }
 
@@ -354,6 +355,7 @@ namespace SignalState.Editor
             // A plain camera so the title has a dark background before the district loads.
             var cam = new GameObject("TitleCamera").AddComponent<Camera>();
             cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.055f, 0.05f, 0.063f); cam.cullingMask = 0; cam.depth = -10;
+            SettingsSceneSetup.Boot();
             SaveOpen(s);
         }
 
@@ -515,6 +517,9 @@ namespace SignalState.Editor
             var composer = chase.gameObject.AddComponent<CinemachineRotationComposer>();
             composer.TargetOffset = new Vector3(0f, 0f, 8f);
             composer.Damping = new Vector2(0.4f, 0.4f);
+            SettingsSceneSetup.District();
+            RegimeSceneSetup.District(0);
+            CastSceneSetup.District();
             SaveOpen(s);
         }
 
@@ -560,6 +565,7 @@ namespace SignalState.Editor
                 PointLight(room, new Vector3(2.2f, 1.6f, 2.2f), new Color(0.6f, 0.8f, 1f), 3f, 0.8f);
                 var cam = Vcam("CM_WarRoom", room, room.position + new Vector3(-2.6f, 3.2f, -3.6f), room.position + new Vector3(0.4f, 0.8f, 0.6f));
                 room.gameObject.AddComponent<InteriorSet>().Configure(new[] { Spot("lighthouse", cam) });
+                CastSceneSetup.Lighthouse();
                 EditorSceneManager.SaveScene(s, $"{Scenes}/Int_Lighthouse.unity");
             }
             if (build.Contains("Int_InterrogationRoom"))

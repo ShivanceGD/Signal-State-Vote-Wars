@@ -35,6 +35,10 @@ The repository began as a jam game, "Vote Wars": main menu, three levels, one bo
 - **Heat** cools in real time: `CampaignRunner.Update` → `Campaign.CoolHeat(seconds, PresentDistrict)`; the boat sets `PresentDistrict`. **Story saves:** `StoryDirector.WriteSave` stores the open knot, what it waits for, the queue and the sticky tags (fog, sail, scene, duel); `SetPieceDirector` replays them after a load.
 - **Graphics tiers:** `GraphicsQuality` (Low / Medium / High) in `GameSettings`; `SettingsApplier` switches the Unity quality level of the same name (High = "PC"). `QualityTierSetup` (Editor) makes `Settings/PC_Low_RPAsset` and `PC_Medium_RPAsset`; all tiers share `PC_Renderer`.
 - **Boat refits:** `Boat/BoatRefitVisuals` switches the prefab's `Refit1..3` children (and the bow lantern glass) on by `BoatState.refit`; meshes from `ArtKit.LanternRefit`. Also new in the kit: `Wreck`, `SearchlightTower` (prefabs in `Prefabs/Art/`).
+- **Settings** (GDD §18.3): `Core/GameSettings` (+ `SettingsTab`, `WindowMode`, `AntiAliasingMode`, `ShadowLevel`) saved as `settings.json`; `UI/SettingsPanel` (seven tabs in `SettingsMenu.uxml`, used by the title and the pause menu; rebinding through Input System overrides) and `UI/SettingsApplier` (display, quality level, URP asset render scale and shadow distance, camera AA and post-processing, brightness through the `SettingsVolume` in the UI scene; the Boot copy has `applyGraphics` off). `Boat/ChaseCameraControl` applies FOV, distance and free look to `CM_Chase`. `Editor/SettingsSceneSetup` puts these objects in the saved scenes.
+- **Regime in the world:** `Regime/SearchlightTower` (sweeps, raises `Spotted`), `Regime/RegimeDispatcher` (one per district: Heat ≥ 70 sends the nearest cutter and turns the towers; Lockdown holds every boat at a `LockdownPost_*` until dawn; a tower sighting sends one cutter). `Editor/RegimeSceneSetup` places towers, posts and the dispatcher. Numbers: `GameplayTuning.tower`, `PatrolTuning.lockdownSuspicionStart`.
+- **Hull** (GDD §7.1): `BoatState.hull`, `Campaign.DamageHull` / `Leaking` (in `CampaignBoatAndStory`), overnight repair in `EndDay`; `ReefHazard` and `SeaMine` call it; at 0 `CampaignRunner.TowHome` ends the day. **Corrections** (§6.4): `BroadcastPlan.correctionOf`, `FactDesk.Retract` / `Bury`.
+- **People:** `ArtKit.Cast(name)` builds the seven named figures (prefabs `Cast_*`); `Core/FigureIdle` sways a figure and turns it to the Lantern; `Editor/CastSceneSetup` stands the influencers at their houses and Amos in the lighthouse, and sets up `Narrative/WarRoomTable` (seat flags coloured by `CampaignState.lastNewspaper`).
 
 **Target tree: built and planned** (checked against `Assets/_Game/Scripts` on 2026-12-21). The planned names follow GDD §19.2 and are a guide, not a promise; no class with a *planned* name exists yet. For what exists, [CODEMAP.md](CODEMAP.md) is the truth.
 ```
@@ -49,9 +53,9 @@ Assets/_Game/
                  pure C#, seeded, unit-tested
     Broadcast/   BUILT:   BroadcastStation, HouseView, HouseRegistry
                  PLANNED: BroadcastComposer, VoiceResource, HeatSystem, MicInputService
-    Boat/        BUILT:   LanternBoatController, WindSystem, SalvagePickup, ReefHazard, BoatFoam, BoatRefitVisuals
+    Boat/        BUILT:   LanternBoatController, WindSystem, SalvagePickup, ReefHazard, SeaMine, BoatFoam, BoatRefitVisuals, ChaseCameraControl
                  PLANNED: BoatLoadout, ShipsLog, TideSystem, SoundStealth, OnFootController
-    Regime/      BUILT:   PatrolAI, DFBoat, GadgetLauncher
+    Regime/      BUILT:   PatrolAI, DFBoat, GadgetLauncher, SearchlightTower, RegimeDispatcher
                  PLANNED: GambitDirector, ChorusDirector, CustodyController, InterrogationDuel
     Narrative/   BUILT:   StoryDirector, ActOneBeats, SetPieceDirector, InteriorDirector, StoryAudio
                  PLANNED: QuestSystem, DuelFramework, MetaTouches

@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace SignalState.UI
 {
-    /// <summary>Purpose: the title screen in the Boot scene (Lantern Tapes framing, GDD §17.1): continue the autosaved tape, start a new one, or quit.</summary>
+    /// <summary>Purpose: the title screen in the Boot scene (Lantern Tapes framing, GDD §17.1): continue the autosaved tape, start a new one, open the settings, or quit.</summary>
     /// <remarks>Usage: on the Boot scene's UIDocument (Title.uxml), next to <see cref="GameBootstrap"/>. Hides itself once the game scenes have loaded.
     /// Notes: there is one save slot, and a new tape overwrites it at its first dawn, so New tape asks once before it starts when a save exists.</remarks>
     public class TitleMenu : MonoBehaviour
@@ -16,6 +16,8 @@ namespace SignalState.UI
         [SerializeField] private SignalState.Narrative.AudioCueLibrary cues;
         [SerializeField] private AudioSource music;
         [SerializeField] private string musicCue = "title_theme";
+        [Tooltip("The settings screen on this same document (GDD §18.3).")]
+        [SerializeField] private SettingsPanel settings;
 
         private bool _fading;
         private bool _hasSave;
@@ -29,10 +31,18 @@ namespace SignalState.UI
             bool hasSave = _hasSave = SaveSystem.TryLoad(autosaveSlot, out var state);
             cont.SetEnabled(hasSave);
             // Saves are reels of tape: "Reel 8: Day 7, Fisher's Reach" (GDD §17.1).
-            if (hasSave) cont.text = $"Continue tape · Reel {state.day + 1}: Day {state.day}" + (state.districts.Count > 0 ? $", {state.districts[0].name}" : "");
+            if (hasSave)
+            {
+                int last = session != null ? session.Tuning.day.lastPlayableDay : int.MaxValue;
+                string where = state.districts.Count > 0 ? $", {state.districts[0].name}" : "";
+                // A tape that has played past the last day of this build shows where it ended, not a day that cannot be played.
+                cont.text = state.day > last ? $"Continue tape · Reel {last}: Day {last}{where} (complete)" : $"Continue tape · Reel {state.day + 1}: Day {state.day}{where}";
+            }
             cont.clicked += () => Begin(true);
             _new = root.Q<Button>("title-new");
             _new.clicked += NewTape;
+            var settingsButton = root.Q<Button>("title-settings");
+            if (settings != null) settingsButton.clicked += settings.Open; else settingsButton.SetEnabled(false);
             root.Q<Button>("title-quit").clicked += Application.Quit;
             bootstrap.Loaded += Hide;
             if (music != null && cues != null && cues.TryGet(musicCue, out var cue))

@@ -855,7 +855,8 @@ namespace SignalState.Editor
             Fence(); Pier(14f); QuayClutter(); Boathouse(); Lighthouse(); LighthouseLamp(); Buoy(); BuoyLight(); LampPost(); LampHead();
             LanternTop(); LanternGlow(); BowLamp(); LanternSail(); PatrolTop(false); PatrolTop(true); PatrolGlow();
             for (int i = 1; i <= 3; i++) LanternRefit(i);
-            Wreck(); SearchlightTower(); SearchlightLens();
+            Wreck(); SearchlightTower(); SearchlightHead(); SearchlightLens(); Mine();
+            foreach (string who in CastNames) Cast(who);
             HullMesh("Hull_Lantern", 3f, 7f, 1.6f, new Color(0.16f, 0.3f, 0.45f), WoodLight, Amber);
             HullMesh("Hull_Patrol", 2.6f, 6.2f, 1.7f, Steel, Steel * 0.8f, SignalRed);
             foreach (string guid in AssetDatabase.FindAssets("Terrain_ t:Mesh", new[] { MeshDir }))
@@ -1448,6 +1449,61 @@ namespace SignalState.Editor
             return b.Save("Islander_" + variant);
         }
 
+        /// <summary>The named people of Act I who have a figure (Bible Part 4): the mentor, the two first companions and the four influencers of Fisher's Reach.</summary>
+        public static readonly string[] CastNames = { "Amos", "Lena", "Pell", "RosaVell", "AbelFinch", "FatherIbbot", "CaptainDoran" };
+
+        /// <summary>Purpose: a named character's figure. Each wears faded clothes like the rest of a grey town, plus the one signature colour the Art Bible §8 gives them (Amos's amber cardigan, Pell's red cap, Lena's green ink-stained fingers), or the mark of their trade.</summary>
+        /// <param name="who">One of <see cref="CastNames"/>.</param>
+        /// <remarks>Notes: built on <see cref="Figure"/>, so still a single unrigged mesh; origin at the feet, facing +z.</remarks>
+        public static Mesh Cast(string who)
+        {
+            var b = new Builder();
+            Color fair = C(0.86f, 0.69f, 0.57f), tan = C(0.72f, 0.54f, 0.42f), grey = C(0.74f, 0.73f, 0.7f), dark = C(0.2f, 0.16f, 0.14f);
+            switch (who)
+            {
+                case "Amos":            // old broadcaster: amber cardigan over a grey shirt, white hair, hands on hips, spectacles
+                    Figure(b, Vector3.zero, 0f, Amber, C(0.36f, 0.34f, 0.33f), fair, C(0.9f, 0.9f, 0.88f), 3, null, null, 11);
+                    b.Box(new Vector3(0f, 1.05f, 0.2f), new Vector3(0.12f, 0.5f, 0.03f), C(0.7f, 0.7f, 0.68f));                 // shirt showing down the open front
+                    foreach (float sx in new[] { -1f, 1f }) b.Box(new Vector3(sx * 0.045f, 1.625f, 0.135f), new Vector3(0.05f, 0.045f, 0.008f), Ink);
+                    b.Box(new Vector3(0f, 1.63f, 0.135f), new Vector3(0.04f, 0.008f, 0.008f), Ink);
+                    break;
+                case "Lena":            // journalist: ochre raincoat, dark bob, a notebook in hand, green ink on her fingers
+                    Figure(b, Vector3.zero, 0f, C(0.66f, 0.56f, 0.38f), C(0.3f, 0.3f, 0.33f), fair, dark, 0, null, null, 12);
+                    foreach (float sx in new[] { -1f, 1f }) b.Blob(new Vector3(sx * 0.3f, 0.77f, 0.06f), new Vector3(0.05f, 0.04f, 0.05f), DoorGreen, 60, 6, 4, 0f);
+                    b.Box(new Vector3(0.3f, 0.86f, 0.11f), new Vector3(0.13f, 0.18f, 0.03f), Paper);
+                    b.Box(new Vector3(0f, 0.98f, 0.21f), new Vector3(0.34f, 0.05f, 0.03f), C(0.5f, 0.42f, 0.28f));              // belt
+                    break;
+                case "Pell":            // the lookout: a boy in a red cap and a jersey too big for him
+                    b.Transform = Matrix4x4.Scale(Vector3.one * 0.8f);
+                    Figure(b, Vector3.zero, 0f, C(0.46f, 0.52f, 0.56f), C(0.34f, 0.33f, 0.34f), tan, dark, 1, null, SignalRed, 13);
+                    b.Transform = Matrix4x4.identity;
+                    break;
+                case "RosaVell":        // café owner: dusty rose dress, a white apron, hair tied in a kerchief
+                    Figure(b, Vector3.zero, 0f, C(0.66f, 0.48f, 0.48f), C(0.4f, 0.36f, 0.38f), tan, dark, 3, null, null, 14);
+                    b.Box(new Vector3(0f, 0.86f, 0.215f), new Vector3(0.3f, 0.56f, 0.03f), Paper);
+                    b.Box(new Vector3(0f, 1.16f, 0.2f), new Vector3(0.2f, 0.12f, 0.03f), Paper);
+                    b.Prism(new Vector3(0f, 1.69f, -0.01f), 0.14f, 0.1f, 10, C(0.8f, 0.72f, 0.6f), 0.8f);
+                    break;
+                case "AbelFinch":       // fisher of Lighthouse Point: yellow oilskin, sou'wester, a grey beard
+                    Figure(b, Vector3.zero, 0f, C(0.78f, 0.66f, 0.3f), C(0.3f, 0.3f, 0.32f), fair, grey, 0, null, C(0.7f, 0.58f, 0.26f), 15);
+                    b.Blob(new Vector3(0f, 1.53f, 0.07f), new Vector3(0.1f, 0.08f, 0.07f), grey, 61, 8, 4, 0.15f);
+                    b.Box(new Vector3(0f, 1.7f, -0.14f), new Vector3(0.26f, 0.025f, 0.2f), C(0.7f, 0.58f, 0.26f));              // the sou'wester's long back brim
+                    break;
+                case "FatherIbbot":     // priest of Netmakers' Row: a black cassock to the ankle, a white collar, hands folded
+                    Figure(b, Vector3.zero, 0f, C(0.17f, 0.17f, 0.19f), C(0.17f, 0.17f, 0.19f), fair, grey, 2, null, null, 16);
+                    b.Prism(new Vector3(0f, 0.1f, 0f), 0.27f, 0.54f, 10, C(0.17f, 0.17f, 0.19f), 0.86f);                         // the cassock's skirt
+                    b.Prism(new Vector3(0f, 1.43f, 0f), 0.062f, 0.045f, 8, Color.white);
+                    break;
+                default:                // Captain Doran, retired: his old service coat, faded, brass buttons, a peaked cap, a grey moustache
+                    Figure(b, Vector3.zero, 0f, C(0.3f, 0.36f, 0.44f), C(0.26f, 0.28f, 0.32f), fair, grey, 3, null, C(0.24f, 0.28f, 0.36f), 17);
+                    foreach (float sx in new[] { -1f, 1f }) for (int i = 0; i < 3; i++) b.Box(new Vector3(sx * 0.07f, 1.22f - i * 0.14f, 0.215f), Vector3.one * 0.035f, Amber);
+                    b.Box(new Vector3(0f, 1.585f, 0.13f), new Vector3(0.09f, 0.022f, 0.02f), grey);
+                    foreach (float sx in new[] { -1f, 1f }) b.Box(new Vector3(sx * 0.2f, 1.42f, 0f), new Vector3(0.1f, 0.025f, 0.12f), Amber);   // shoulder boards
+                    break;
+            }
+            return b.Save("Cast_" + who);
+        }
+
         // ---------------- boats ----------------
 
         private static void Rail(Builder b, float x, float z0, float z1, float y, Color col)
@@ -1750,8 +1806,32 @@ namespace SignalState.Editor
             return b.Save("Wreck");
         }
 
-        /// <summary>Purpose: a regime searchlight tower (GDD §7.3): a steel lattice tower on a concrete foot, with a railed platform, a ladder and the lamp housing. The lens is <see cref="SearchlightLens"/>.</summary>
-        /// <remarks>Usage: origin at the foot, the lamp looks along +z. The tower's behaviour (sweeping, spotting, sabotage) is R2 work; this is the model.</remarks>
+        /// <summary>Purpose: a moored sea mine (GDD §7.3): a tarred iron ball riding low in the water, with contact horns round its top, a lifting ring and a skirt of weed at the waterline.</summary>
+        /// <remarks>Usage: origin at the waterline, in the middle of the ball. About two thirds of it shows; <see cref="SignalState.Boat.SeaMine"/> hides and shows it by distance.</remarks>
+        public static Mesh Mine()
+        {
+            var b = new Builder();
+            Color iron = C(0.2f, 0.2f, 0.22f), rust = C(0.45f, 0.27f, 0.2f), weed = C(0.27f, 0.36f, 0.27f);
+            b.Blob(new Vector3(0f, 0.35f, 0f), new Vector3(0.95f, 0.95f, 0.95f), iron, 3, 14, 9, 0.03f);
+            b.Prism(new Vector3(0f, 0.28f, 0f), 0.97f, 0.14f, 14, rust);                                      // the riveted band where the two halves join
+            b.Prism(new Vector3(0f, -0.12f, 0f), 1.02f, 0.14f, 12, weed, 0.94f);                               // weed at the waterline
+            for (int i = 0; i < 6; i++)                                                                         // contact horns
+            {
+                var around = Quaternion.Euler(0f, i * 60f, 0f);
+                Vector3 from = new Vector3(0f, 0.35f, 0f) + around * (Quaternion.Euler(-38f, 0f, 0f) * Vector3.forward * 0.9f);
+                Vector3 to = new Vector3(0f, 0.35f, 0f) + around * (Quaternion.Euler(-38f, 0f, 0f) * Vector3.forward * 1.25f);
+                b.Bar(from, to, 0.09f, Steel);
+                b.Blob(to, new Vector3(0.09f, 0.09f, 0.09f), SignalRed, 5 + i, 6, 4, 0f);
+            }
+            b.Prism(new Vector3(0f, 1.25f, 0f), 0.1f, 0.16f, 6, Steel);                                        // the top horn and lifting ring
+            b.Bar(new Vector3(-0.16f, 1.45f, 0f), new Vector3(0.16f, 1.45f, 0f), 0.05f, Steel);
+            b.Bar(new Vector3(-0.16f, 1.3f, 0f), new Vector3(-0.16f, 1.45f, 0f), 0.05f, Steel);
+            b.Bar(new Vector3(0.16f, 1.3f, 0f), new Vector3(0.16f, 1.45f, 0f), 0.05f, Steel);
+            return b.Save("Mine");
+        }
+
+        /// <summary>Purpose: a regime searchlight tower (GDD §7.3): a steel lattice tower on a concrete foot, with a railed platform, a ladder and the lamp pedestal. The turning head is <see cref="SearchlightHead"/>; the lens is <see cref="SearchlightLens"/>.</summary>
+        /// <remarks>Usage: origin at the foot, the lamp looks along +z. The behaviour is SearchlightTower (Regime).</remarks>
         public static Mesh SearchlightTower()
         {
             var b = new Builder();
@@ -1790,17 +1870,28 @@ namespace SignalState.Editor
                 b.Box(new Vector3(0f, y, -r), new Vector3(0.5f, 0.04f, 0.04f), Ink);
             }
             b.Prism(new Vector3(0f, top + 0.14f, 0.2f), 0.16f, 0.7f, 8, Steel);                                 // lamp pedestal
-            b.Box(new Vector3(0f, top + 1.15f, 0.25f), new Vector3(0.85f, 0.85f, 1.0f), Steel);                // lamp housing
-            b.Box(new Vector3(0f, top + 1.15f, 0.76f), new Vector3(0.95f, 0.95f, 0.06f), Ink);
-            b.Box(new Vector3(0f, top + 1.62f, 0.15f), new Vector3(0.5f, 0.1f, 0.6f), SignalRed);              // regime red cap
             return b.Save("SearchlightTower");
         }
 
-        /// <summary>Purpose: the glass of the searchlight tower's lamp (drawn with the glow material).</summary>
+        /// <summary>Where the tower's lamp head turns, in the tower's own space: the top of the pedestal.</summary>
+        public static readonly Vector3 SearchlightPivot = new Vector3(0f, 8.5f + 1.15f, 0.2f);
+
+        /// <summary>Purpose: the turning head of the searchlight tower: the lamp housing, its bezel and the regime's red cap.</summary>
+        /// <remarks>Usage: origin at <see cref="SearchlightPivot"/>, looking along +z; the tower's behaviour turns and tilts it.</remarks>
+        public static Mesh SearchlightHead()
+        {
+            var b = new Builder();
+            b.Box(new Vector3(0f, 0f, 0.05f), new Vector3(0.85f, 0.85f, 1.0f), Steel);
+            b.Box(new Vector3(0f, 0f, 0.56f), new Vector3(0.95f, 0.95f, 0.06f), Ink);
+            b.Box(new Vector3(0f, 0.47f, -0.05f), new Vector3(0.5f, 0.1f, 0.6f), SignalRed);
+            return b.Save("SearchlightHead");
+        }
+
+        /// <summary>Purpose: the glass of the searchlight's lamp (drawn with the glow material), in the head's space.</summary>
         public static Mesh SearchlightLens()
         {
             var b = new Builder();
-            b.Box(new Vector3(0f, 8.5f + 1.15f, 0.8f), new Vector3(0.74f, 0.74f, 0.03f), Color.white);
+            b.Box(new Vector3(0f, 0f, 0.6f), new Vector3(0.74f, 0.74f, 0.03f), Color.white);
             return b.Save("SearchlightLens");
         }
     }

@@ -2,7 +2,7 @@
 
 > **Generated** by `CodeMapGenerator` after every compile. **Do not edit by hand.** Summaries come from `/// <summary>` comments (rules: AGENTS.md §7). Architecture and intent: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-158 files, 181 types.
+171 files, 199 types.
 
 ## `Assets/Tests/EditMode/`
 
@@ -17,6 +17,8 @@
   - `void Custody_NoteEscapeAndWait()`
   - `void CustodyWait_RaisesTrustWhereLanternIsKnown()`
   - `void Tea_RestoresVoice_AndCorrectionRaisesIntegrity()`
+  - `void Hull_MinesAndReefsDamageIt_ItLeaksBelow30_AndIsRepairedOvernightWithParts()`
+  - `void Hull_TheHullModuleAndIronwoodTakeDamageOff()`
 
 **BroadcastTests.cs**
 - `class SignalState.Tests.BroadcastTests`: the broadcast formula, Voice, Heat and Integrity rules (GDD §6.1–6.5).
@@ -70,6 +72,9 @@
   - `void FactDesk_IsShutBeforeItsOpeningNight()`
   - `void FactDesk_ChecksOneClaimANight_TheMostHeardFirst()`
   - `void FactDesk_ASurvivorGoesCold_AndSoDoesAClaimNobodyReached()`
+  - `void Retract_TakesTheClaimOutOfTheFile_AndOnlyTakesBackWhatItGave()`
+  - `void Bury_FactsOnTheSameIssue_LowerTheChanceTenPointsEach()`
+  - `void Hardline_ASurvivorIsReopenedOnce_ThenGoesCold()`
   - `void Exposure_TakesBackTheSupport_AndCostsTrustAndIntegrity()`
   - `void Awareness_FromABroadcast_IsTheHeatOverTwentyFive()`
   - `void Awareness_FallsEachNight_TwiceAsFastAfterAQuietDay()`
@@ -125,6 +130,9 @@
   - `GameObject target`
   - `int fromStage`
 
+**ChaseCameraControl.cs**
+- `class SignalState.Boat.ChaseCameraControl` : `MonoBehaviour`: applies the player's camera settings (field of view, distance, GDD §18.3) to the sea chase camera and adds free look round the Lantern.
+
 **LanternBoatController.cs**
 - `class SignalState.Boat.LanternBoatController` : `MonoBehaviour, IStealthTarget`: sails the Lantern: hold-to-drive engine with three speed notches (Slow, Cruise, Full), brake and reverse, a silent fuel-free sail, steering, fuel and engine noise (GDD §7.1, controls §16).
 - `enum SignalState.Boat.Drive`: Engine state shown on the HUD.
@@ -139,6 +147,11 @@
   - `const float LookoutRange`
   - `static event System.Action<int> Taken`: Raised on pickup with the Parts gained (HUD message).
   - `void Configure(GameSession s, string salvageId, int amount, GameObject beacon, GameObject body)`
+
+**SeaMine.cs**
+- `class SignalState.Boat.SeaMine` : `MonoBehaviour`: a sea mine (GDD §7.3): hard to see until the boat is close, or from further with Pell on lookout; touching it damages the hull and throws the boat back.
+  - `static event System.Action Struck`: Raised when the Lantern strikes a mine (HUD message, sound).
+  - `void Configure(GameSession s, GameObject shown)`
 
 **WindSystem.cs**
 - `class SignalState.Boat.WindSystem` : `MonoBehaviour`: the district's wind: direction and strength drifting slowly over time (GDD §7.1 sail, §7.2 weather).
@@ -195,6 +208,9 @@
 
 ## `Assets/_Game/Scripts/Core/`
 
+**AntiAliasingMode.cs**
+- `enum SignalState.Core.AntiAliasingMode`: the camera's edge smoothing (GDD §18.3, Graphics).
+
 **CampaignRunner.cs**
 - `class SignalState.Core.CampaignRunner` : `MonoBehaviour`: runs the campaign in play: owns the , the day clock (06:00–21:00), the night, custody skips and dawn autosaves.
   - `Campaign Campaign`
@@ -219,6 +235,8 @@
   - `void Release(object key)`
   - `BroadcastResult Broadcast(BroadcastPlan plan, IReadOnlyList<ReachEntry> reach, int district, Vector3 from)`: air a broadcast from a world position and raise events (Heat makes DF boats react).
   - `void Capture()`: a patrol seized the Lantern: custody starts and the day ends (GDD §7.3, §10.6).
+  - `event Action Towed`: Raised when the hull gives out and the Lantern is towed home (GDD §7.1).
+  - `void TowHome()`: the hull is at 0 (GDD §7.1): the boat does not sink; it is towed home, which costs the rest of the day.
   - `void BeginNight()`: curfew: the day phase ends and the War Room opens.
   - `NightReport EndNight()`: after the War Room: the regime turn, the overnight simulation and dawn.
   - `void SaveNow()`: save part-way through a day (quit to title): the hour and where the Lantern is go into the save, so Continue resumes there.
@@ -231,6 +249,10 @@
 - `class SignalState.Core.DistrictInfo` : `MonoBehaviour`: marks a district scene: which simulation district it is, and where the safehouse is.
   - `int DistrictIndex`
   - `Transform Safehouse`
+
+**FigureIdle.cs**
+- `class SignalState.Core.FigureIdle` : `MonoBehaviour`: gives a still figure a little life until characters are rigged: a slow breathing sway, and a turn to face the Lantern when it comes close.
+  - `void Configure(GameSession s)`
 
 **FrameRateProbe.cs**
 - `class SignalState.Core.FrameRateProbe` : `MonoBehaviour`: technical risk test helper: measures average frame time after a warm-up and logs it (Production Roadmap P0: 600 lanterns at target frame rate).
@@ -272,19 +294,32 @@
   - `void WhenReady(Action<CampaignRunner> action)`: call now if the runner exists, otherwise when it arrives.
 
 **GameSettings.cs**
-- `class SignalState.Core.GameSettings`: player preferences: accessibility (GDD §15), audio levels and control rebinding. Saved as JSON next to the save files, never inside a campaign save.
+- `class SignalState.Core.GameSettings`: player preferences: display, graphics, camera, controls, audio and accessibility (GDD §15, §18.3). Saved as JSON next to the save files, never inside a campaign save.
   - `const string FileName`
+  - `WindowMode windowMode`
+  - `int resolutionWidth`
+  - `int resolutionHeight`
+  - `bool vSync`
+  - `int frameLimit`
+  - `GraphicsQuality graphics`
+  - `bool graphicsCustom`
+  - `AntiAliasingMode antiAliasing`
+  - `ShadowLevel shadows`
+  - `bool postProcessing`
+  - `bool invertLookY`
+  - `bool invertLookX`
+  - `bool cameraShake`
+  - `bool reducedMotion`
+  - `string bindingOverrides`
+  - `bool toggleInsteadOfHold`
   - `bool subtitles`
   - `bool speakerNames`
   - `bool dyslexiaFont`
   - `bool highContrast`
-  - `GraphicsQuality graphics`
   - `ColourBlindMode colourBlind`
-  - `bool reducedMotion`
-  - `bool cameraShake`
+  - `bool relaxedTimers`
   - `bool pauseOnFocusLoss`
-  - `bool toggleInsteadOfHold`
-  - `string bindingOverrides`
+  - `void ResetTab(SettingsTab tab)`: put one tab of the settings screen back to its defaults (GDD §18.3), leaving the other tabs alone.
   - `static string FilePath`
   - `static GameSettings Load()`
   - `void Save()`
@@ -327,6 +362,19 @@
   - `float wantedSightFactor`
   - `float fogSightFactor`
   - `float dfError`
+  - `float lockdownSuspicionStart`
+- `class SignalState.Core.MineTuning`: Sea mines (GDD §7.3).
+  - `float visibleRange`
+  - `float lookoutRange`
+  - `float kick`
+- `class SignalState.Core.TowerTuning`: Harbour searchlight towers (GDD §7.3).
+  - `float range`
+  - `float coneDegrees`
+  - `float sweepDegrees`
+  - `float sweepsPerMinute`
+  - `float tiltDegrees`
+  - `float turnSeconds`
+  - `float reportEverySeconds`
 - `class SignalState.Core.GadgetTuning`: Deck gadgets (GDD §7.7).
   - `float decoyRadius`
   - `float decoySeconds`
@@ -337,11 +385,20 @@
   - `float range`
   - `float[] airSeconds`
   - `float teaStepSeconds`
+- `class SignalState.Core.CameraTuning`: The chase camera's free look at sea (GDD §18.3).
+  - `float mouseDegreesPerPixel`
+  - `float stickDegreesPerSecond`
+  - `float pitchDown`
+  - `float pitchUp`
+  - `float returnDelay`
+  - `float returnDegreesPerSecond`
 
 **GraphicsQuality.cs**
 - `enum SignalState.Core.GraphicsQuality`: the player's graphics tier (GDD §19.4): Low is the Minimum-spec target, High the Recommended one.
 - `class SignalState.Core.GraphicsQualityLevels`: the Unity quality level (Project Settings > Quality) behind each .
   - `static readonly string[] Names`
+  - `static void ApplyPreset(GameSettings settings)`: write the preset's own values into the detail rows (render scale, anti-aliasing, shadows) of (GDD §18.3).
+  - `static float ShadowShare(ShadowLevel level)`: The share (0..1) of the preset's shadow distance that draws.
   - `static int IndexOf(GraphicsQuality tier)`: The index of the tier's quality level, or -1 if the project has no level of that name.
 
 **IStealthTarget.cs**
@@ -366,6 +423,12 @@
   - `static void Save(CampaignState state, string slot)`
   - `static bool TryLoad(string slot, out CampaignState state)`
 
+**SettingsTab.cs**
+- `enum SignalState.Core.SettingsTab`: the tabs of the settings screen (GDD §18.3); also the unit of "Restore defaults".
+
+**ShadowLevel.cs**
+- `enum SignalState.Core.ShadowLevel`: how far shadows are drawn, as a share of the graphics preset's own distance (GDD §18.3, Graphics).
+
 **SimConfigAsset.cs**
 - `class SignalState.Core.SimConfigAsset` : `ScriptableObject`: the tuning source for the simulation: a ScriptableObject wrapping .
   - `SimConfig Config`
@@ -381,6 +444,9 @@
   - `Volume NightVolume`: The Volume whose weight follows the night amount (set by the scene builder).
   - `void UseDefaultPalette()`: fill the gradients with the Art Bible palette (also used by the scene builder).
   - `void Apply(float hour)`: light the scene for an hour of the day (06:00 = 0, 21:00+ = night).
+
+**WindowMode.cs**
+- `enum SignalState.Core.WindowMode`: how the game window is shown (GDD §18.3, Display).
 
 **WorldLabel.cs**
 - `class SignalState.Core.WorldLabel` : `MonoBehaviour`: marks a point in the world that the UI labels on screen: a seat (constituency) name with its current lean, or an influencer's flag house.
@@ -437,6 +503,12 @@
   - `static void BuildWindowsReleaseCli()`: command-line entry point for batch-mode release builds; exits with code 1 on failure.
   - `static bool BuildWindows(bool development)`: build a Windows 64-bit player.
 
+**CastSceneSetup.cs**
+- `class SignalState.Editor.CastSceneSetup`: puts the named people of Act I into the saved scenes: each influencer of Fisher's Reach outside their flag house, Amos by the map table in the lighthouse, and the live seat flags on that table (GDD §9.1).
+  - `static void RunOnSavedScenes()`
+  - `static void District()`: stand each influencer beside their own door, on the side away from the flag, facing the channel the boat comes from.
+  - `static void Lighthouse()`: Amos by the map table, and the seat flags on the chart with the that colours them.
+
 **CodeMapGenerator.cs**
 - `class SignalState.Editor.CodeMapGenerator`: writes Docs/ai/CODEMAP.md, a one-page map of every game script (types, public members, their doc summaries), so AIs don't have to open every file.
   - `static void GenerateFromMenu()`: manual trigger from the menu; logs the result.
@@ -464,6 +536,7 @@
   - `static void RebakeSeaNavMesh()`: bake the sea NavMesh the regime boats sail on again, after the islands' coasts have changed, and store it at the same asset path.
   - `static void ReshapeIslands()`: give the islands of the open district scene their shapes (arms, spits, ridges, lanes) and landmarks without rebuilding the scene or moving a house.
   - `static void AddColourDetails(GameObject house)`: add the three parts that appear as a home's colour returns (Art Bible §4.2) to a house root, and hand them to its HouseView.
+  - `static void BuildCastPrefabs()`: one prefab per named character of Act I (), named Cast_&lt;name&gt;, with the idle behaviour; the islander prefabs get the same behaviour.
   - `static void AddWren(Transform boat)`: stand Wren on the Lantern's foredeck (a still figure until characters are rigged).
   - `static void AddRefitParts(Transform boat, GameSession session)`: give the Lantern its refit parts (GDD §7.5) and the that shows them by stage.
   - `static void BuildSeaPrefabs()`: the sea-dressing prefabs: the wreck that marks a salvage ground and the regime's searchlight tower.
@@ -504,6 +577,11 @@
 - `class SignalState.Editor.QualityTierSetup`: makes the Low and Medium graphics tiers (GDD §19.4): a render pipeline asset for each, copied from the PC one, and a quality level that uses it.
 - `struct SignalState.Editor.Tier`
 
+**RegimeSceneSetup.cs**
+- `class SignalState.Editor.RegimeSceneSetup`: adds the regime's fixed pieces to a district scene (GDD §6.5, §7.3): searchlight towers on the harbour shores, the Lockdown posts on the sea exits, and the that links them to the boats.
+  - `static void RunOnSavedScene()`
+  - `static void District(int districtIndex)`
+
 **SceneBuildChoice.cs**
 - `class SignalState.Editor.SceneBuildChoice`: decides which generated scenes a builder run may write, so a rebuild never wipes hand edits by accident.
   - `const string Scenes`
@@ -512,6 +590,13 @@
   - `static HashSet<string> All(IEnumerable<string> scenes)`
   - `static bool Ask(IReadOnlyList<string> scenes, out HashSet<string> build, out bool rebuildPrefabs)`: ask the user what a full build may write.
   - `static bool ConfirmOne(string scene)`: True if the user agreed to replace one scene.
+
+**SettingsSceneSetup.cs**
+- `class SignalState.Editor.SettingsSceneSetup`: adds the objects the settings screen needs (GDD §18.3) to authored scenes: the title's settings panel (Boot), the brightness volume (UI) and the chase camera control (district).
+  - `static void RunOnSavedScenes()`
+  - `static void Boot()`: the title screen gets its own settings panel and a display-only applier.
+  - `static void UI()`: a global volume whose post exposure is the Brightness setting, linked on the UI scene's applier.
+  - `static void District()`: the sea chase camera gets the control that applies field of view, distance and free look.
 
 **SimConfigAssetCreator.cs**
 - `class SignalState.Editor.SimConfigAssetCreator`: creates one SimConfig asset per difficulty with the GDD defaults.
@@ -672,6 +757,10 @@
 - `class SignalState.Narrative.VoiceLibrary` : `ScriptableObject`: voice clips for story lines, by .
 - `struct SignalState.Narrative.Line`
 
+**WarRoomTable.cs**
+- `class SignalState.Narrative.WarRoomTable` : `MonoBehaviour`: the 3D map on the War Room table (GDD §9.1): one flag per seat of the district, coloured by the last published newspaper poll.
+  - `void Configure(GameSession gameSession, Renderer[] seatFlags, int[] seatIds)`
+
 ## `Assets/_Game/Scripts/Regime/`
 
 **DFBoat.cs**
@@ -690,6 +779,9 @@
   - `PatrolState State`
   - `float Suspicion`: 0..1, for the "?" / "!" icon and the Seize meter UI.
   - `float SeizeProgress`
+  - `bool LockdownAlert`: Set by the dispatcher during a Lockdown: sight alone starts a patrol well on the way to a chase (GDD §6.5).
+  - `void HoldPost(Vector3 position)`: leave the route and sit at a position (a district exit during a Lockdown) until .
+  - `void ReleasePost()`: go back to the route after .
   - `void Configure(GameSession s, Transform[] route, MonoBehaviour target, HouseRegistry registry, Transform light)`
   - `void Investigate(Vector3 position)`: go and search a position (DF boat triangulation, noise).
   - `void Investigate(Vector3 position, float searchSeconds)`: search a position for a given time once there.
@@ -699,6 +791,16 @@
 
 **PatrolState.cs**
 - `enum SignalState.Regime.PatrolState`: a patrol's alert state (GDD §7.3): Patrol → Suspicious (?) → Chase (!) → Lost (…).
+
+**RegimeDispatcher.cs**
+- `class SignalState.Regime.RegimeDispatcher` : `MonoBehaviour`: the district's regime radio room: turns Heat into movement (GDD §6.5). At Heat 70 the nearest patrol cutter heads for the broadcast and the searchlight towers turn to it; in Lockdown every boat takes a post on the dis...
+  - `bool Locked`
+
+**SearchlightTower.cs**
+- `class SignalState.Regime.SearchlightTower` : `MonoBehaviour`: a fixed searchlight tower in a harbour (GDD §7.3): its cone sweeps back and forth; if the Lantern is caught in it the tower reports the spot, and at Heat 70 it turns toward the last broadcast (GDD §6.5).
+  - `event Action<SearchlightTower, Vector3> Spotted`: Raised with the Lantern's position when the cone catches it.
+  - `void Configure(GameSession s, int districtIndex, MonoBehaviour target)`
+  - `void TurnToward(Vector3 point, float seconds)`: stop sweeping and hold the beam on a point for a while (Heat 70, GDD §6.5).
 
 ## `Assets/_Game/Scripts/Simulation/Bot/`
 
@@ -843,7 +945,9 @@
   - `bool TakeSalvage(string id, int parts)`: a story refit raises the module level cap (GDD §7.5).
   - `bool SalvageTaken(string id)`
   - `void Refit(int stage)`
-  - `float SpeedMultiplier(bool sail)`: Speed multiplier from the Engine (engine) or Sail &amp; Rigging (sail) modules.
+  - `float SpeedMultiplier(bool sail)`: Speed multiplier from the Engine (engine) or Sail &amp; Rigging (sail) modules, cut while the hull leaks (GDD §7.1).
+  - `bool Leaking`: True while the hull is below the leak line (GDD §7.1): speed is cut.
+  - `bool DamageHull(float amount)`: the hull strikes a reef or a mine (GDD §7.1). The Hull module takes a share off; Ironwood Planking halves what is left.
   - `float RangeMultiplier`
   - `float HeatMultiplier`
   - `float NoiseMultiplier`
@@ -925,6 +1029,15 @@
   - `float conscienceTrust`: Waiting custody out: Trust gained in districts that know Lantern Radio (proposed).
   - `float correctionIntegrity`: Correcting a misquote (GDD §6.7): Integrity gain, and Trust gain in that district (proposed).
   - `float correctionTrust`
+  - `float hullMax`
+  - `float hullLeakBelow`: Below this the hull leaks and the boat is slower.
+  - `float hullLeakSpeedFactor`
+  - `float reefHullDamage`: Hull lost to a reef and to a mine (proposed: the GDD names the causes, not the amounts).
+  - `float mineHullDamage`
+  - `float hullModuleResistance`: Hull module level 1: share of reef and mine damage it takes off (GDD §7.5: +20% resistance).
+  - `float ironwoodDamageFactor`: Ironwood Planking (Hull module level 3): mine and reef damage factor (GDD §7.5: −50%).
+  - `int hullRepairParts`: Parts for a night's hull repair at the Lighthouse (proposed).
+  - `float hullTowPatch`: What the yard patches a towed boat up to when there are no Parts for a repair (proposed: the leak line, so the boat can sail but stays slow).
 
 **BroadcastConfig.cs**
 - `class SignalState.Simulation.BroadcastConfig`: tuning for broadcasts, Voice, Integrity, the Fact Desk, Heat and silence (GDD §6.1–6.6).
@@ -970,6 +1083,10 @@
   - `float factDeskMinChance`: Floor of the chance after every reduction.
   - `float factDeskChanceFactor`: Multiplier on every exposure chance, set by the difficulty (GDD §14.1).
   - `int factDeskColdAfterNights`: Nights in the file after which an unchecked claim goes cold; −1 = never (Hardline).
+  - `float factDeskBuryCut`: Points off a claim's exposure chance for each Fact broadcast that buries it (GDD §6.4).
+  - `bool factDeskReopenSurvivors`: Hardline: a claim that survives its roll stays in the file for one more (GDD §14.1).
+  - `float integrityRetracted`: Integrity gained and Trust given to each household in range when a lie is retracted on air (GDD §6.3, §6.4).
+  - `float retractTrust`
   - `float exposureBacklash`: Share of the Support a claim gave that exposure takes back.
   - `float exposureTrustLoss`
   - `float rumourTrueChance`: proposed: chance that a Rumour card is true (the GDD gives the rule, not the odds).
@@ -1192,6 +1309,12 @@
   - `float[] supportGiven`
   - `string text`
   - `bool lenaRecorded`: Aired with Lena at the Recorder station (lower exposure risk, GDD §7.1a).
+  - `int issue`: The issue it was aired on (an value), and the local issue id or −1: Facts on the same issue bury it (GDD §6.4).
+  - `int localIssue`
+  - `int buried`: How many Fact broadcasts on the same issue to the same constituency have buried it.
+  - `bool retracted`: Withdrawn on air with a Correction: out of the file.
+  - `bool reopened`: Hardline: it survived one roll and was kept in the file for a second.
+  - `int lastCheckedDay`: The day of its last roll, so one night never rolls a claim twice.
 
 **BoatModule.cs**
 - `enum SignalState.Simulation.BoatModule`: the Lantern's nine upgradeable modules (GDD §7.6). Used as an index into .
@@ -1199,6 +1322,7 @@
 **BoatState.cs**
 - `class SignalState.Simulation.BoatState`: the Lantern's refit stage, module levels, gadgets and crew (GDD §7.1a, §7.5–7.7).
   - `int refit`: 0 = the Marigold (Prologue), 1 = Refit I (the Lantern), 2 = Dockyard Refit, 3 = Last Transmitter.
+  - `float hull`: Hull condition, 0–100 (GDD §7.1): reefs and mines lower it; below the leak line the boat is slower; at 0 it is towed home.
   - `int[] moduleLevels`
   - `bool[] gadgetUnlocked`
   - `int[] gadgetUsesLeft`
@@ -1253,6 +1377,8 @@
   - `string storyWaitFor`: The event that scene was waiting for (a sailing objective), or "" if it was showing dialogue.
   - `List<string> storyQueue`: Scenes queued behind the open one at the save.
   - `List<string> storyTags`: Presentation tags still in force in the open scene ("key:value": fog, sail, scene, duel), replayed on load.
+  - `string storyLine`: The line that was on screen when the game was saved (raw Ink text) and its tags, so a continued tape shows it again instead of skipping to the next.
+  - `List<string> storyLineTags`
   - `string objective`: HUD objective line set by the story.
   - `int extraApTonight`: Extra War Room actions tonight (e.g. a note smuggled out of custody, GDD §10.6).
   - `int wantedDays`: Days left "wanted" after escaping custody (GDD §10.6).
@@ -1265,6 +1391,7 @@
   - `List<RumourWave> rumours`
   - `List<Quote> quotes`
   - `List<string> salvageTaken`: Ids of salvage already picked up (authored pickups stay gone after a load).
+  - `List<PollRow> lastNewspaper`: The last Sunday newspaper poll Wren has read (GDD §9.3), or null before the first; the War Room table shows it.
   - `List<string> log`: Messages for today's telegrams and newspaper; cleared at dawn.
   - `int nextClaimId`
   - `int nextQuoteId`
@@ -1436,6 +1563,7 @@
   - `int influencer`: The influencer whose recorded voice is used, when is LocalInfluencer.
   - `BroadcastLength length`
   - `string text`
+  - `int correctionOf`: The id of an aired claim this broadcast retracts (the Correction card, GDD §6.4), or −1 for a normal broadcast.
   - `bool OnlyTrueClaims`: true if every evidence card is true (Fact or Testimony); earns Trust.
 
 **BroadcastResolver.cs**
@@ -1455,6 +1583,8 @@
   - `float heatAfter`
   - `int dfBoats`: 0, 1 or 2 DF boats sent (GDD §6.5).
   - `bool lockdown`
+  - `int claimsBuried`: Older claims this broadcast buried a step (GDD §6.4).
+  - `bool retracted`: True for a Correction that withdrew a claim.
   - `float integrityChange`
   - `static BroadcastResult Fail(string reason)`
 
@@ -1466,6 +1596,9 @@
   - `static bool RumourIsTrue(CampaignState s, SimConfig c, int claimId)`: whether a Rumour aired as claim is true.
   - `static int RunChecks(CampaignState s, SimConfig c, SimRandom rng, int extraChecks = 0)`: tonight's investigations: the most-heard claims in the file get one roll each; a claim that survives, or waits too long, goes cold.
   - `static void Expose(CampaignState s, SimConfig c, AiredClaim claim)`: take back the Support the claim gave, cost those households Trust, cost Integrity, and log the rebuttal.
+  - `static float[] Retract(CampaignState s, SimConfig c, AiredClaim claim, System.Collections.Generic.IReadOnlyList<int> inRange)`: withdraw a claim on air (the Correction card, GDD §6.4): it leaves the file; the households in range lose the Support it gave them, and no more, and gain a little Trust; Integrity rises.
+  - `static int Bury(CampaignState s, int issue, int localIssue, System.Collections.Generic.IReadOnlyList<int> reached)`: a Fact broadcast buries every claim in the file on the same issue that reached one of the same constituencies (GDD §6.4).
+  - `static AiredClaim Find(CampaignState s, int claimId)`: The claim with this id, or null.
   - `static string Rebuttal(AiredClaim claim)`: the state radio's mocking rebuttal line for an exposed claim (shown in telegrams and the newspaper).
 
 **HouseInspection.cs**
@@ -1528,16 +1661,15 @@
   - `void ShowMessage(string text, float seconds = 6f)`
 
 **SettingsApplier.cs**
-- `class SignalState.UI.SettingsApplier` : `MonoBehaviour`: applies player settings that live outside the UI: the graphics tier (quality level), ink outline width (shader global), saved key bindings and master volume.
+- `class SignalState.UI.SettingsApplier` : `MonoBehaviour`: applies the player settings that live outside the UI (GDD §18.3): window and resolution, V-Sync and frame limit, the graphics preset and its detail rows, brightness, ink outline width, saved bindings and master volume.
+- `struct SignalState.UI.PipelineValues`
 
 **SettingsPanel.cs**
-- `class SignalState.UI.SettingsPanel` : `MonoBehaviour`: the pause menu with all player settings (GDD §15: subtitles, text size, high contrast, colour-blind palettes, outline width, reduced motion, focus pause, audio, full keyboard rebinding).
-  - `bool IsOpen`
-  - `void Open()`
-  - `void Close()`
+- `class SignalState.UI.SettingsPanel` : `MonoBehaviour`: the settings screen (GDD §18.3): seven tabs (Display, Graphics, Camera, Controls, Audio, Accessibility, Game), keyboard and gamepad rebinding, and "Restore defaults" per tab. In the game it is also the pause menu.
+- `struct SignalState.UI.Binding`
 
 **TitleMenu.cs**
-- `class SignalState.UI.TitleMenu` : `MonoBehaviour`: the title screen in the Boot scene (Lantern Tapes framing, GDD §17.1): continue the autosaved tape, start a new one, or quit.
+- `class SignalState.UI.TitleMenu` : `MonoBehaviour`: the title screen in the Boot scene (Lantern Tapes framing, GDD §17.1): continue the autosaved tape, start a new one, open the settings, or quit.
 
 **UiSounds.cs**
 - `class SignalState.UI.UiSounds` : `MonoBehaviour`: typewriter clicks for every button in a UI document (AUDIO_DIRECTION §8).

@@ -65,6 +65,36 @@ namespace SignalState.Core
             public float fogSightFactor = 0.5f;
             [Tooltip("Triangulation error of a DF boat, in metres.")]
             public float dfError = 12f;
+            [Tooltip("In a Lockdown a patrol that sees Wren starts this far (0..1) towards a chase (GDD §6.5: Suspicious on sight).")]
+            public float lockdownSuspicionStart = 0.5f;
+        }
+
+        /// <summary>Sea mines (GDD §7.3).</summary>
+        [Serializable]
+        public class MineTuning
+        {
+            [Tooltip("A mine is seen from this far; from the lookout range with Pell aboard (GDD §7.3).")]
+            public float visibleRange = 15f;
+            public float lookoutRange = 40f;
+            [Tooltip("How hard the blast throws the boat back (m/s).")]
+            public float kick = 6f;
+        }
+
+        /// <summary>Harbour searchlight towers (GDD §7.3).</summary>
+        [Serializable]
+        public class TowerTuning
+        {
+            public float range = 55f;
+            public float coneDegrees = 26f;
+            [Tooltip("Full width of the sweep, in degrees.")]
+            public float sweepDegrees = 110f;
+            public float sweepsPerMinute = 4f;
+            [Tooltip("Downward tilt of the beam, in degrees.")]
+            public float tiltDegrees = 14f;
+            [Tooltip("Seconds a tower holds its beam on a broadcast at Heat 70 (GDD §6.5).")]
+            public float turnSeconds = 25f;
+            [Tooltip("Seconds between two reports of the same sighting.")]
+            public float reportEverySeconds = 6f;
         }
 
         /// <summary>Deck gadgets (GDD §7.7).</summary>
@@ -90,10 +120,29 @@ namespace SignalState.Core
             public float teaStepSeconds = 7f;
         }
 
+        /// <summary>The chase camera's free look at sea (GDD §18.3).</summary>
+        [Serializable]
+        public class CameraTuning
+        {
+            [Tooltip("Degrees turned per pixel of mouse movement at sensitivity 1.")]
+            public float mouseDegreesPerPixel = 0.12f;
+            [Tooltip("Degrees per second at full stick at sensitivity 1.")]
+            public float stickDegreesPerSecond = 110f;
+            [Tooltip("How far the camera may tilt down towards / up from the water, in degrees from its normal angle.")]
+            public float pitchDown = 22f;
+            public float pitchUp = 30f;
+            [Tooltip("Seconds without look input before the camera swings back behind the boat.")]
+            public float returnDelay = 0.8f;
+            public float returnDegreesPerSecond = 160f;
+        }
+
         public DayTuning day = new DayTuning();
         public BoatTuning boat = new BoatTuning();
         public PatrolTuning patrol = new PatrolTuning();
         public GadgetTuning gadgets = new GadgetTuning();
         public AirTuning air = new AirTuning();
+        public CameraTuning camera = new CameraTuning();
+        public TowerTuning tower = new TowerTuning();
+        public MineTuning mine = new MineTuning();
     }
 }

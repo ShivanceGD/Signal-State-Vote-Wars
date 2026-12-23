@@ -62,6 +62,13 @@ namespace SignalState.Simulation
         public float factDeskChanceFactor = 1f;
         /// <summary>Nights in the file after which an unchecked claim goes cold; −1 = never (Hardline).</summary>
         public int factDeskColdAfterNights = 10;
+        /// <summary>Points off a claim's exposure chance for each Fact broadcast that buries it (GDD §6.4).</summary>
+        public float factDeskBuryCut = 0.10f;
+        /// <summary>Hardline: a claim that survives its roll stays in the file for one more (GDD §14.1).</summary>
+        public bool factDeskReopenSurvivors;
+        /// <summary>Integrity gained and Trust given to each household in range when a lie is retracted on air (GDD §6.3, §6.4).</summary>
+        public float integrityRetracted = 3f;
+        public float retractTrust = 1f;
         /// <summary>Share of the Support a claim gave that exposure takes back.</summary>
         public float exposureBacklash = 1f;
         public float exposureTrustLoss = 10f;

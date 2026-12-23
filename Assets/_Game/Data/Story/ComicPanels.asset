@@ -14,30 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: SignalState.Narrative::SignalState.Narrative.ComicPanelLibrary
   panels:
   - id: p2_harbour_1945
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: f2831483dbefcd746be1af8503feb6bb, type: 3}
   - id: p2_quay_boy
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: 6ff6bf11e52fbb642afa386f0280c048, type: 3}
   - id: p3_harbour_1948
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: b3186b5d221471d489c5353684338dc0, type: 3}
   - id: p3_notices
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: 5fdfe3063a6921b4eae57c58e48125aa, type: 3}
   - id: p3_wren_quay
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: 4154a0c9bf3b44546aec4c623fe20e0a, type: 3}
   - id: p4_grey_boat
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: 2fc777bf36613c441ba79f57ce440be0, type: 3}
   - id: p4_pier_arrest
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: e60735e2c49d03540aaec8d659a60e5c, type: 3}
   - id: p4_radio_broken
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: ee1d86102fb58e44a90517bf13225542, type: 3}
   - id: p4_valve
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: b656b41fd2921614e9b6ea36a1aaa607, type: 3}
   - id: p4_wren_arrives
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: 8d27b0c38457b1c4ca0b52c92cacf7e7, type: 3}
   - id: stinger_fact_desk_office
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: a3ec59cdd178754458df1b81522aed8a, type: 3}
   - id: stinger_fact_desk_poster
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: 018c4c3ce9e50a242bd474a92a973590, type: 3}
   - id: stinger_fact_desk_transcript
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: 70c33fb153239084d9ead8ce8c102442, type: 3}
   - id: stinger_fact_desk_underline
-    image: {fileID: 0}
+    image: {fileID: 2800000, guid: 81941cbe4c171a74380440ee7c559fd9, type: 3}

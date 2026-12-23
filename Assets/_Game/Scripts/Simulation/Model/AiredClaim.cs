@@ -21,5 +21,16 @@ namespace SignalState.Simulation
         public string text = "";
         /// <summary>Aired with Lena at the Recorder station (lower exposure risk, GDD §7.1a).</summary>
         public bool lenaRecorded;
+        /// <summary>The issue it was aired on (an <see cref="Issue"/> value), and the local issue id or −1: Facts on the same issue bury it (GDD §6.4).</summary>
+        public int issue;
+        public int localIssue = -1;
+        /// <summary>How many Fact broadcasts on the same issue to the same constituency have buried it.</summary>
+        public int buried;
+        /// <summary>Withdrawn on air with a Correction: out of the file.</summary>
+        public bool retracted;
+        /// <summary>Hardline: it survived one roll and was kept in the file for a second.</summary>
+        public bool reopened;
+        /// <summary>The day of its last roll, so one night never rolls a claim twice.</summary>
+        public int lastCheckedDay = -1;
     }
 }

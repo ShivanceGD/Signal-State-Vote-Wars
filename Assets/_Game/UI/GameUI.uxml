@@ -1,4 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="SettingsMenu" src="SettingsMenu.uxml" />
     <Style src="GameUI.uss" />
     <ui:VisualElement name="root" class="root" picking-mode="Ignore">
         <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
@@ -50,54 +51,6 @@
         </ui:VisualElement>
 
 
-        <ui:VisualElement name="settings" class="settings hidden">
-            <ui:VisualElement class="settings-box">
-                <ui:VisualElement class="settings-head">
-                    <ui:Label text="PAUSED · SETTINGS" class="settings-title" />
-                    <ui:Button name="set-resume" text="Resume (Esc)" class="btn-primary" />
-                    <ui:Button name="set-quit" text="Save and quit to title" class="set-quit" />
-                </ui:VisualElement>
-                <ui:ScrollView class="settings-scroll">
-                    <ui:Label text="Text and subtitles" class="set-section" />
-                    <ui:Toggle name="set-subtitles" label="Subtitles" />
-                    <ui:Toggle name="set-speakers" label="Speaker names" />
-                    <ui:Slider name="set-textscale" label="Text size" low-value="0.75" high-value="2" show-input-field="true" />
-                    <ui:Toggle name="set-dyslexia" label="Dyslexia-friendly font" />
-                    <ui:Toggle name="set-contrast" label="High-contrast UI" />
-                    <ui:Label text="Visuals" class="set-section" />
-                    <ui:DropdownField name="set-quality" label="Graphics quality" />
-                    <ui:DropdownField name="set-colourblind" label="Colour-blind palette" />
-                    <ui:Slider name="set-outline" label="Ink outline width" low-value="0" high-value="2" show-input-field="true" />
-                    <ui:Toggle name="set-motion" label="Reduced motion" />
-                    <ui:Toggle name="set-shake" label="Camera shake" />
-                    <ui:Label text="Play" class="set-section" />
-                    <ui:Toggle name="set-focus" label="Pause when the window loses focus" />
-                    <ui:Toggle name="set-toggle" label="Toggle instead of hold (drive ahead stays on)" />
-                    <ui:Label text="Audio" class="set-section" />
-                    <ui:Slider name="set-master" label="Master" low-value="0" high-value="1" />
-                    <ui:Slider name="set-music" label="Music" low-value="0" high-value="1" />
-                    <ui:Slider name="set-effects" label="Effects" low-value="0" high-value="1" />
-                    <ui:Slider name="set-voice" label="Voice" low-value="0" high-value="1" />
-                    <ui:Label text="Controls (keyboard): click a key, then press the new one" class="set-section" />
-                    <ui:VisualElement class="set-row"><ui:Label text="Drive ahead" class="set-label" /><ui:Button name="bind-Throttle-positive" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Brake / reverse" class="set-label" /><ui:Button name="bind-Throttle-negative" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Steer left" class="set-label" /><ui:Button name="bind-Steer-negative" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Steer right" class="set-label" /><ui:Button name="bind-Steer-positive" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Speed notch up" class="set-label" /><ui:Button name="bind-GearUp" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Speed notch down" class="set-label" /><ui:Button name="bind-GearDown" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Sail up / down" class="set-label" /><ui:Button name="bind-ToggleSail" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Radio desk / go on air" class="set-label" /><ui:Button name="bind-Broadcast" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Repeat last broadcast" class="set-label" /><ui:Button name="bind-RepeatBroadcast" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Talk" class="set-label" /><ui:Button name="bind-Interact" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Gadget 1" class="set-label" /><ui:Button name="bind-Gadget1" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Gadget 2" class="set-label" /><ui:Button name="bind-Gadget2" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Tea with honey" class="set-label" /><ui:Button name="bind-UseTea" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="End the day" class="set-label" /><ui:Button name="bind-EndDay" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:VisualElement class="set-row"><ui:Label text="Opinion lens" class="set-label" /><ui:Button name="bind-ToggleLens" text="?" class="set-bind" /></ui:VisualElement>
-                    <ui:Button name="set-resetbinds" text="Reset all keys" class="set-quit" />
-                </ui:ScrollView>
-            </ui:VisualElement>
-        </ui:VisualElement>
         <ui:Label name="credits" text="" class="credits hidden" picking-mode="Ignore" />
 
         <ui:VisualElement name="card" class="card-screen hidden" picking-mode="Ignore">
@@ -144,6 +97,10 @@
                     <ui:Button name="ev-1" text="Testimony" class="card card-small" />
                     <ui:Button name="ev-2" text="Rumour" class="card card-small" />
                     <ui:Button name="ev-3" text="Fabrication" class="card card-small" />
+                </ui:VisualElement>
+                <ui:VisualElement name="correct-row" class="desk-row hidden">
+                    <ui:Label text="Correction" class="desk-label" />
+                    <ui:VisualElement name="cmp-corrections" class="desk-local" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="desk-foot">
@@ -218,5 +175,6 @@
         <ui:VisualElement name="debug" class="debug hidden" picking-mode="Ignore">
             <ui:Label name="debug-text" text="" class="mono" />
         </ui:VisualElement>
+        <ui:Instance template="SettingsMenu" class="settings-host" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

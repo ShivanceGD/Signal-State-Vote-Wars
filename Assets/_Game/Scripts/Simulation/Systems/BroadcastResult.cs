@@ -12,6 +12,10 @@ namespace SignalState.Simulation
         /// <summary>0, 1 or 2 DF boats sent (GDD §6.5).</summary>
         public int dfBoats;
         public bool lockdown;
+        /// <summary>Older claims this broadcast buried a step (GDD §6.4).</summary>
+        public int claimsBuried;
+        /// <summary>True for a Correction that withdrew a claim.</summary>
+        public bool retracted;
         public float integrityChange;
 
         public static BroadcastResult Fail(string reason) => new BroadcastResult { success = false, failReason = reason };

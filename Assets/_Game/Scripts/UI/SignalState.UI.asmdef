@@ -1,7 +1,7 @@
 {
     "name": "SignalState.UI",
     "rootNamespace": "SignalState.UI",
-    "references": ["SignalState.Core", "SignalState.Simulation", "SignalState.Broadcast", "SignalState.Boat", "SignalState.Regime", "SignalState.Narrative", "Unity.InputSystem"],
+    "references": ["SignalState.Core", "SignalState.Simulation", "SignalState.Broadcast", "SignalState.Boat", "SignalState.Regime", "SignalState.Narrative", "Unity.InputSystem", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

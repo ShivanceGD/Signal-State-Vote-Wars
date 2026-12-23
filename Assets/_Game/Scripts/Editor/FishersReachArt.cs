@@ -160,6 +160,7 @@ namespace SignalState.Editor
             BuildCoverPrefabs();
             BuildLandmarkPrefabs();
             BuildSeaPrefabs();
+            BuildCastPrefabs();
             AssetDatabase.SaveAssets();
         }
 
@@ -188,7 +189,7 @@ namespace SignalState.Editor
                 Save(MeshObject("Bush_" + i, null, ArtKit.Bush(i), M("Kit")));
                 Save(MeshObject("GrassTuft_" + i, null, ArtKit.GrassTuft(i), M("Soft"), false));
             }
-            for (int i = 0; i < 4; i++) Save(MeshObject("Islander_" + i, null, ArtKit.Islander(i), M("Kit")));
+            for (int i = 0; i < 4; i++) Save(Idle(MeshObject("Islander_" + i, null, ArtKit.Islander(i), M("Kit"))));
             Save(MeshObject("Fence", null, ArtKit.Fence(), M("Kit")));
         }
 
@@ -621,6 +622,21 @@ namespace SignalState.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        /// <summary>Gives a figure its idle sway and its turn toward the Lantern (<see cref="FigureIdle"/>).</summary>
+        private static GameObject Idle(GameObject figure)
+        {
+            figure.AddComponent<FigureIdle>().Configure(AssetDatabase.LoadAssetAtPath<GameSession>(HouseholdAuthoring.SessionPath));
+            return figure;
+        }
+
+        /// <summary>Purpose: one prefab per named character of Act I (<see cref="ArtKit.CastNames"/>), named Cast_&lt;name&gt;, with the idle behaviour; the islander prefabs get the same behaviour.</summary>
+        public static void BuildCastPrefabs()
+        {
+            foreach (string who in ArtKit.CastNames) Save(Idle(MeshObject("Cast_" + who, null, ArtKit.Cast(who), M("Kit"))));
+            for (int i = 0; i < 4; i++) Save(Idle(MeshObject("Islander_" + i, null, ArtKit.Islander(i), M("Kit"))));
+            AssetDatabase.SaveAssets();
+        }
+
         /// <summary>Purpose: stand Wren on the Lantern's foredeck (a still figure until characters are rigged).</summary>
         public static void AddWren(Transform boat)
         {
@@ -653,16 +669,46 @@ namespace SignalState.Editor
         }
 
         /// <summary>Purpose: the sea-dressing prefabs: the wreck that marks a salvage ground and the regime's searchlight tower.</summary>
-        /// <remarks>Notes: the tower is a model only for now; its sweep and its sabotage are R2 work, so no scene places it yet.</remarks>
+        /// <remarks>Notes: also the sea mine. RegimeSceneSetup places the towers; no scene places a mine yet (the Saltmarsh is R3 work).</remarks>
         public static void BuildSeaPrefabs()
         {
             var wreck = MeshObject("Wreck", null, ArtKit.Wreck(), M("Kit"));
             var hull = wreck.AddComponent<BoxCollider>(); hull.center = new Vector3(0.3f, 0.4f, 0f); hull.size = new Vector3(4.6f, 3f, 8.6f);
             Save(wreck);
             var tower = MeshObject("SearchlightTower", null, ArtKit.SearchlightTower(), M("Kit"));
-            MeshObject("Lens", tower.transform, ArtKit.SearchlightLens(), M("LampGlow"), false);
             var foot = tower.AddComponent<BoxCollider>(); foot.center = new Vector3(0f, 4.6f, 0f); foot.size = new Vector3(3f, 9.2f, 3f);
+            // The head turns on the pedestal; the lens and the beam (a spot light, the same cool white as the cutters' searchlights) ride on it.
+            var lens = MeshObject("Head", tower.transform, ArtKit.SearchlightHead(), M("Kit"));
+            lens.transform.localPosition = ArtKit.SearchlightPivot;
+            MeshObject("Lens", lens.transform, ArtKit.SearchlightLens(), M("LampGlow"), false);
+            // The visible beam, so the player can read where the tower is looking (the same cone the cutters use), reaching the water at the tower's tilt.
+            var coneMesh = AssetDatabase.LoadAssetAtPath<Mesh>("Assets/_Game/Data/Meshes/SearchlightCone.asset");
+            if (coneMesh != null && M("SearchlightCone") != null)
+            {
+                var cone = MeshObject("Beam", lens.transform, coneMesh, M("SearchlightCone"), false);
+                cone.transform.localPosition = new Vector3(0f, 0f, 0.6f);
+                cone.transform.localScale = new Vector3(9f, 9f, 39f);
+            }
+            var beam = lens.AddComponent<Light>();
+            beam.type = LightType.Spot; beam.color = new Color(0.82f, 0.9f, 1f); beam.intensity = 7f; beam.range = 60f;
+            beam.spotAngle = 26f; beam.innerSpotAngle = 18f; beam.shadows = LightShadows.None;
+            var behaviour = tower.AddComponent<SignalState.Regime.SearchlightTower>();
+            var so = new SerializedObject(behaviour);
+            so.FindProperty("lens").objectReferenceValue = lens.transform;
+            so.FindProperty("beam").objectReferenceValue = beam;
+            var beamCone = lens.transform.Find("Beam");
+            so.FindProperty("beamCone").objectReferenceValue = beamCone != null ? beamCone.gameObject : null;
+            so.ApplyModifiedPropertiesWithoutUndo();
             Save(tower);
+            // A sea mine (GDD §7.3): the root carries the trigger and the behaviour; the Body child is what distance hides and shows.
+            var mine = new GameObject("Mine");
+            var body = MeshObject("Body", mine.transform, ArtKit.Mine(), M("Kit"));
+            var touch = mine.AddComponent<SphereCollider>(); touch.isTrigger = true; touch.radius = 1.3f; touch.center = new Vector3(0f, 0.35f, 0f);
+            var mineSo = new SerializedObject(mine.AddComponent<SignalState.Boat.SeaMine>());
+            mineSo.FindProperty("session").objectReferenceValue = AssetDatabase.LoadAssetAtPath<SignalState.Core.GameSession>(HouseholdAuthoring.SessionPath);
+            mineSo.FindProperty("visual").objectReferenceValue = body;
+            mineSo.ApplyModifiedPropertiesWithoutUndo();
+            Save(mine);
         }
 
         /// <summary>Purpose: give a boat its foam: a wake of flat foam patches behind the stern and spray at the bow (Art Bible §11), driven by <see cref="BoatFoam"/>.</summary>
@@ -794,6 +840,7 @@ namespace SignalState.Editor
         {
             var data = cam.GetUniversalAdditionalCameraData();
             data.renderPostProcessing = true;
+            data.stopNaN = true; // a safety net under the toon shader's own guard: one invalid pixel must never reach bloom
             data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
             data.antialiasingQuality = AntialiasingQuality.High;
         }

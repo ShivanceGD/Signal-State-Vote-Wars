@@ -26,6 +26,8 @@ namespace SignalState.Narrative
         private string _waitFor = "";
         private bool _suspended, _choosing, _duel, _resumePending;
         private float _teaTimer;
+        private string _lineRaw = "";
+        private readonly List<string> _lineTags = new List<string>();
         /// <summary>Tags that stay in force until the scene changes them (fog, sail, scene, duel): saved, and replayed after a load.</summary>
         private readonly Dictionary<string, string> _sticky = new Dictionary<string, string>();
         private static readonly string[] StickyKeys = { "fog", "sail", "scene", "duel" };
@@ -118,6 +120,10 @@ namespace SignalState.Narrative
             s.storyTags.Clear();
             if (_knot.Length > 0)
                 foreach (var kv in _sticky) s.storyTags.Add(kv.Key + ":" + kv.Value);
+            bool lineOpen = _knot.Length > 0 && !_suspended;
+            s.storyLine = lineOpen ? _lineRaw : "";
+            s.storyLineTags.Clear();
+            if (lineOpen) s.storyLineTags.AddRange(_lineTags);
         }
 
         private void RestoreOpenScene()
@@ -128,6 +134,9 @@ namespace SignalState.Narrative
             _knot = s.storyKnot;
             _waitFor = s.storyWaitFor ?? "";
             _suspended = _waitFor.Length > 0;
+            _lineRaw = s.storyLine ?? "";
+            _lineTags.Clear();
+            _lineTags.AddRange(s.storyLineTags);
             foreach (var t in s.storyTags)
             {
                 int i = t.IndexOf(':');
@@ -145,7 +154,10 @@ namespace SignalState.Narrative
             SceneStarted?.Invoke(_knot);
             foreach (var kv in new List<KeyValuePair<string, string>>(_sticky)) TagRaised?.Invoke(kv.Key, kv.Value);
             if (_suspended) { Hidden?.Invoke(); return; }
-            if (_story.currentChoices.Count > 0 && !_story.canContinue) ShowChoices(); else Step();
+            // The line that was on screen comes back first: its tags are shown to the UI and audio only, never run again.
+            if (_lineRaw.Length > 0) LineShown?.Invoke(StoryLine.Parse(_lineRaw, _lineTags.ToArray()));
+            if (_story.currentChoices.Count > 0 && !_story.canContinue) ShowChoices();
+            else if (_lineRaw.Length == 0) Step();
         }
 
         // ───────────────────────── Triggers ─────────────────────────
@@ -253,6 +265,9 @@ namespace SignalState.Narrative
                 var line = StoryLine.Parse(raw, tags);
                 if (line.text.Length == 0 && _waitFor.Length == 0) continue;
                 if (line.text.Length == 0) { Suspend(); return; }
+                _lineRaw = raw;
+                _lineTags.Clear();
+                _lineTags.AddRange(tags);
                 LineShown?.Invoke(line);
                 if (!_story.canContinue && _story.currentChoices.Count > 0) ShowChoices();
                 return;
@@ -284,6 +299,8 @@ namespace SignalState.Narrative
         {
             string ended = _knot;
             _knot = "";
+            _lineRaw = "";
+            _lineTags.Clear();
             _suspended = false;
             _choosing = false;
             _waitFor = "";
@@ -319,6 +336,8 @@ namespace SignalState.Narrative
             if (_resumePending && LineShown != null) Resume();
             if (_knot.Length == 0 && _queue.Count > 0 && LineShown != null) PlayNext();
             if (!_duel || !_choosing || _story == null) return;
+            // Relaxed timers (GDD §15): the tea does not cool while the player is choosing.
+            if (session != null && session.Settings.relaxedTimers) return;
             _teaTimer += Time.deltaTime;
             if (_teaTimer < TeaStepSeconds) return;
             _teaTimer = 0f;

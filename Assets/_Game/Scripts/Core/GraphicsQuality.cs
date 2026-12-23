@@ -10,6 +10,22 @@ namespace SignalState.Core
     {
         public static readonly string[] Names = { "Low", "Medium", "PC" };
 
+        private static readonly float[] RenderScales = { 0.8f, 1f, 1f };
+        private static readonly AntiAliasingMode[] AntiAliasing = { AntiAliasingMode.FXAA, AntiAliasingMode.SMAA, AntiAliasingMode.SMAA };
+        private static readonly float[] ShadowShares = { 0f, 0.5f, 0.75f, 1f };
+
+        /// <summary>Purpose: write the preset's own values into the detail rows (render scale, anti-aliasing, shadows) of <paramref name="settings"/> (GDD §18.3).</summary>
+        public static void ApplyPreset(GameSettings settings)
+        {
+            int tier = (int)settings.graphics;
+            settings.renderScale = RenderScales[tier];
+            settings.antiAliasing = AntiAliasing[tier];
+            settings.shadows = ShadowLevel.Full;
+        }
+
+        /// <returns>The share (0..1) of the preset's shadow distance that <paramref name="level"/> draws.</returns>
+        public static float ShadowShare(ShadowLevel level) => ShadowShares[(int)level];
+
         /// <returns>The index of the tier's quality level, or -1 if the project has no level of that name.</returns>
         public static int IndexOf(GraphicsQuality tier)
         {

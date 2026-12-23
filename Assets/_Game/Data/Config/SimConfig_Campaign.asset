@@ -109,6 +109,10 @@ MonoBehaviour:
       factDeskMinChance: 0.1
       factDeskChanceFactor: 1
       factDeskColdAfterNights: 10
+      factDeskBuryCut: 0.1
+      factDeskReopenSurvivors: 0
+      integrityRetracted: 3
+      retractTrust: 1
       exposureBacklash: 1
       exposureTrustLoss: 10
       rumourTrueChance: 0.5
@@ -218,6 +222,15 @@ MonoBehaviour:
       conscienceTrust: 5
       correctionIntegrity: 2
       correctionTrust: 2
+      hullMax: 100
+      hullLeakBelow: 30
+      hullLeakSpeedFactor: 0.7
+      reefHullDamage: 15
+      mineHullDamage: 40
+      hullModuleResistance: 0.2
+      ironwoodDamageFactor: 0.5
+      hullRepairParts: 10
+      hullTowPatch: 30
     voterTypes:
     - type: 0
       values:

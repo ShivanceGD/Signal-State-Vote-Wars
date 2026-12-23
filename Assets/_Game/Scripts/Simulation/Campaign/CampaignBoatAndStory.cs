@@ -58,8 +58,40 @@ namespace SignalState.Simulation
 
         public void Refit(int stage) => State.boat.refit = Math.Max(State.boat.refit, stage);
 
-        /// <summary>Speed multiplier from the Engine (engine) or Sail &amp; Rigging (sail) modules.</summary>
-        public float SpeedMultiplier(bool sail) => 1f + ModuleLevel(sail ? BoatModule.SailRigging : BoatModule.Engine) * (sail ? Config.boat.sailSpeedPerLevel : Config.boat.engineSpeedPerLevel);
+        /// <summary>Speed multiplier from the Engine (engine) or Sail &amp; Rigging (sail) modules, cut while the hull leaks (GDD §7.1).</summary>
+        public float SpeedMultiplier(bool sail) => (1f + ModuleLevel(sail ? BoatModule.SailRigging : BoatModule.Engine) * (sail ? Config.boat.sailSpeedPerLevel : Config.boat.engineSpeedPerLevel)) * (Leaking ? Config.boat.hullLeakSpeedFactor : 1f);
+
+        /// <summary>True while the hull is below the leak line (GDD §7.1): speed is cut.</summary>
+        public bool Leaking => State.boat.hull < Config.boat.hullLeakBelow;
+
+        /// <summary>Purpose: the hull strikes a reef or a mine (GDD §7.1). The Hull module takes a share off; Ironwood Planking halves what is left.</summary>
+        /// <param name="amount">Raw damage (<see cref="BoatConfig.reefHullDamage"/> or <see cref="BoatConfig.mineHullDamage"/>).</param>
+        /// <returns>True if the hull is now at 0: the boat cannot go on and must be towed home (the caller ends the day).</returns>
+        public bool DamageHull(float amount)
+        {
+            int level = ModuleLevel(BoatModule.Hull);
+            if (level >= 1) amount *= 1f - Config.boat.hullModuleResistance;
+            if (level >= 3) amount *= Config.boat.ironwoodDamageFactor;
+            State.boat.hull = Math.Max(0f, State.boat.hull - amount);
+            return State.boat.hull <= 0f;
+        }
+
+        /// <summary>Purpose: the night at the Lighthouse (GDD §7.1): with Parts the hull is repaired in full; without them a towed boat is only patched up to the leak line.</summary>
+        /// <returns>A line for the night report, or "" when nothing was done.</returns>
+        private string RepairHullOvernight()
+        {
+            var b = Config.boat;
+            var boat = State.boat;
+            if (boat.hull >= b.hullMax) return "";
+            if (State.resources.parts >= b.hullRepairParts)
+            {
+                State.resources.parts -= b.hullRepairParts;
+                boat.hull = b.hullMax;
+                return $"Amos repaired the hull overnight ({b.hullRepairParts} Parts).";
+            }
+            if (boat.hull < b.hullTowPatch) { boat.hull = b.hullTowPatch; return "No Parts for a proper repair: the hull is patched and still leaks."; }
+            return "";
+        }
         public float RangeMultiplier => 1f + ModuleLevel(BoatModule.Transmitter) * Config.boat.transmitterRangePerLevel;
         public float HeatMultiplier => Math.Max(0f, 1f - ModuleLevel(BoatModule.Antenna) * Config.boat.antennaHeatPerLevel);
         public float NoiseMultiplier => Math.Max(0f, 1f - ModuleLevel(BoatModule.SilentGear) * Config.boat.silentNoisePerLevel);

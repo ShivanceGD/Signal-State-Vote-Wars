@@ -952,7 +952,7 @@ The balance bot plays whole campaigns. The † numbers in this document are tune
 - Hold-to-press alternatives; no forced quick-time events; frequency hopping can be automatic.
 - **Relaxed timers:** one setting that stops every timed scene (the tea timer, duel clocks) while the player is choosing.
 - Reduced motion; camera shake toggle; high-contrast UI.
-- Full controller support and mouse-only menus; full rebinding.
+- Full controller support and mouse-only menus; full rebinding of keyboard and gamepad (§18.3).
 - Microphone Mode is always optional, with button equivalents.
 - Pause anywhere; the game pauses when the window loses focus.
 - **Archive Mode: Plain:** turns off all fourth-wall touches (§17.3).
@@ -972,11 +972,12 @@ The balance bot plays whole campaigns. The † numbers in this document are tune
 | Opinion lens (hold or toggle) | L | Click the right stick |
 | Map and journal (two tabs of one screen) | M / J | View / Touchpad |
 | Gadgets 1 / 2 / 3 | 1 / 2 / 3 | D-pad left / right / down |
+| Look round the boat (free look, §18.3) | Hold right mouse and move | Right stick |
 | Inspect a house | Hover the mouse | Aim with the right stick |
 | Photograph evidence (on foot) | Right mouse | Left trigger |
 | Drink tea with honey | H | Hold Y / △ |
 | Pause | Esc | Start / Options |
-Lie Low and Travel are chosen on the map at a safehouse (§3.2). Every action can be rebound.
+Lie Low and Travel are chosen on the map at a safehouse (§3.2). Every action can be rebound, on keyboard and on gamepad (§18.3).
 
 ---
 
@@ -1022,7 +1023,7 @@ Lie Low and Travel are chosen on the map at a safehouse (§3.2). Every action ca
 ### 18.1 Screens
 | Screen | Contents |
 |---|---|
-| **Title** | The archive desk (2008) and a tape machine; Continue, New Campaign, Load Reel, Settings, Extras |
+| **Title** | The archive desk (2008) and a tape machine; Continue, New Campaign, Load Reel, Settings (§18.3), Extras |
 | **HUD** | Day and time, days to the vote, Voice, Heat needle, throttle, fuel, compass; everything else appears only when needed |
 | **Broadcast Composer** | Radio desk, card slots, impact preview per constituency, Integrity, Heat and Voice preview, "ON AIR" lever |
 | **Map / opinion lens** | Constituencies, projected winners, Support, Fear, registration, links |
@@ -1040,6 +1041,40 @@ Lie Low and Travel are chosen on the map at a safehouse (§3.2). Every action ca
 4. **Night 1:** War Room with 2 actions; the election board explained ("21 seats, we need 11").
 5. **Day 2:** opinion lens and the morning list. **Day 3:** relay towers. **Day 5–9:** the Friendly Questioning (introduces custody and gambits). **Day 7:** first Sunday newspaper (polls). **The morning after the Tea Duel, Day 10 at the latest:** Lena joins. **Day 11:** the fog chase. (she asks for a Fact; Wren has had one since the Prologue). **Night of Day 12:** Refit I and the Jammer. **Day 14 (end of Act I):** Marr opens the Fact Desk; every claim aired so far is in its file, and checks begin that night (§6.4). Lies have worked for two weeks; now the player learns what they cost.
 6. Every new system arrives with a story reason; none before it is needed.
+
+### 18.3 Settings
+One settings screen, opened from the **title screen** and from the **pause menu** (Esc / Start). It has seven tabs. Every change applies at once and is saved to `settings.json` beside the saves, never inside a campaign save. Each tab has **Restore defaults** for that tab only. Changing the display mode or resolution asks "Keep these settings?" and goes back after 15 seconds without an answer.
+
+| Tab | Setting | Values (default in bold) |
+|---|---|---|
+| **Display** | Display mode | **Borderless full screen**, Exclusive full screen, Windowed |
+| | Resolution | Every resolution the monitor reports (**native**) |
+| | V-Sync | **On**, Off |
+| | Frame-rate limit | 30, **60**, 120, 144, 240, Unlimited (used when V-Sync is off) |
+| | Brightness | −1 to +1 stops (**0**) |
+| **Graphics** | Preset | Low, Medium, **High**, Custom. Low is the Minimum-spec target and High the Recommended one (§19.4). Choosing a preset sets the rows below; changing a row shows "Custom". |
+| | Render scale | 50–100 % (Low 80, Medium **100**, High **100**) |
+| | Anti-aliasing | Off, FXAA, SMAA (Low FXAA, Medium and High **SMAA**) |
+| | Shadows | Off, Short, Medium, **Full**: how far shadows are drawn, as a share of the preset's distance |
+| | Post-processing | **On**, Off (bloom, grain, vignette, colour grade; ink outlines stay on) |
+| **Camera** | Field of view | 40–80° (**50**) at sea; the same slider scales the on-foot camera |
+| | Camera distance | 70–150 % (**100**) |
+| | Look sensitivity: mouse / stick | 0.2–3.0 (**1.0**) each |
+| | Invert look: vertical / horizontal | On, **Off** each |
+| | Camera shake | **On**, Off |
+| | Reduced motion | On, **Off** |
+| **Controls** | Key bindings | Every action in §16, one **keyboard** and one **gamepad** binding each. A binding already in use is swapped with the action that had it. Reset all. |
+| | Stick dead zone | 5–40 % (**15**) |
+| | Toggle instead of hold | On, **Off** |
+| **Audio** | Master, Music, Effects, Voice | 0–100 % (100, **80**, 100, 100) |
+| **Accessibility** | Everything in §15 | Subtitles, speaker names, text size, dyslexia-friendly font, high-contrast UI, colour-blind palette, ink outline width, relaxed timers |
+| **Game** | Pause when the window loses focus | **On**, Off |
+| | Archive Mode: Plain (§17.3) | On, **Off** (added with the Archive, R3) |
+| | Language | English (the row appears when a second language ships, §19.1) |
+
+- **Free look at sea:** hold the right mouse button (or move the right stick) to look round the Lantern; the camera returns behind the boat when released. Look sensitivity and invert apply to it and to the on-foot camera.
+- The game pauses and is silent while its window is not in focus, so there is no separate mute setting.
+- Nothing in this screen changes the simulation: no setting alters Support, Heat, time or difficulty (difficulty is chosen per campaign, §14).
 
 ---
 

@@ -127,5 +127,42 @@ namespace SignalState.Tests
             Assert.AreEqual(integrity + 2f, c.State.integrity, 0.001f);
             Assert.IsNull(c.LatestMutatedQuote());
         }
+
+        [Test]
+        public void Hull_MinesAndReefsDamageIt_ItLeaksBelow30_AndIsRepairedOvernightWithParts()
+        {
+            var c = SimTestUtil.NewCampaign();
+            var boat = c.Config.boat;
+            float full = c.SpeedMultiplier(false);
+            Assert.IsFalse(c.DamageHull(boat.mineHullDamage));
+            Assert.AreEqual(60f, c.State.boat.hull, 0.01f);
+            Assert.IsFalse(c.Leaking);
+            Assert.IsFalse(c.DamageHull(boat.mineHullDamage));
+            Assert.IsTrue(c.Leaking, "below 30 the hull leaks");
+            Assert.AreEqual(full * 0.7f, c.SpeedMultiplier(false), 0.001f, "GDD §7.1: speed −30%");
+            Assert.IsTrue(c.DamageHull(boat.mineHullDamage), "at 0 the boat must be towed");
+            Assert.AreEqual(0f, c.State.boat.hull, 0.01f);
+
+            c.State.resources.parts = 0;
+            c.EndDay();
+            Assert.AreEqual(boat.hullTowPatch, c.State.boat.hull, 0.01f, "no Parts: patched to the leak line");
+            c.State.resources.parts = boat.hullRepairParts;
+            c.EndDay();
+            Assert.AreEqual(boat.hullMax, c.State.boat.hull, 0.01f);
+            Assert.AreEqual(0, c.State.resources.parts);
+        }
+
+        [Test]
+        public void Hull_TheHullModuleAndIronwoodTakeDamageOff()
+        {
+            var c = SimTestUtil.NewCampaign();
+            c.State.boat.moduleLevels[(int)BoatModule.Hull] = 1;
+            c.DamageHull(40f);
+            Assert.AreEqual(100f - 32f, c.State.boat.hull, 0.01f, "+20% resistance");
+            c.State.boat.hull = 100f;
+            c.State.boat.moduleLevels[(int)BoatModule.Hull] = 3;
+            c.DamageHull(40f);
+            Assert.AreEqual(100f - 16f, c.State.boat.hull, 0.01f, "Ironwood Planking halves what is left");
+        }
     }
 }

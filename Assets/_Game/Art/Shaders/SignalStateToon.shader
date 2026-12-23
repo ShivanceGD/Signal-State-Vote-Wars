@@ -163,7 +163,9 @@ Shader "SignalState/Toon"
             half4 frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i);
-                float3 n = normalize(i.normalWS);
+                // A mesh can carry a zero normal (a collapsed triangle); normalising it gives NaN, which bloom then smears into a white blob.
+                float nLen = length(i.normalWS);
+                float3 n = nLen > 1e-4 ? i.normalWS / nLen : float3(0, 1, 0);
                 float3 viewDir = normalize(GetWorldSpaceViewDir(i.positionWS));
                 // Vertex colour: rgb is the painted colour; alpha says how much _BaseColor (the household's colour) tints it.
                 float3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb * i.color.rgb * lerp(float3(1, 1, 1), _BaseColor.rgb, i.color.a);

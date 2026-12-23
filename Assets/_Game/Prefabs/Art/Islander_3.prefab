@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 644486621720512691}
   - component: {fileID: 3412358560641230587}
   - component: {fileID: 600600003335332396}
+  - component: {fileID: 8479632906005549518}
   m_Layer: 0
   m_Name: Islander_3
   m_TagString: Untagged
@@ -90,3 +91,20 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8479632906005549518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6265064453095612472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d556d449df596c4d940bf357970ca35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SignalState.Core::SignalState.Core.FigureIdle
+  session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
+  swayDegrees: 1.6
+  swaySeconds: 4.5
+  noticeDistance: 28
+  turnDegreesPerSecond: 70

@@ -43,6 +43,14 @@ namespace SignalState.Simulation
             if (InCustody) return "Wren is in custody.";
             if (State.electionHeld) return "The election is over.";
             if (State.districts[district].lockdown) return "This area is in lockdown for the rest of the day.";
+            if (plan.correctionOf >= 0)
+            {
+                // The Correction card (GDD §6.4): a Short broadcast that carries nothing else.
+                var claim = FactDesk.Find(State, plan.correctionOf);
+                if (claim == null || !FactDesk.InFile(claim)) return "That claim is no longer in the Fact Desk's file.";
+                if (plan.length != BroadcastLength.Short) return "A correction is a Short broadcast.";
+                if (plan.evidence.Count > 0) return "A correction carries no evidence cards.";
+            }
             if (State.voice < b.voiceCost[(int)plan.length]) return "Not enough Voice.";
             if (plan.length == BroadcastLength.Long && State.voice < b.longNeedsVoice) return "Too hoarse for a Long broadcast.";
             if (plan.evidence.Count > b.maxEvidence) return $"At most {b.maxEvidence} evidence cards.";
@@ -66,10 +74,17 @@ namespace SignalState.Simulation
             var n = new int[State.constituencies.Count];
             float voiceCond = Hoarse ? Config.broadcast.hoarseMultiplier : 1f;
             float anticipation = Anticipation(district);
+            var corrected = plan.correctionOf >= 0 ? FactDesk.Find(State, plan.correctionOf) : null;
             foreach (var r in reach)
             {
                 var h = State.households[r.household];
-                sum[h.constituency] += BroadcastResolver.SupportDelta(State, Config, h, plan, r.clarity, voiceCond, anticipation);
+                if (plan.correctionOf >= 0)
+                {
+                    // A correction only takes back what the claim gave.
+                    int at = corrected != null ? Array.IndexOf(corrected.households, h.id) : -1;
+                    if (at >= 0) sum[h.constituency] -= corrected.supportGiven[at];
+                }
+                else sum[h.constituency] += BroadcastResolver.SupportDelta(State, Config, h, plan, r.clarity, voiceCond, anticipation);
                 n[h.constituency]++;
             }
             var result = new (float, float)[sum.Length];
@@ -98,6 +113,7 @@ namespace SignalState.Simulation
             foreach (var e in plan.evidence) s.resources.evidence[(int)e]--;
 
             var result = new BroadcastResult { success = true, supportByConstituency = new float[s.constituencies.Count] };
+            if (plan.correctionOf >= 0) return AirCorrection(plan, reach, dist, result);
             var reached = new List<int>();
             var given = new List<float>();
             float fear = BroadcastResolver.FearDelta(Config, plan.tone);
@@ -121,6 +137,9 @@ namespace SignalState.Simulation
                 result.supportByConstituency[i] /= s.constituencies[i].householdCount;
             result.householdsReached = reached.Count;
 
+            // Facts on the same issue bury older claims (GDD §6.4); done before this broadcast files its own.
+            if (plan.evidence.Contains(EvidenceKind.Fact)) result.claimsBuried = FactDesk.Bury(s, (int)plan.issue, plan.localIssue, reached);
+
             // Integrity, claims for the Fact Desk, rumours and quotes (GDD §6.3, §6.4, §6.7).
             var quote = new Quote { id = s.nextQuoteId++, day = s.day, text = plan.text };
             s.quotes.Add(quote);
@@ -135,7 +154,7 @@ namespace SignalState.Simulation
                 var share = new float[given.Count];
                 for (int i = 0; i < share.Length; i++) share[i] = given[i] / risky;
                 int claimId = s.nextClaimId++;
-                s.claims.Add(new AiredClaim { id = claimId, kind = e, dayAired = s.day, households = reached.ToArray(), supportGiven = share, text = plan.text, lenaRecorded = IsAboard(CrewMember.Lena), isTrue = e == EvidenceKind.Rumour && FactDesk.RumourIsTrue(s, Config, claimId) });
+                s.claims.Add(new AiredClaim { id = claimId, kind = e, dayAired = s.day, households = reached.ToArray(), supportGiven = share, text = plan.text, issue = (int)plan.issue, localIssue = plan.localIssue, lenaRecorded = IsAboard(CrewMember.Lena), isTrue = e == EvidenceKind.Rumour && FactDesk.RumourIsTrue(s, Config, claimId) });
                 if (e == EvidenceKind.Rumour)
                 {
                     var frontier = reached.Count > 30 ? reached.GetRange(0, 30) : reached;
@@ -143,7 +162,49 @@ namespace SignalState.Simulation
                 }
             }
 
-            // Heat and Awareness (GDD §6.5, §10.1).
+            AddHeat(plan, dist, result);
+            dist.knowsLantern = true;
+            dist.lastBroadcastDay = s.day;
+            dist.strongBroadcastRecently = plan.length != BroadcastLength.Short;
+            s.lastBroadcastDay = s.day;
+            s.broadcastsToday++;
+            Sync();
+            return result;
+        }
+
+        /// <summary>Purpose: air the Correction card: the claim is withdrawn (<see cref="FactDesk.Retract"/>); the broadcast still costs its Voice and draws its Heat, but moves no other opinion.</summary>
+        private BroadcastResult AirCorrection(BroadcastPlan plan, IReadOnlyList<ReachEntry> reach, District dist, BroadcastResult result)
+        {
+            var s = State;
+            var inRange = new List<int>();
+            foreach (var r in reach) if (r.clarity > 0f) inRange.Add(r.household);
+            float before = s.integrity;
+            var change = FactDesk.Retract(s, Config, FactDesk.Find(s, plan.correctionOf), inRange);
+            for (int i = 0; i < inRange.Count; i++)
+            {
+                var h = s.households[inRange[i]];
+                h.lastBroadcastDay = s.day;
+                result.supportByConstituency[h.constituency] += change[i];
+            }
+            for (int i = 0; i < result.supportByConstituency.Length; i++)
+                result.supportByConstituency[i] /= s.constituencies[i].householdCount;
+            result.householdsReached = inRange.Count;
+            result.integrityChange = s.integrity - before;
+            result.retracted = true;
+            AddHeat(plan, dist, result);
+            dist.knowsLantern = true;
+            dist.lastBroadcastDay = s.day;
+            s.lastBroadcastDay = s.day;
+            s.broadcastsToday++;
+            Sync();
+            return result;
+        }
+
+        /// <summary>Purpose: the Heat a broadcast adds to its district, the DF boats it draws, Lockdown and Awareness (GDD §6.5, §10.1).</summary>
+        private void AddHeat(BroadcastPlan plan, District dist, BroadcastResult result)
+        {
+            var b = Config.broadcast;
+            var s = State;
             float heat = b.heat[(int)plan.length] * (dist.relays > 0 ? b.relayHeatShare : 1f) * HeatMultiplier;
             dist.heat = Math.Min(dist.heat + heat, b.heatMax);
             result.heatAfter = dist.heat;
@@ -153,13 +214,6 @@ namespace SignalState.Simulation
             result.lockdown = dist.lockdown;
             RegimeAI.AddAwareness(s, Config, aware);
 
-            dist.knowsLantern = true;
-            dist.lastBroadcastDay = s.day;
-            dist.strongBroadcastRecently = plan.length != BroadcastLength.Short;
-            s.lastBroadcastDay = s.day;
-            s.broadcastsToday++;
-            Sync();
-            return result;
         }
 
         /// <summary>Purpose: Anticipation multiplier for a district after 1–2 quiet days that followed a strong broadcast (GDD §6.6).</summary>
@@ -390,6 +444,9 @@ namespace SignalState.Simulation
             s.voice = SimMath.Clamp(s.voice + (s.sleepingAboard ? c.broadcast.voiceSleepAboard : c.broadcast.voiceSleep), 0f, c.broadcast.voiceMax);
             s.shaken = false;
 
+            string hullNote = RepairHullOvernight();
+            if (hullNote.Length > 0) s.log.Add("LIGHTHOUSE: " + hullNote);
+
             // Dawn.
             s.day++;
             if (s.custodyDaysLeft > 0) s.custodyDaysLeft--;
@@ -421,6 +478,7 @@ namespace SignalState.Simulation
             {
                 report.newspaper = ElectionSystem.Poll(s, c, _rng, c.election.pollMargin);
                 report.newspaperSeats = ElectionSystem.ProjectedSeats(report.newspaper);
+                s.lastNewspaper = report.newspaper;
             }
             report.telegrams.AddRange(s.log);
             s.log.Clear();

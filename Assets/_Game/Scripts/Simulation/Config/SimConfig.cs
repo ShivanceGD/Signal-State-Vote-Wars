@@ -77,6 +77,7 @@ namespace SignalState.Simulation
                 case Difficulty.Hardline:
                 case Difficulty.Ironman:
                     c.broadcast.factDeskColdAfterNights = -1;
+                    c.broadcast.factDeskReopenSurvivors = true;
                     c.election.pollMargin = 7f; c.election.fraudRate = 0.12f;
                     c.regime.custodyMinDays = 3; c.regime.custodyMaxDays = 7;
                     c.warRoom.startFuel *= 0.75f;

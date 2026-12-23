@@ -26,6 +26,8 @@ namespace SignalState.Boat
 
         private Rigidbody _rb;
         private InputAction _steer, _throttle, _sail, _gearUp, _gearDown;
+        private bool _latched;
+        private float _lastHeld;
 
         /// <summary>Speed notch: 0 Slow, 1 Cruise, 2 Full.</summary>
         public int Gear { get; private set; } = 1;
@@ -128,6 +130,12 @@ namespace SignalState.Boat
             if (_gearDown.WasPressedThisFrame()) Gear = Mathf.Max(Gear - 1, 0);
             if (_sail.WasPressedThisFrame()) SailUp = !SailUp;
             if (sailVisual != null) sailVisual.gameObject.SetActive(SailUp);
+            // Toggle instead of hold (GDD §15): a press of "drive ahead" latches it; braking or a second press lets go.
+            float held = _throttle.ReadValue<float>();
+            bool toggle = session != null && session.Settings.toggleInsteadOfHold;
+            if (!toggle || held < -0.2f) _latched = false;
+            else if (held > 0.5f && _lastHeld <= 0.5f) _latched = !_latched;
+            _lastHeld = held;
         }
 
         private void FixedUpdate()
@@ -139,6 +147,9 @@ namespace SignalState.Boat
             }
             float input = _throttle != null ? _throttle.ReadValue<float>() : 0f;
             float steer = _steer != null ? _steer.ReadValue<float>() : 0f;
+            float dead = session != null ? session.Settings.stickDeadZone : 0f;
+            if (Mathf.Abs(steer) < dead) steer = 0f;
+            if (_latched && input > -0.2f) input = 1f;
             Step(input, steer, Time.fixedDeltaTime);
         }
 

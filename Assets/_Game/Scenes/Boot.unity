@@ -131,6 +131,8 @@ GameObject:
   - component: {fileID: 16650947}
   - component: {fileID: 16650946}
   - component: {fileID: 16650945}
+  - component: {fileID: 16650950}
+  - component: {fileID: 16650949}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -157,6 +159,7 @@ MonoBehaviour:
   cues: {fileID: 11400000, guid: 3fc57c9dcae22644ca9538084ac48614, type: 2}
   music: {fileID: 16650946}
   musicCue: title_theme
+  settings: {fileID: 16650950}
 --- !u!82 &16650946
 AudioSource:
   m_ObjectHideFlags: 0
@@ -292,6 +295,42 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &16650949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16650944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a0db014184d13f4fae20fc2cd82d023, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SignalState.UI::SignalState.UI.SettingsApplier
+  session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
+  actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  brightnessVolume: {fileID: 0}
+  applyGraphics: 0
+--- !u!114 &16650950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16650944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6305b45d62c7ebf48b4bf3c7528dd3de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SignalState.UI::SignalState.UI.SettingsPanel
+  document: {fileID: 16650947}
+  session: {fileID: 11400000, guid: c86c668b08da48a4b99b48035c4a7f1c, type: 2}
+  actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  composer: {fileID: 0}
+  dyslexiaFont: {fileID: 0}
+  titleScene: Boot
+  inGame: 0
+  confirmSeconds: 15
 --- !u!1 &136414702
 GameObject:
   m_ObjectHideFlags: 0

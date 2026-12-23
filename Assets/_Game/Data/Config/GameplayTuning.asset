@@ -57,6 +57,7 @@ MonoBehaviour:
     wantedSightFactor: 1.25
     fogSightFactor: 0.5
     dfError: 12
+    lockdownSuspicionStart: 0.5
   gadgets:
     decoyRadius: 15
     decoySeconds: 5
@@ -70,3 +71,22 @@ MonoBehaviour:
     - 7
     - 11
     teaStepSeconds: 7
+  camera:
+    mouseDegreesPerPixel: 0.12
+    stickDegreesPerSecond: 110
+    pitchDown: 22
+    pitchUp: 30
+    returnDelay: 0.8
+    returnDegreesPerSecond: 160
+  tower:
+    range: 55
+    coneDegrees: 26
+    sweepDegrees: 110
+    sweepsPerMinute: 4
+    tiltDegrees: 14
+    turnSeconds: 25
+    reportEverySeconds: 6
+  mine:
+    visibleRange: 15
+    lookoutRange: 40
+    kick: 6

@@ -117,6 +117,18 @@ namespace SignalState.Core
             BeginNight();
         }
 
+        /// <summary>Raised when the hull gives out and the Lantern is towed home (GDD §7.1).</summary>
+        public event Action Towed;
+
+        /// <summary>Purpose: the hull is at 0 (GDD §7.1): the boat does not sink; it is towed home, which costs the rest of the day.</summary>
+        public void TowHome()
+        {
+            if (IsNight || Campaign.InCustody) return;
+            Campaign.State.log.Add("The Lantern's hull gave out. A fishing boat towed her home; the day was lost.");
+            Towed?.Invoke();
+            BeginNight();
+        }
+
         /// <summary>Purpose: curfew: the day phase ends and the War Room opens.</summary>
         public void BeginNight()
         {
